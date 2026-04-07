@@ -1,1 +1,74 @@
+#ifndef STRUCTS_H 
+#define STRUCTS_H 
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+//all structs sections
+
+struct Customer{
+    int Customer_ID;
+    string name;
+    string Email;
+    string User_Name;
+    string Password;
+    string Credit_Card_Number;
+    int Room_Number;
+    string Start_Date;
+    string End_Date;
+};
+
+
+
+struct Room {
+    int Room_Number;
+    int Customer_Number;
+    int Booking_Status; 
+};
+
+
+
+struct Review {
+    int Review_ID;
+    int Room_Number;
+    string Review_Content;
+    string Date;        
+    int Seen;          
+};
+
+
+
+struct Admin {
+    int adminID;
+    string userName;
+    string password;
+};
+
+
+//global arrays section
+
+
+const int Max_Customers = 100;
+const int MAX_Room_number = 10;
+const int Max_Floor = 5;
+const int Max_Admins = 10;
+const int Max_Reviews = 100;
+
+Customer customer[Max_Customers];
+Room room[Max_Floor][MAX_Room_number];
+Review review[Max_Reviews];
+Admin admin[Max_Admins];
+
+
+
+//counters
+
+int customers_count =0;
+int admins_count =0;
+int reviews_count =0;
+
+
+#endif
+
 
