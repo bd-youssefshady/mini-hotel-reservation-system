@@ -1,1 +1,177 @@
+#ifndef FILEHANDLER_H
+#define FILEHANDLER_H
 
+#include <fstream>
+#include "structures.h"
+
+// saving data functions
+// _____________________________________________________________________________________________________
+// _____________________________________________________________________________________________________
+
+
+inline void save_customers(){
+    ofstream file("customers.txt");
+    for (int i = 0; i < customers_count; i++)
+    {
+       file  << customer[i].Customer_ID<< "\n"
+             << customer[i].name << "\n"
+             << customer[i].Credit_Card_Number<< "\n"
+             << customer[i].Email<< "\n"
+             << customer[i].Password<< "\n"
+             << customer[i].User_Name<< "\n"
+             << customer[i].Room_Number<< "\n"
+             << customer[i].Start_Date<< "\n"
+             << customer[i].End_Date<< "\n";
+    }
+    file.close();
+
+}
+
+inline void save_admins(){
+    ofstream file("admins.txt");
+    for (int i = 0; i < admins_count; i++)
+    {
+         file<< admin[i].adminID<< "\n"
+             << admin[i].password<< "\n"
+             << admin[i].userName<< "\n";
+    }
+    file.close();
+}
+
+inline void save_rooms(){
+    ofstream file ("rooms.txt");
+    for (int i = 0; i < Max_Floor ; i++)
+    {
+        for (int j = 0; j < MAX_Room_number; j++)
+        {
+            file << room[i][j].Booking_Status<< "\n"
+                 << room[i][j].Customer_Number<< "\n"
+                 << room[i][j].Room_Number<< "\n";
+        }
+    }
+        file.close();
+    
+}
+inline void save_reviews(){
+    ofstream file ("reviews.txt");
+    for (int i = 0; i < reviews_count; i++)
+    {
+        file << review[i].Review_ID<<"\n"
+             << review[i].Date<<"\n"
+             << review[i].Review_Content<<"\n"
+             << review[i].Room_Number<<"\n"
+             << review[i].Seen<<"\n";
+    }
+    file.close();
+}
+
+inline void save_all_data(){
+    save_admins();
+    save_customers();
+    save_reviews();
+    save_rooms();
+
+    cout<<"Data saved successfully!"<<"\n";
+
+}
+
+
+// loading data functions
+// _____________________________________________________________________________________________________
+// _____________________________________________________________________________________________________
+
+inline void load_customers(){
+    ifstream file("customers.txt");
+    for (int i = 0;i < Max_Customers; i++)
+    {
+        if (file >> customer[i].Customer_ID &&
+         customer[i].Customer_ID>0)
+
+        {
+            file >> customer[i].name 
+                 >> customer[i].Credit_Card_Number
+                 >> customer[i].Email
+                 >> customer[i].Password
+                 >> customer[i].User_Name
+                 >> customer[i].Room_Number
+                 >> customer[i].Start_Date
+                 >> customer[i].End_Date;
+
+                 customers_count++;
+        }
+        
+    }
+    file.close();
+    
+}
+
+inline void load_admins(){
+    ifstream file("admins.txt");
+    for (int i = 0; i < Max_Admins; i++)
+    {
+        if (file >> admin[i].adminID &&
+         admin[i].adminID > 0)
+        {
+            file >> admin[i].password
+                 >> admin[i].userName;
+
+                 admins_count++;
+        }
+        
+    }
+    file.close();
+
+}
+
+inline void load_rooms(){
+    ifstream file("rooms.txt");
+    for (int i = 0; i < Max_Floor; i++)
+    {
+        for (int j = 0; j < MAX_Room_number; j++)
+        {
+        
+            file >> room[i][j].Booking_Status
+                 >> room[i][j].Customer_Number
+                 >> room[i][j].Room_Number;
+          
+        }
+        
+    }
+    
+    file.close();
+}
+
+
+inline void load_reviews(){
+    ifstream file("reviews.txt");
+    for (size_t i = 0; i < Max_Reviews; i++)
+    {
+        if (file >> review[i].Review_ID && 
+        review[i].Review_ID>0)
+        {
+            file >> review[i].Date
+                 >> review[i].Review_Content
+                 >> review[i].Room_Number
+                 >> review[i].Seen;
+
+                 reviews_count++;
+        }
+        
+    }
+    file.close();
+}
+
+inline void load_all_data(){
+
+    customers_count = 0;
+    admins_count = 0;
+    reviews_count = 0;
+
+     load_admins();
+     load_customers();
+     load_reviews();
+     load_rooms();
+     cout << "Data loaded successfully!" << "\n" ;
+}
+
+#endif
