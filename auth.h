@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <iostream>
-#include "structs.h" 
+#include "structures.h"
 
 using namespace std;
 
@@ -103,8 +103,5 @@ inline bool deleteAccount(int& index) {
     return true; 
 }
 
-<<<<<<< HEAD
-=======
 // viewaccount () etmsah 3shan mknsh le lazma  el gui hy2ra 3ala tol
 // The GUI will just read the customer array directly to display the profile info.
->>>>>>> a256b817604ae29738b8aaaa92ea1e11618e2422
