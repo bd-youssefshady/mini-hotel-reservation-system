@@ -9,7 +9,7 @@ using namespace std;
 
 // de function el sign up
 
-void signUp() {
+inline void signUp() {
     if (customers_count >= Max_Customers) {
         cout << "Sorry, the system is full and we Cannot add more customers." << endl;
         return;
@@ -57,7 +57,7 @@ void signUp() {
 
 // de function el login
 
-int login() {
+inline int login() {
     string username, password;
 
     cout << "\n--- Login ---" << endl;
@@ -82,7 +82,7 @@ int login() {
 
 // el function de bn3ml beha view ll account w el informations bta3t el user
 
-void viewAccount(int index) {
+inline void viewAccount(int index) {
     if (index == -1) {
         cout << "You are not logged in." << endl;
         return;
@@ -101,7 +101,7 @@ void viewAccount(int index) {
 
 // el function de bn3ml beha edit ll accounts
 
-void editAccount(int index) {
+inline void editAccount(int index) {
     if (index == -1) {
         cout << "You are not logged in." << endl;
         return;
@@ -123,7 +123,7 @@ void editAccount(int index) {
 
 // el function de bn3ml beha delete ll accounts
 
-void deleteAccount(int& index) {
+inline void deleteAccount(int& index) {
     if (index == -1) {
         cout << "You are not logged in." << endl;
         return;
