@@ -1,50 +1,41 @@
-#include <iostream>
+#pragma once
 #include <string>
-#include "structures.h"
+#include <iostream>
+#include "structs.h" 
 
 using namespace std;
- 
 
-// customer authentication & account functions
 
-// de function el sign up
 
-inline void signUp() {
+// 1. SIGN UP 
+// returns 0 = Success, 1 = System Full, 2 = Username Taken, 3 = Password too short
+inline int signUp(string name, string email, string username, string password, string ccn) {
     if (customers_count >= Max_Customers) {
-        cout << "Sorry, the system is full and we Cannot add more customers." << endl;
-        return;
+        return 1; // System full
     }
 
-    Customer newCustomer;
+    // Password validation check
+    if (password.length() < 6) {
+        return 3; // Password too short
+    }
 
-    newCustomer.Customer_ID = customers_count + 1;
-
-    cout << "\n--- Sign Up ---" << endl;
-
-    cout << "Enter your name: ";
-    cin >> newCustomer.name;
-
-    cout << "Enter your email: ";
-    cin >> newCustomer.Email;
-
-    cout << "Enter your username: ";
-    cin >> newCustomer.User_Name;
-
-    // hena hn3ml check nshof el username mawgod wla la 
+    
     for (int i = 0; i < customers_count; i++) {
-        if (customer[i].User_Name == newCustomer.User_Name) {
-            cout << "This username already exists Please choose another one." << endl;
-            return;
+        if (customer[i].User_Name == username) {
+            return 2; // Username taken
         }
     }
 
-    cout << "Enter your password: ";
-    cin >> newCustomer.Password;
+    // Create the new customer using the parameters
+    Customer newCustomer;
+    newCustomer.Customer_ID = customers_count + 1;
+    newCustomer.name = name;
+    newCustomer.Email = email;
+    newCustomer.User_Name = username;
+    newCustomer.Password = password;
+    newCustomer.Credit_Card_Number = ccn;
 
-    cout << "Enter your credit card number: ";
-    cin >> newCustomer.Credit_Card_Number;
-
-    // Room info htbd2 fadya (elly hy3ml el Room Functions hyb2a ymlaha)
+    // Room info starts empty
     newCustomer.Room_Number = -1;
     newCustomer.Start_Date = "";
     newCustomer.End_Date = "";
@@ -52,101 +43,65 @@ inline void signUp() {
     customer[customers_count] = newCustomer;
     customers_count++;
 
-    cout << "Account created successfully, Your ID is: " << newCustomer.Customer_ID << endl;
+    return 0; // Account successfully created
 }
 
-// de function el login
-
-inline int login() {
-    string username, password;
-
-    cout << "\n--- Login ---" << endl;
-
-    cout << "Enter your username: ";
-    cin >> username;
-
-    cout << "Enter your password: ";
-    cin >> password;
-
+// 2. LOGIN 
+// returns the index of the customer if successful, or -1 if failed
+inline int login(string username, string password) {
     for (int i = 0; i < customers_count; i++) {
-        if (customer[i].User_Name == username &&
-            customer[i].Password == password) {
-            cout << "Welcome back mester: " << customer[i].name << "!" << endl;
-            return i; // return el index elly mtsgl 3leh el data bta3t el customer w de btb2a ma3molha save f el file stream
+        if (customer[i].User_Name == username && customer[i].Password == password) {
+            return i; // Login success! Return their index in the array
+        }
+    }
+    return -1; // Login failed
+}
+
+// 3. edit account
+// returns true if successful, false if they aren't logged in
+inline bool editAccount(int index, string newName, string newEmail, string newCCN) {
+    if (index == -1) {
+        return false; 
+    }
+
+    customer[index].name = newName;
+    customer[index].Email = newEmail;
+    customer[index].Credit_Card_Number = newCCN;
+
+    return true; 
+}
+
+// 4. DELETE ACCOUNT
+// el gui hena hys2al are you sure ableha 
+inline bool deleteAccount(int& index) {
+    if (index == -1) {
+        return false;
+    }
+
+    // FREE THE ROOM FIRST: Search the 2D array to find their room and un-book it
+    if (customer[index].Room_Number != -1) {
+        int roomNum = customer[index].Room_Number;
+        
+        for (int f = 0; f < Max_Floor; f++) {
+            for (int r = 0; r < MAX_Room_number; r++) {
+                if (room[f][r].Room_Number == roomNum) {
+                    // Set Booking_Status to 0 (Assuming 0 means free/unbooked)
+                    room[f][r].Booking_Status = 0; 
+                    break; 
+                }
+            }
         }
     }
 
-    cout << "Wrong username or password Please try again." << endl;
-    return -1; // el -1 m3naha en el login failed y3ne ka2nna m3mlnash login
-}
-
-// el function de bn3ml beha view ll account w el informations bta3t el user
-
-inline void viewAccount(int index) {
-    if (index == -1) {
-        cout << "You are not logged in." << endl;
-        return;
-    }
-
-    cout << "\n--- Your Account Info ---" << endl;
-    cout << "ID          : " << customer[index].Customer_ID << endl;
-    cout << "Name        : " << customer[index].name << endl;
-    cout << "Email       : " << customer[index].Email << endl;
-    cout << "Username    : " << customer[index].User_Name << endl;
-    cout << "Credit Card : " << customer[index].Credit_Card_Number << endl;
-    cout << "Room Number : " << customer[index].Room_Number << endl;
-    cout << "Start Date  : " << customer[index].Start_Date << endl;
-    cout << "End Date    : " << customer[index].End_Date << endl;
-}
-
-// el function de bn3ml beha edit ll accounts
-
-inline void editAccount(int index) {
-    if (index == -1) {
-        cout << "You are not logged in." << endl;
-        return;
-    }
-
-    cout << "\n--- Edit Account ---" << endl;
-
-    cout << "Enter new name (current: " << customer[index].name << "): ";
-    cin >> customer[index].name;
-
-    cout << "Enter new email (current: " << customer[index].Email << "): ";
-    cin >> customer[index].Email;
-
-    cout << "Enter new credit card number: ";
-    cin >> customer[index].Credit_Card_Number;
-
-    cout << "Account updated successfully." << endl;
-}
-
-// el function de bn3ml beha delete ll accounts
-
-inline void deleteAccount(int& index) {
-    if (index == -1) {
-        cout << "You are not logged in." << endl;
-        return;
-    }
-
-    string confirm;
-    cout << "Are you sure you want to delete your account? (yes/no): ";
-    cin >> confirm;
-
-    if (confirm != "yes") {
-        cout << "Account deletion cancelled." << endl;
-        return;
-    }
-
-    // hena hn7rk kol index khatwa l wra b7es myb2ash fe gap f el array lama n3ml delete l ay account
+    // Shift array left to close the gap and keep data organized
     for (int i = index; i < customers_count - 1; i++) {
         customer[i] = customer[i + 1];
     }
 
     customers_count--;
-    index = -1; // hena bn2ll el users wa7d b7es nb2a 3mlna log out lly 3awz
-    cout << "Account deleted successfully." << endl;
+    index = -1; // Log them out by resetting the index
+    return true; 
 }
 
-// de 3shan nrg3 ll main menu
-
+// viewaccount () etmsah 3shan mknsh le lazma  el gui hy2ra 3ala tol
+// The GUI will just read the customer array directly to display the profile info.
