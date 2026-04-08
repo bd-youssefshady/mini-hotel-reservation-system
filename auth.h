@@ -1,22 +1,9 @@
 #include <iostream>
 #include <string>
+#include "structures.h"
+
 using namespace std;
-
-struct Customer {
-    int Customer_ID;
-    string name;
-    string Email;
-    string User_Name;
-    string Password;
-    string Credit_Card_Number;
-    int Room_Number;
-    string Start_Date;
-    string End_Date;
-};
-
-const int Max_Customers = 100;
-Customer customer[Max_Customers];
-int customers_count = 0;
+ 
 
 // customer authentication & account functions
 
@@ -163,55 +150,3 @@ void deleteAccount(int& index) {
 
 // de 3shan nrg3 ll main menu
 
-int main() {
-    int loggedInIndex = -1; // el -1 m3naha en m7dsh 3ml logged in zy ma etfa2na
-    int choice;
-
-    cout << "===== Mini Hotel Reservation System =====" << endl;
-
-    while (true) {
-        cout << "\n--- Main Menu ---" << endl;
-        cout << "1. Sign Up" << endl;
-        cout << "2. Login" << endl;
-        cout << "3. View Account" << endl;
-        cout << "4. Edit Account" << endl;
-        cout << "5. Delete Account" << endl;
-        cout << "6. Logout" << endl;
-        cout << "0. Exit" << endl;
-        cout << "Enter your choice: ";
-        cin >> choice;
-
-        if (choice == 1) {
-            signUp();
-        }
-        else if (choice == 2) {
-            loggedInIndex = login();
-        }
-        else if (choice == 3) {
-            viewAccount(loggedInIndex);
-        }
-        else if (choice == 4) {
-            editAccount(loggedInIndex);
-        }
-        else if (choice == 5) {
-            deleteAccount(loggedInIndex);
-        }
-        else if (choice == 6) {
-            if (loggedInIndex == -1) {
-                cout << "You are not logged in!" << endl;
-            }
-            else {
-                cout << "Goodbye, " << customer[loggedInIndex].name << "!" << endl;
-                loggedInIndex = -1;
-            }
-        }
-        else if (choice == 0) {
-            cout << "Exiting... Goodbye!" << endl;
-            break;
-        }
-        else {
-            cout << "Invalid choice. Please try again." << endl;
-        }
-    }
-    return 0;
-}
