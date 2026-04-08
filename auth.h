@@ -148,5 +148,3 @@ inline void deleteAccount(int& index) {
     cout << "Account deleted successfully." << endl;
 }
 
-// de 3shan nrg3 ll main menu
-
