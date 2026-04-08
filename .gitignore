@@ -1,4 +1,29 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# IDE specific files
 .vscode/
 .idea/
 *.suo
+
+# Qt Creator specific files
+.qtcreator/
 *.user
+*.user.*
+
+# Ignore Qt build folders (CRITICAL)
+build/
+build-*/
+
+# Ignore compiled binaries and executables
+*.exe
+*.o
+*.out
+
+# Ignore specific extensionless binaries from the team
+auth
+fileHandler

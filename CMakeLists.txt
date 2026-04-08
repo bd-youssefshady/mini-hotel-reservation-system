@@ -23,6 +23,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(mini-hotel-reservation-system
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
+        Admin.h admins.txt auth.h CMakeLists.txt Customer.h customers.txt fileHandler fileHandler.h README.md Review.h reviews.txt Room.h rooms.txt structures.h
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET mini-hotel-reservation-system APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
