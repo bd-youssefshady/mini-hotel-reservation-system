@@ -1,3 +1,5 @@
+// DONT WRITE CODE HERE
+
 #include "mainwindow.h"
 
 #include <QApplication>
