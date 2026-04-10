@@ -17,6 +17,15 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
+private slots:
+    void on_createaccountbutton_clicked();
+
+    void on_adminbutton_clicked();
+
+    void on_createaccountbutton_2_clicked();
+
+    void on_adminbutton_2_clicked();
+
 private:
     Ui::MainWindow *ui;
 };
