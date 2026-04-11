@@ -7,10 +7,14 @@ using namespace std;
 
 
 
-// 1. SIGN UP 
-// returns 0 = Success, 1 = System Full, 2 = Username Taken, 3 = Password too short
+// 1. SIGN UP
+// returns 0 = Success, 1 = System Full, 2 = Username Taken, 3 = Password too short , 4 = empty
 inline int signUp(string name, string email, string username, string password, string ccn) {
+    if (name.empty() || email.empty() || username.empty() || password.empty()){
+        return 4;
+    }
     if (customers_count >= Max_Customers) {
+
         return 1; // System full
     }
 

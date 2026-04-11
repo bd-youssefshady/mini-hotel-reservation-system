@@ -26,6 +26,8 @@ private slots:
 
     void on_adminbutton_2_clicked();
 
+    void on_loginbutton_3_clicked();
+
 private:
     Ui::MainWindow *ui;
 };

@@ -30,8 +30,26 @@ QLabel#Ladmin{
 color:#ffcf40;
 font-size:30px;
 }
-
-</string>
+QMessageBox {
+    background-color: #0f121d;
+}
+QMessageBox QLabel {
+    color: #f1c40f;
+    font-size: 14px;
+}
+QPushButton {
+    background-color: #f1c40f;
+    color: #1a1e2e;
+    border-radius: 6px;
+    padding: 6px 20px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #ffbf00;
+}
+QPushButton:pressed {
+    background-color: #bf9b30;
+}</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -41,7 +59,7 @@ font-size:30px;
        <string notr="true"/>
       </property>
       <property name="currentIndex">
-       <number>0</number>
+       <number>1</number>
       </property>
       <widget class="QWidget" name="main_page">
        <widget class="QPushButton" name="adminbutton">
@@ -188,7 +206,7 @@ QPushButton:pressed {
          <enum>Qt::Orientation::Horizontal</enum>
         </property>
        </widget>
-       <widget class="QWidget" name="">
+       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
          <rect>
           <x>290</x>
@@ -233,6 +251,9 @@ QPushButton:pressed {
              <height>40</height>
             </size>
            </property>
+           <property name="echoMode">
+            <enum>QLineEdit::EchoMode::Password</enum>
+           </property>
            <property name="placeholderText">
             <string>Enter your password</string>
            </property>
@@ -240,7 +261,7 @@ QPushButton:pressed {
          </item>
         </layout>
        </widget>
-       <widget class="QWidget" name="">
+       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
          <rect>
           <x>0</x>
@@ -303,9 +324,9 @@ QPushButton:pressed {
        <widget class="Line" name="line_2">
         <property name="geometry">
          <rect>
-          <x>270</x>
-          <y>120</y>
-          <width>550</width>
+          <x>260</x>
+          <y>86</y>
+          <width>580</width>
           <height>2</height>
          </rect>
         </property>
@@ -398,13 +419,13 @@ QPushButton:pressed {
          <string>Back to sign in</string>
         </property>
        </widget>
-       <widget class="QWidget" name="">
+       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
          <rect>
           <x>260</x>
-          <y>160</y>
+          <y>110</y>
           <width>581</width>
-          <height>331</height>
+          <height>381</height>
          </rect>
         </property>
         <layout class="QVBoxLayout" name="verticalLayout_2">
@@ -422,7 +443,7 @@ QPushButton:pressed {
           </widget>
          </item>
          <item>
-          <widget class="QLineEdit" name="lineEdit">
+          <widget class="QLineEdit" name="line_name">
            <property name="enabled">
             <bool>true</bool>
            </property>
@@ -451,7 +472,7 @@ QPushButton:pressed {
           </widget>
          </item>
          <item>
-          <widget class="QLineEdit" name="lineEdit_2">
+          <widget class="QLineEdit" name="line_email">
            <property name="maximumSize">
             <size>
              <width>16777215</width>
@@ -477,7 +498,7 @@ QPushButton:pressed {
           </widget>
          </item>
          <item>
-          <widget class="QLineEdit" name="lineEdit_3">
+          <widget class="QLineEdit" name="line_user">
            <property name="maximumSize">
             <size>
              <width>16777215</width>
@@ -503,25 +524,59 @@ QPushButton:pressed {
           </widget>
          </item>
          <item>
-          <widget class="QLineEdit" name="lineEdit_4">
+          <widget class="QLineEdit" name="line_pass">
            <property name="maximumSize">
             <size>
              <width>16777215</width>
              <height>40</height>
             </size>
            </property>
+           <property name="echoMode">
+            <enum>QLineEdit::EchoMode::Password</enum>
+           </property>
            <property name="placeholderText">
-            <string>Chose a password (min 6 characters)</string>
+            <string>Choose a password (min 6 characters)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_7">
+           <property name="font">
+            <font>
+             <pointsize>-1</pointsize>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="text">
+            <string>CREDIT CARD (OPTIONAL IF PAYING CASH)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="line_card">
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="font">
+            <font>
+             <bold>false</bold>
+            </font>
+           </property>
+           <property name="placeholderText">
+            <string>e.g : 41111111111111</string>
            </property>
           </widget>
          </item>
         </layout>
        </widget>
-       <widget class="QWidget" name="">
+       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
          <rect>
           <x>0</x>
-          <y>40</y>
+          <y>20</y>
           <width>1081</width>
           <height>42</height>
          </rect>
@@ -637,7 +692,7 @@ QPushButton:pressed {
          <bool>false</bool>
         </property>
        </widget>
-       <widget class="QWidget" name="">
+       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
          <rect>
           <x>290</x>
@@ -694,6 +749,9 @@ QPushButton:pressed {
              <height>40</height>
             </size>
            </property>
+           <property name="echoMode">
+            <enum>QLineEdit::EchoMode::Password</enum>
+           </property>
            <property name="placeholderText">
             <string>Enter your password</string>
            </property>
@@ -704,9 +762,9 @@ QPushButton:pressed {
        <widget class="QPushButton" name="adminbutton_2">
         <property name="geometry">
          <rect>
-          <x>20</x>
+          <x>60</x>
           <y>30</y>
-          <width>151</width>
+          <width>61</width>
           <height>29</height>
          </rect>
         </property>
@@ -734,7 +792,7 @@ QPushButton:pressed {
          <bool>true</bool>
         </property>
        </widget>
-       <widget class="QWidget" name="">
+       <widget class="QWidget" name="layoutWidget">
         <property name="geometry">
          <rect>
           <x>0</x>
@@ -799,7 +857,7 @@ QPushButton:pressed {
      <x>0</x>
      <y>0</y>
      <width>1100</width>
-     <height>25</height>
+     <height>21</height>
     </rect>
    </property>
   </widget>

@@ -13,12 +13,12 @@ inline void save_customers(){
     ofstream file("customers.txt");
     for (int i = 0; i < customers_count; i++)
     {
-       file  << customer[i].Customer_ID<< "\n"
+        file  << customer[i].Customer_ID<< "\n"
              << customer[i].name << "\n"
-             << customer[i].Credit_Card_Number<< "\n"
+             << customer[i].User_Name<< "\n"
              << customer[i].Email<< "\n"
              << customer[i].Password<< "\n"
-             << customer[i].User_Name<< "\n"
+             << customer[i].Credit_Card_Number<< "\n"
              << customer[i].Room_Number<< "\n"
              << customer[i].Start_Date<< "\n"
              << customer[i].End_Date<< "\n";
@@ -50,7 +50,7 @@ inline void save_rooms(){
         }
     }
         file.close();
-    
+
 }
 inline void save_reviews(){
     ofstream file ("reviews.txt");
@@ -71,7 +71,7 @@ inline void save_all_data(){
     save_reviews();
     save_rooms();
 
-    cout<<"Data saved successfully!"<<"\n";
+
 
 }
 
@@ -80,29 +80,32 @@ inline void save_all_data(){
 // _____________________________________________________________________________________________________
 // _____________________________________________________________________________________________________
 
+// changed to getline because >> only takes the first name
 inline void load_customers(){
     ifstream file("customers.txt");
-    for (int i = 0;i < Max_Customers; i++)
+    for (int i = 0; i < Max_Customers; i++)
     {
         if (file >> customer[i].Customer_ID &&
-         customer[i].Customer_ID>0)
-
+            customer[i].Customer_ID > 0)
         {
-            file >> customer[i].name 
-                 >> customer[i].Credit_Card_Number
-                 >> customer[i].Email
-                 >> customer[i].Password
-                 >> customer[i].User_Name
-                 >> customer[i].Room_Number
-                 >> customer[i].Start_Date
-                 >> customer[i].End_Date;
+            file.ignore();
 
-                 customers_count++;
+            getline(file, customer[i].name);
+            getline(file, customer[i].User_Name);
+            getline(file, customer[i].Email);
+            getline(file, customer[i].Password);
+            getline(file, customer[i].Credit_Card_Number);
+
+            file >> customer[i].Room_Number;
+            file.ignore();
+
+            getline(file, customer[i].Start_Date);
+            getline(file, customer[i].End_Date);
+
+            customers_count++;
         }
-        
     }
     file.close();
-    
 }
 
 inline void load_admins(){
@@ -110,17 +113,17 @@ inline void load_admins(){
     for (int i = 0; i < Max_Admins; i++)
     {
         if (file >> admin[i].adminID &&
-         admin[i].adminID > 0)
+            admin[i].adminID > 0)
         {
-            file >> admin[i].password
-                 >> admin[i].userName;
+            file.ignore();
 
-                 admins_count++;
+            getline(file, admin[i].password);
+            getline(file, admin[i].userName);
+
+            admins_count++;
         }
-        
     }
     file.close();
-
 }
 
 inline void load_rooms(){
@@ -129,15 +132,15 @@ inline void load_rooms(){
     {
         for (int j = 0; j < MAX_Room_number; j++)
         {
-        
+
             file >> room[i][j].Booking_Status
                  >> room[i][j].Customer_Number
                  >> room[i][j].Room_Number;
-          
+
         }
-        
+
     }
-    
+
     file.close();
 }
 
@@ -146,7 +149,7 @@ inline void load_reviews(){
     ifstream file("reviews.txt");
     for (size_t i = 0; i < Max_Reviews; i++)
     {
-        if (file >> review[i].Review_ID && 
+        if (file >> review[i].Review_ID &&
         review[i].Review_ID>0)
         {
             file >> review[i].Date
@@ -156,7 +159,7 @@ inline void load_reviews(){
 
                  reviews_count++;
         }
-        
+
     }
     file.close();
 }
@@ -171,7 +174,7 @@ inline void load_all_data(){
      load_customers();
      load_reviews();
      load_rooms();
-     cout << "Data loaded successfully!" << "\n" ;
+
 }
 
 #endif
