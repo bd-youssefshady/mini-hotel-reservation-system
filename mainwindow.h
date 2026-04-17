@@ -28,6 +28,8 @@ private slots:
 
     void on_loginbutton_3_clicked();
 
+    void on_loginbutton_clicked();
+
 private:
     Ui::MainWindow *ui;
 };

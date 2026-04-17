@@ -3,13 +3,13 @@
 #include "Admin.h"
 #include "auth.h"
 #include "fileHandler.h"
+#include "customerui.h"
 #include "Review.h"
 #include "Room.h"
 #include "customer.h"
 #include <string>
 #include <QMessageBox>
 #include <QDir>
-#include "popups.h"
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -62,6 +62,8 @@ void MainWindow::on_loginbutton_3_clicked()
     string ccn = ui->line_card->text().toStdString();
     int result = signUp(name,email,username,password,ccn);
     if (result == 0){
+        save_all_data();
+
         QMessageBox::information(this, "Success!", "Account created! You can now log in.");
         ui->line_name->clear();
         ui->line_email->clear();
@@ -76,3 +78,23 @@ void MainWindow::on_loginbutton_3_clicked()
 
 }
 
+
+
+
+
+void MainWindow::on_loginbutton_clicked()
+{
+    string username = ui->username_line->text().toStdString();
+    string password = ui->pass_line->text().toStdString();
+    int index = login(username , password);
+
+    if (index != -1){
+        QString actualusername = QString::fromStdString(customer[index].User_Name);
+        QString ID = QString::number(customer[index].Customer_ID);
+        customerUI*userui = new customerUI(actualusername ,ID , this);
+        userui->exec();
+
+    }
+    else QMessageBox::warning(this, "Error", "Username or Password doesn't exist");
+
+}

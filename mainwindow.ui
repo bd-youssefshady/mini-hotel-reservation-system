@@ -37,6 +37,9 @@ QMessageBox QLabel {
     color: #f1c40f;
     font-size: 14px;
 }
+
+QMessageBox QPushButton {
+QPushButton {
 QPushButton {
     background-color: #f1c40f;
     color: #1a1e2e;
@@ -44,10 +47,16 @@ QPushButton {
     padding: 6px 20px;
     font-weight: bold;
 }
+QMessageBox QPushButton:hover {
+    background-color: #ffbf00;
+}
+QMessageBox QPushButton:pressed {
+
 QPushButton:hover {
     background-color: #ffbf00;
 }
 QPushButton:pressed {
+
     background-color: #bf9b30;
 }</string>
   </property>
@@ -59,16 +68,18 @@ QPushButton:pressed {
        <string notr="true"/>
       </property>
       <property name="currentIndex">
+       <number>2</number>
+       <number>1</number>
        <number>1</number>
       </property>
       <widget class="QWidget" name="main_page">
        <widget class="QPushButton" name="adminbutton">
         <property name="geometry">
          <rect>
-          <x>950</x>
+          <x>930</x>
           <y>30</y>
           <width>121</width>
-          <height>29</height>
+          <height>21</height>
          </rect>
         </property>
         <property name="styleSheet">
@@ -109,22 +120,16 @@ QPushButton:pressed {
         </property>
         <property name="styleSheet">
          <string notr="true">QPushButton {
-    /* Dark blue background */
     background-color: #f1c40f;  
-    /* Gold/Yellow text */
     color: #1a1e2e; 
-    /* Gold border */
     border: 3px solid #1a1e2e; 
-    /* Rounded corners */
     border-radius: 9px; 
     font-weight: bold;
     font-size: 15px;
 }
-
 QPushButton:hover {
-    background-color: #ffbf00; 
+    background-color: #C2B067; 
 }
-
 QPushButton:pressed {
     background-color: #bf9b30; 
 }</string>
@@ -139,10 +144,10 @@ QPushButton:pressed {
        <widget class="QLabel" name="label_title2">
         <property name="geometry">
          <rect>
-          <x>430</x>
-          <y>125</y>
+          <x>420</x>
+          <y>120</y>
           <width>251</width>
-          <height>20</height>
+          <height>31</height>
          </rect>
         </property>
         <property name="text">
@@ -191,7 +196,7 @@ QPushButton:pressed {
          <rect>
           <x>290</x>
           <y>180</y>
-          <width>480</width>
+          <width>490</width>
           <height>3</height>
          </rect>
         </property>
@@ -299,6 +304,9 @@ QPushButton:pressed {
            <property name="autoFillBackground">
             <bool>false</bool>
            </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
            <property name="text">
             <string> GRAND HOTEL </string>
            </property>
@@ -321,6 +329,11 @@ QPushButton:pressed {
        </widget>
       </widget>
       <widget class="QWidget" name="createpage">
+       <property name="font">
+        <font>
+         <bold>false</bold>
+        </font>
+       </property>
        <widget class="Line" name="line_2">
         <property name="geometry">
          <rect>
@@ -355,20 +368,16 @@ QPushButton:pressed {
         </property>
         <property name="styleSheet">
          <string notr="true">QPushButton {
-    /* Dark blue background */
     background-color: #f1c40f;  
-    /* Gold/Yellow text */
     color: #1a1e2e; 
-    /* Gold border */
     border: 3px solid #1a1e2e; 
-    /* Rounded corners */
     border-radius: 9px; 
     font-weight: bold;
     font-size: 15px;
 }
 
 QPushButton:hover {
-    background-color: #ffbf00; 
+    background-color: #C2B067; 
 }
 
 QPushButton:pressed {
@@ -665,20 +674,16 @@ font-size:30px;
         </property>
         <property name="styleSheet">
          <string notr="true">QPushButton {
-    /* Dark blue background */
     background-color: #f1c40f;  
-    /* Gold/Yellow text */
     color: #1a1e2e; 
-    /* Gold border */
     border: 3px solid #1a1e2e; 
-    /* Rounded corners */
     border-radius: 9px; 
     font-weight: bold;
     font-size: 15px;
 }
 
 QPushButton:hover {
-    background-color: #ffbf00; 
+    background-color: #C2B067; 
 }
 
 QPushButton:pressed {
@@ -762,11 +767,25 @@ QPushButton:pressed {
        <widget class="QPushButton" name="adminbutton_2">
         <property name="geometry">
          <rect>
+          <x>80</x>
+          <y>39</y>
+          <width>61</width>
+          <height>21</height>
+
           <x>60</x>
           <y>30</y>
           <width>61</width>
           <height>29</height>
+
          </rect>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>-1</pointsize>
+          <italic>false</italic>
+          <bold>true</bold>
+          <underline>false</underline>
+         </font>
         </property>
         <property name="styleSheet">
          <string notr="true">QPushButton {

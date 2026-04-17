@@ -32,6 +32,10 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
 
+
+        adminui.h adminui.cpp adminui.ui
+        customerui.h customerui.cpp customerui.ui
+
     )
 else()
     add_executable(mini-hotel-reservation-system

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>customerUI</class>
+ <widget class="QDialog" name="customerUI">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    background-color: #0f121d;
+}
+
+QLabel {
+color:#a3a3a3;
+font-size:17px;
+}
+QLabel#wel_label{
+color:#ffcf40;
+font-size:30px;
+}
+QLabel#Ladmin{
+color:#ffcf40;
+font-size:30px;
+}
+QMessageBox {
+    background-color: #0f121d;
+}
+QMessageBox QLabel {
+    color: #f1c40f;
+    font-size: 14px;
+}
+QMessageBox QPushButton {
+    background-color: #f1c40f;
+    color: #1a1e2e;
+    border-radius: 6px;
+    padding: 6px 20px;
+    font-weight: bold;
+}
+QMessageBox QPushButton:hover {
+    background-color: #ffbf00;
+}
+QMessageBox QPushButton:pressed {
+    background-color: #bf9b30;
+}</string>
+  </property>
+  <widget class="QLabel" name="wel_label">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>0</y>
+     <width>261</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QLabel#wel_label{
+color:#ffcf40;
+font-size:25px;
+}</string>
+   </property>
+   <property name="text">
+    <string>Welcome</string>
+   </property>
+  </widget>
+  <widget class="Line" name="line">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>50</y>
+     <width>1151</width>
+     <height>2</height>
+    </rect>
+   </property>
+   <property name="maximumSize">
+    <size>
+     <width>16777215</width>
+     <height>2</height>
+    </size>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QFrame {
+    background-color: #bababa;
+    max-height: 2px;          
+    border: none;           
+}</string>
+   </property>
+   <property name="orientation">
+    <enum>Qt::Orientation::Horizontal</enum>
+   </property>
+  </widget>
+  <widget class="QTabWidget" name="tabWidget">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>70</y>
+     <width>1141</width>
+     <height>501</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QTabWidget::pane {
+    background-color: #1a1e2e;
+    border: 2px solid #bababa;;
+    border-radius: 6px;
+}
+QTabBar::tab {
+    padding: 12px 70px;
+    font-size: 14px;
+    margin-right: 4px;
+    border-radius: 7px;
+    background-color: #1a1e2e;
+}
+
+QTabBar::tab:selected {
+    background-color: #252a3d;
+    color: #ffcf40;
+    border-bottom: 2px solid #ffcf40;
+}
+
+QTabBar::tab:hover {
+    background-color: #252a3d;
+    color: #ffffff;
+}</string>
+   </property>
+   <property name="currentIndex">
+    <number>4</number>
+   </property>
+   <property name="elideMode">
+    <enum>Qt::TextElideMode::ElideLeft</enum>
+   </property>
+   <widget class="QWidget" name="Room">
+    <attribute name="title">
+     <string>Room Availability</string>
+    </attribute>
+   </widget>
+   <widget class="QWidget" name="tab_3">
+    <attribute name="title">
+     <string>Reserve / Cancel</string>
+    </attribute>
+   </widget>
+   <widget class="QWidget" name="tab_4">
+    <attribute name="title">
+     <string>My Booking</string>
+    </attribute>
+   </widget>
+   <widget class="QWidget" name="tab_2">
+    <property name="whatsThis">
+     <string/>
+    </property>
+    <attribute name="title">
+     <string>Add Review</string>
+    </attribute>
+   </widget>
+   <widget class="QWidget" name="tab">
+    <attribute name="title">
+     <string>Edit Account</string>
+    </attribute>
+   </widget>
+  </widget>
+  <widget class="QLabel" name="statuslabel">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>570</y>
+     <width>251</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>status g</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="logoutbtn">
+   <property name="geometry">
+    <rect>
+     <x>1060</x>
+     <y>0</y>
+     <width>101</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton {
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 20px;
+}
+
+QPushButton:hover {
+    background-color: #c0392b;
+}
+
+QPushButton:pressed {
+    background-color: #a93226;
+}</string>
+   </property>
+   <property name="text">
+    <string>Logout</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
