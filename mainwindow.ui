@@ -68,8 +68,6 @@ QPushButton:pressed {
        <string notr="true"/>
       </property>
       <property name="currentIndex">
-       <number>2</number>
-       <number>1</number>
        <number>1</number>
       </property>
       <widget class="QWidget" name="main_page">
@@ -354,7 +352,7 @@ QPushButton:pressed {
          <enum>Qt::Orientation::Horizontal</enum>
         </property>
        </widget>
-       <widget class="QPushButton" name="loginbutton_3">
+       <widget class="QPushButton" name="signupbtn">
         <property name="geometry">
          <rect>
           <x>430</x>
@@ -767,16 +765,10 @@ QPushButton:pressed {
        <widget class="QPushButton" name="adminbutton_2">
         <property name="geometry">
          <rect>
-          <x>80</x>
-          <y>39</y>
-          <width>61</width>
-          <height>21</height>
-
           <x>60</x>
           <y>30</y>
           <width>61</width>
           <height>29</height>
-
          </rect>
         </property>
         <property name="font">

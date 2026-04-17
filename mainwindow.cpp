@@ -53,7 +53,7 @@ void MainWindow::on_adminbutton_2_clicked()
 }
 
 
-void MainWindow::on_loginbutton_3_clicked()
+void MainWindow::on_signupbtn_clicked()
 {
     string name = ui->line_name->text().toStdString();
     string email = ui->line_email->text().toStdString();
@@ -75,6 +75,8 @@ void MainWindow::on_loginbutton_3_clicked()
     else if (result == 2) QMessageBox::warning(this, "Error", "Username already taken.");
     else if (result == 3) QMessageBox::warning(this, "Error", "Password must be 6+ characters.");
     else if (result == 4) QMessageBox::warning(this, "Error", "Name, email and username are required.");
+    else if (result == 5) QMessageBox::warning(this, "Error", "Username cant have spaces.");
+
 
 }
 
@@ -91,10 +93,12 @@ void MainWindow::on_loginbutton_clicked()
     if (index != -1){
         QString actualusername = QString::fromStdString(customer[index].User_Name);
         QString ID = QString::number(customer[index].Customer_ID);
-        customerUI*userui = new customerUI(actualusername ,ID , this);
-        userui->exec();
+        customerUI*userui = new customerUI(actualusername ,ID ,index, this);
+        userui->show();
 
     }
     else QMessageBox::warning(this, "Error", "Username or Password doesn't exist");
 
 }
+
+

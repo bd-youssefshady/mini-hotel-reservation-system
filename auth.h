@@ -8,7 +8,7 @@ using namespace std;
 
 
 // 1. SIGN UP
-// returns 0 = Success, 1 = System Full, 2 = Username Taken, 3 = Password too short , 4 = empty
+// returns 0 = Success, 1 = System Full, 2 = Username Taken, 3 = Password too short , 4 = empty , 5 = username has spaces
 inline int signUp(string name, string email, string username, string password, string ccn) {
     if (name.empty() || email.empty() || username.empty() || password.empty()){
         return 4;
@@ -21,6 +21,9 @@ inline int signUp(string name, string email, string username, string password, s
     // Password validation check
     if (password.length() < 6) {
         return 3; // Password too short
+    }
+    if (username.find(' ') != string::npos) {
+        return 5;
     }
 
     
@@ -62,17 +65,32 @@ inline int login(string username, string password) {
 }
 
 // 3. edit account
-// returns true if successful, false if they aren't logged in
-inline bool editAccount(int index, string newName, string newEmail, string newCCN) {
+// 0 success , 1 not logged in , 2 password too short
+inline int editAccount(int index, string newName, string newEmail, string newCCN, string newPassword) {
     if (index == -1) {
-        return false; 
+        return 1;
     }
 
-    customer[index].name = newName;
-    customer[index].Email = newEmail;
-    customer[index].Credit_Card_Number = newCCN;
+    // Only check password length if they actually typed a new one!
+    if (!newPassword.empty() && newPassword.length() < 6) {
+        return 2; // Failed: Password too short
+    }
 
-    return true; 
+
+        if (!newName.empty()) {
+        customer[index].name = newName;
+    }
+    if (!newEmail.empty()) {
+        customer[index].Email = newEmail;
+    }
+    if (!newCCN.empty()) {
+        customer[index].Credit_Card_Number = newCCN;
+    }
+    if (!newPassword.empty()) {
+        customer[index].Password = newPassword;
+    }
+
+    return 0;
 }
 
 // 4. DELETE ACCOUNT

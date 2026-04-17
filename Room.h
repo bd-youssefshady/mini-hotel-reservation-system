@@ -1,19 +1,21 @@
+#ifndef ROOM_H
+#define ROOM_H
 #include <iostream>
 #include "structures.h"
 using namespace std;
 
-void intRooms() {
+inline void intRooms() {
 	for (int i = 0; i <Max_Floor; i++) {
 		for (int j = 0; j < MAX_Room_number; j++) {
-			hotel[i][j].Room_Number = (i * 100) + j;// floor 1 , 101 102 103 104......
-			hotel[i][j].Customer_ID = -100;
-			hotel[i][j].Booking_Status = false;
+            room[i][j].Room_Number = (i * 100) + j;// floor 1 , 101 102 103 104......
+            room[i][j].Customer_Number = -1;
+            room[i][j].Booking_Status = false;
 		}
 	}
 }
 
-void CheckAvailableRooms(int floor, string Start_Date, string End_Date) {
-	if (floor < 0 || floor > Max_Floor) {//>=?
+inline void CheckAvailableRooms(int floor, string Start_Date, string End_Date) {
+    if (floor < 0 || floor >= Max_Floor) {//>=?
 		cout << "Invalid Floor." << endl;
 		return;
 	}
@@ -21,8 +23,8 @@ void CheckAvailableRooms(int floor, string Start_Date, string End_Date) {
 	cout << "Available Rooms on Floor : " << endl;
 
 	for (int j = 0; j < MAX_Room_number; j++) {
-		if (hotel[floor][j].Booking_Status == false) {
-			cout << hotel[floor][j].Room_Number << endl;
+        if (room[floor][j].Booking_Status == false) {
+            cout << room[floor][j].Room_Number << endl;
 			found = true;
 		}
 	}
@@ -31,19 +33,19 @@ void CheckAvailableRooms(int floor, string Start_Date, string End_Date) {
 	}
 }
 
-void Reserve_Room(int Room_Number, int Customer_ID, string Start_Date, string End_Date) {
+inline void Reserve_Room(int Room_Number, int Customer_ID, string Start_Date, string End_Date) {
 
 	int floor = Room_Number / 100; //201<<<< floor 1
 	int Room_Index = Room_Number % 100; //101 <<<< room 1
 
 	if (floor > Max_Floor || Room_Index > MAX_Room_number) {
 		cout << "Invalid room number." << endl;
-		return
+        return;
 	}
-	if (hotel[floor][Room_Index].Booking_Status == false) {
+    if (room[floor][Room_Index].Booking_Status == false) {
 
-		hotel[floor][Room_Index].Booking_Status = true;
-		hotel[floor][Room_Index].Customer_ID = Customer_ID
+        room[floor][Room_Index].Booking_Status = true;
+        room[floor][Room_Index].Customer_Number = Customer_ID;
 
 			cout << "Room reserved successfully" << endl;
 		return;
@@ -54,23 +56,24 @@ void Reserve_Room(int Room_Number, int Customer_ID, string Start_Date, string En
 
 }
 
-void Cancel_Reserve(int Room_Number) {
+inline void Cancel_Reserve(int Room_Number) {
 
 	int floor = Room_Number / 100;
 	int Room_Index = Room_Number % 100;
 
 	if (floor > Max_Floor || Room_Index > MAX_Room_number) {
 		cout << "Invalid room number." << endl;
-		return
+        return;
 	}
 
-	if (hotel[floor][Room_Index].Booking_Status == true) {
+    if (room[floor][Room_Index].Booking_Status == true) {
 
-		hotel[floor][Room_Index].Booking_Status = false;
-		hotel[floor][Room_Index].Customer_ID = -1;
+        room[floor][Room_Index].Booking_Status = false;
+        room[floor][Room_Index].Customer_Number = -1;
 		cout << "Reservation cancelled" << endl;
 	}
 	else
-		cout << "Room already not booked." << endl
+        cout << "Room already not booked." << endl;
 }
 
+#endif

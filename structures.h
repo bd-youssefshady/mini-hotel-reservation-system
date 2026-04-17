@@ -48,25 +48,21 @@ struct Admin {
 
 //global arrays section
 
-
 const int Max_Customers = 100;
 const int MAX_Room_number = 10;
 const int Max_Floor = 5;
 const int Max_Admins = 10;
 const int Max_Reviews = 100;
 
-Customer customer[Max_Customers];
-Room room[Max_Floor][MAX_Room_number];
-Review review[Max_Reviews];
-Admin admin[Max_Admins];
+inline Customer customer[Max_Customers];
+inline Room room[Max_Floor][MAX_Room_number];
+inline Review review[Max_Reviews];
+inline Admin admin[Max_Admins];
 
-
-
-//counters
-
-int customers_count =0;
-int admins_count =0;
-int reviews_count =0;
+// counters
+inline int customers_count = 0;
+inline int admins_count = 0;
+inline int reviews_count = 0;
 
 
 #endif
