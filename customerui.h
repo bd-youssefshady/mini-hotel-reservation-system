@@ -21,9 +21,15 @@ private slots:
     void on_savechange_clicked();
     void on_deletebtn_clicked();
 
+    void on_pushButton_clicked();
+
+
+
+    void on_searchbtn_clicked();
+
 private:
-    Ui::customerUI *ui;       // Only ONE of these now!
-    int customerIndex;       // Safely tucked in here
+    Ui::customerUI *ui;
+    int customerIndex;
 };
 
-#endif // CUSTOMERUI_H
+#endif

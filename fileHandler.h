@@ -128,19 +128,19 @@ inline void load_admins(){
 
 inline void load_rooms(){
     ifstream file("rooms.txt");
+    if (!file.good()) {
+        file.close();
+        return; // don't load if file doesn't exist
+    }
     for (int i = 0; i < Max_Floor; i++)
     {
         for (int j = 0; j < MAX_Room_number; j++)
         {
-
             file >> room[i][j].Booking_Status
-                 >> room[i][j].Customer_Number
-                 >> room[i][j].Room_Number;
-
+                >> room[i][j].Customer_Number
+                >> room[i][j].Room_Number;
         }
-
     }
-
     file.close();
 }
 
@@ -149,17 +149,18 @@ inline void load_reviews(){
     ifstream file("reviews.txt");
     for (size_t i = 0; i < Max_Reviews; i++)
     {
-        if (file >> review[i].Review_ID &&
-        review[i].Review_ID>0)
+        if (file >> review[i].Review_ID && review[i].Review_ID > 0)
         {
-            file >> review[i].Date
-                 >> review[i].Review_Content
-                 >> review[i].Room_Number
-                 >> review[i].Seen;
+            file.ignore();
 
-                 reviews_count++;
+            getline(file, review[i].Date);
+            getline(file, review[i].Review_Content);
+
+            file >> review[i].Room_Number
+                >> review[i].Seen;
+
+            reviews_count++;
         }
-
     }
     file.close();
 }

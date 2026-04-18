@@ -140,6 +140,383 @@ QTabBar::tab:hover {
     <attribute name="title">
      <string>Room Availability</string>
     </attribute>
+    <widget class="QGroupBox" name="groupBox_2">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>20</y>
+       <width>1051</width>
+       <height>131</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QGroupBox {
+    border: 1px solid #3f4563; 
+    border-radius: 6px;
+    
+    margin-top: 12px; 
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    
+    left: 15px; 
+    
+    padding: 0 5px; 
+    
+    color: #f1c40f; 
+    font-weight: bold;
+    font-size: 14px;
+}</string>
+     </property>
+     <property name="title">
+      <string>Search Criteria</string>
+     </property>
+     <widget class="QLabel" name="label_9">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>30</y>
+        <width>81</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Floor</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_10">
+      <property name="geometry">
+       <rect>
+        <x>310</x>
+        <y>30</y>
+        <width>131</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Check in </string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_11">
+      <property name="geometry">
+       <rect>
+        <x>570</x>
+        <y>30</y>
+        <width>151</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Check out</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="floorspinbox">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>60</y>
+        <width>141</width>
+        <height>42</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox {
+    background-color: #16264d;
+    color: white;
+    border: 1px solid #d1ac45;
+    border-radius: 6px;
+    padding: 6px 35px 6px 10px;
+    font-size: 14px;
+}
+
+QSpinBox:hover {
+    border: 1px solid #e0bb55;
+}</string>
+      </property>
+     </widget>
+     <widget class="QDateEdit" name="checkin">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>60</y>
+        <width>161</width>
+        <height>42</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QDateEdit {
+    background-color: #16264d;
+    color: white;
+    border: 1px solid #3d57a6;
+    border-radius: 6px;
+    padding: 6px 30px 6px 10px;
+}
+
+QDateEdit::drop-down {
+    border: none;
+    width: 25px;
+    background: transparent;
+}
+
+
+QCalendarWidget {
+    background-color: #1e1e2f;
+    color: white;
+    border: 1px solid #3d57a6;
+}
+
+QCalendarWidget QToolButton {
+    background-color: #173b6c;
+    color: #d1ac45;
+    border: none;
+    padding: 5px;
+}
+
+QCalendarWidget QToolButton:hover {
+    background-color: #244a9b;
+}
+
+QCalendarWidget QMenu {
+    background-color: #1e1e2f;
+    color: white;
+}
+
+QCalendarWidget QSpinBox {
+    background: #16264d;
+    color: white;
+    border: 1px solid #3d57a6;
+}
+
+QCalendarWidget QAbstractItemView {
+    selection-background-color: #244a9b;
+    selection-color: white;
+    background-color: #1e1e2f;
+    color: white;
+}
+
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #173b6c;
+}
+
+QCalendarWidget QTableView {
+    alternate-background-color: #1a1a2b;
+}
+
+QCalendarWidget QTableView:item {
+    padding: 5px;
+}
+
+QCalendarWidget QTableView:item:hover {
+    background-color: #244a9b;
+}
+
+QCalendarWidget QTableView:item:selected {
+    background-color: #d1ac45;
+    color: #0f1b3d;
+}</string>
+      </property>
+     </widget>
+     <widget class="QDateEdit" name="checkout">
+      <property name="geometry">
+       <rect>
+        <x>550</x>
+        <y>60</y>
+        <width>161</width>
+        <height>42</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QDateEdit {
+    background-color: #16264d;
+    color: white;
+    border: 1px solid #3d57a6;
+    border-radius: 6px;
+    padding: 6px 30px 6px 10px;
+}
+
+QDateEdit::drop-down {
+    border: none;
+    width: 25px;
+    background: transparent;
+}
+
+
+QCalendarWidget {
+    background-color: #1e1e2f;
+    color: white;
+    border: 1px solid #3d57a6;
+}
+
+QCalendarWidget QToolButton {
+    background-color: #173b6c;
+    color: #d1ac45;
+    border: none;
+    padding: 5px;
+}
+
+QCalendarWidget QToolButton:hover {
+    background-color: #244a9b;
+}
+
+QCalendarWidget QMenu {
+    background-color: #1e1e2f;
+    color: white;
+}
+
+QCalendarWidget QSpinBox {
+    background: #16264d;
+    color: white;
+    border: 1px solid #3d57a6;
+}
+
+QCalendarWidget QAbstractItemView {
+    selection-background-color: #244a9b;
+    selection-color: white;
+    background-color: #1e1e2f;
+    color: white;
+}
+
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #173b6c;
+}
+
+QCalendarWidget QTableView {
+    alternate-background-color: #1a1a2b;
+}
+
+QCalendarWidget QTableView:item {
+    padding: 5px;
+}
+
+QCalendarWidget QTableView:item:hover {
+    background-color: #244a9b;
+}
+
+QCalendarWidget QTableView:item:selected {
+    background-color: #d1ac45;
+    color: #0f1b3d;
+}</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="searchbtn">
+      <property name="geometry">
+       <rect>
+        <x>750</x>
+        <y>50</y>
+        <width>251</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+    background-color: #1a1e2e; 
+    color: #f1c40f; 
+    border: 2px solid #f1c40f; 
+    border-radius: 8px; 
+    font-weight: bold;
+    font-size: 18px;
+}
+
+QPushButton:hover {
+    background-color: #2c314a; 
+}
+
+QPushButton:pressed {
+    background-color: #121520; 
+}</string>
+      </property>
+      <property name="text">
+       <string>Search Available Room</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QTableWidget" name="roomtable">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>160</y>
+       <width>1101</width>
+       <height>281</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">/* The main table area */
+QTableWidget {
+    background-color: #161a27;
+    gridline-color: #2a324a; /* Subtle grid lines */
+    color: white;
+    font-size: 14px;
+    border: 1px solid #3f4563;
+    border-radius: 4px;
+    outline: none; /* Removes the dotted line when clicking a cell */
+}
+
+/* Individual cells */
+QTableWidget::item {
+    padding: 10px;
+}
+
+/* Color when you click a row */
+QTableWidget::item:selected {
+    background-color: #2a324a;
+    color: #f1c40f; 
+}
+
+/* The Top Header Bar */
+QHeaderView::section {
+    background-color: #1c315e; /* The dark blue from your image */
+    color: #f1c40f;           /* Your signature gold */
+    padding: 8px;
+    font-weight: bold;
+    border: none;
+    border-right: 1px solid #2a324a; /* Small divider between columns */
+}
+
+/* Styling the Scrollbar to be thin and dark */
+QScrollBar:vertical {
+    border: none;
+    background: #0f121d;
+    width: 10px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #3f4563;
+    min-height: 20px;
+    border-radius: 5px;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px; /* Hides the arrows at top/bottom for a cleaner look */
+}</string>
+     </property>
+     <property name="editTriggers">
+      <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+     </property>
+     <attribute name="horizontalHeaderMinimumSectionSize">
+      <number>40</number>
+     </attribute>
+     <attribute name="horizontalHeaderDefaultSectionSize">
+      <number>550</number>
+     </attribute>
+     <column>
+      <property name="text">
+       <string>Room Number</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Floor</string>
+      </property>
+     </column>
+    </widget>
    </widget>
    <widget class="QWidget" name="reserve">
     <attribute name="title">
@@ -150,6 +527,161 @@ QTabBar::tab:hover {
     <attribute name="title">
      <string>My Booking</string>
     </attribute>
+    <widget class="QGroupBox" name="groupBox">
+     <property name="geometry">
+      <rect>
+       <x>110</x>
+       <y>50</y>
+       <width>651</width>
+       <height>211</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QGroupBox {
+    border: 1px solid #3f4563; 
+    border-radius: 6px;
+    
+    margin-top: 12px; 
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    
+    left: 15px; 
+    
+    padding: 0 5px; 
+    
+    color: #f1c40f; 
+    font-weight: bold;
+    font-size: 14px;
+}</string>
+     </property>
+     <property name="title">
+      <string>Current Booking Status</string>
+     </property>
+     <widget class="QWidget" name="">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>60</y>
+        <width>151</width>
+        <height>121</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QLabel" name="label_8">
+         <property name="styleSheet">
+          <string notr="true">QLabel#label_8{
+color:#ffcf40;
+font-size:17px;
+}</string>
+         </property>
+         <property name="text">
+          <string>Room Number :</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_6">
+         <property name="styleSheet">
+          <string notr="true">QLabel#label_6{
+color:#ffcf40;
+font-size:17px;
+}
+</string>
+         </property>
+         <property name="text">
+          <string>Check in Date:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_7">
+         <property name="styleSheet">
+          <string notr="true">QLabel#label_7{
+color:#ffcf40;
+font-size:17px;
+}</string>
+         </property>
+         <property name="text">
+          <string>Check out Date :</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="">
+      <property name="geometry">
+       <rect>
+        <x>200</x>
+        <y>60</y>
+        <width>161</width>
+        <height>121</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QLabel" name="booking_label">
+         <property name="text">
+          <string>No Active Booking</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="checkin_lab">
+         <property name="text">
+          <string>  ____</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="checkout_lab">
+         <property name="text">
+          <string>  ____</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QPushButton" name="pushButton">
+     <property name="geometry">
+      <rect>
+       <x>170</x>
+       <y>280</y>
+       <width>151</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #1a1e2e; 
+    color: #f1c40f; 
+    border: 2px solid #f1c40f; 
+    border-radius: 8px; 
+    font-weight: bold;
+    font-size: 18px;
+}
+
+QPushButton:hover {
+    background-color: #2c314a; 
+}
+
+QPushButton:pressed {
+    background-color: #121520; 
+}</string>
+     </property>
+     <property name="text">
+      <string>Refresh</string>
+     </property>
+    </widget>
    </widget>
    <widget class="QWidget" name="review">
     <property name="whatsThis">
@@ -250,7 +782,7 @@ QPushButton:pressed {
       <string>Save Changes</string>
      </property>
     </widget>
-    <widget class="QWidget" name="">
+    <widget class="QWidget" name="layoutWidget">
      <property name="geometry">
       <rect>
        <x>10</x>

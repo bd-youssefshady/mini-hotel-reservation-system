@@ -8,6 +8,7 @@
 #include "Room.h"
 #include "customer.h"
 #include <string>
+#include "adminui.h"
 #include <QMessageBox>
 #include <QDir>
 MainWindow::MainWindow(QWidget *parent)
@@ -100,3 +101,10 @@ void MainWindow::on_loginbutton_clicked()
     else QMessageBox::warning(this, "Error", "Username or Password doesn't exist");
 
 }
+void MainWindow::on_loginbutton_2_clicked()
+{
+    adminui *aui = new adminui(0, this);
+    aui->show();
+
+}
+
