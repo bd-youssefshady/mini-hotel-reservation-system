@@ -22,7 +22,6 @@ set(PROJECT_SOURCES
     fileHandler.h
     structures.h
     Admin.h
-
     Review.h
     Room.h
 )

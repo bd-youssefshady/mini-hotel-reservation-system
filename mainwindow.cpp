@@ -100,5 +100,3 @@ void MainWindow::on_loginbutton_clicked()
     else QMessageBox::warning(this, "Error", "Username or Password doesn't exist");
 
 }
-
-
