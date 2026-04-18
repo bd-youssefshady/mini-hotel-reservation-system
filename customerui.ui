@@ -56,7 +56,7 @@ QMessageBox QPushButton:pressed {
     <rect>
      <x>10</x>
      <y>0</y>
-     <width>261</width>
+     <width>511</width>
      <height>41</height>
     </rect>
    </property>
@@ -101,7 +101,7 @@ font-size:25px;
     <rect>
      <x>20</x>
      <y>70</y>
-     <width>1141</width>
+     <width>1151</width>
      <height>501</height>
     </rect>
    </property>
@@ -131,7 +131,7 @@ QTabBar::tab:hover {
 }</string>
    </property>
    <property name="currentIndex">
-    <number>4</number>
+    <number>0</number>
    </property>
    <property name="elideMode">
     <enum>Qt::TextElideMode::ElideLeft</enum>
@@ -141,17 +141,17 @@ QTabBar::tab:hover {
      <string>Room Availability</string>
     </attribute>
    </widget>
-   <widget class="QWidget" name="tab_3">
+   <widget class="QWidget" name="reserve">
     <attribute name="title">
      <string>Reserve / Cancel</string>
     </attribute>
    </widget>
-   <widget class="QWidget" name="tab_4">
+   <widget class="QWidget" name="bookings">
     <attribute name="title">
      <string>My Booking</string>
     </attribute>
    </widget>
-   <widget class="QWidget" name="tab_2">
+   <widget class="QWidget" name="review">
     <property name="whatsThis">
      <string/>
     </property>
@@ -159,10 +159,189 @@ QTabBar::tab:hover {
      <string>Add Review</string>
     </attribute>
    </widget>
-   <widget class="QWidget" name="tab">
+   <widget class="QWidget" name="Edit">
     <attribute name="title">
      <string>Edit Account</string>
     </attribute>
+    <widget class="QLabel" name="label_5">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>10</y>
+       <width>631</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel{
+color:#ffbf3b;
+font-size:20px;
+}</string>
+     </property>
+     <property name="text">
+      <string>Change your credentials here (keep empty if no change)</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="deletebtn">
+     <property name="geometry">
+      <rect>
+       <x>940</x>
+       <y>390</y>
+       <width>201</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 20px;
+}
+
+QPushButton:hover {
+    background-color: #c0392b;
+}
+
+QPushButton:pressed {
+    background-color: #a93226;
+}</string>
+     </property>
+     <property name="text">
+      <string>delete account</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="savechange">
+     <property name="geometry">
+      <rect>
+       <x>250</x>
+       <y>380</y>
+       <width>231</width>
+       <height>51</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    /* Dark blue background */
+    background-color: #1a1e2e; 
+    /* Gold/Yellow text */
+    color: #f1c40f; 
+    /* Gold border */
+    border: 2px solid #f1c40f; 
+    /* Rounded corners */
+    border-radius: 8px; 
+    font-weight: bold;
+    font-size: 14px;
+}
+
+QPushButton:hover {
+    /* Slightly lighter blue when you hover over it */
+    background-color: #2c314a; 
+}
+
+QPushButton:pressed {
+    /* Darkest blue when clicked */
+    background-color: #121520; 
+}</string>
+     </property>
+     <property name="text">
+      <string>Save Changes</string>
+     </property>
+    </widget>
+    <widget class="QWidget" name="">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>60</y>
+       <width>861</width>
+       <height>291</height>
+      </rect>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <widget class="QLabel" name="label">
+        <property name="text">
+         <string>New Name</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="newname">
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="placeholderText">
+         <string>Your Full Name</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_2">
+        <property name="text">
+         <string>New Email</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="newemail">
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="placeholderText">
+         <string>Your@Email.com</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_3">
+        <property name="text">
+         <string>New Password</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="newpass">
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="placeholderText">
+         <string>Choose a Password (min 6 characters)</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_4">
+        <property name="text">
+         <string>New Credit Card</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="newcard">
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="placeholderText">
+         <string>eg : 411111111111111</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
    </widget>
   </widget>
   <widget class="QLabel" name="statuslabel">
@@ -170,7 +349,7 @@ QTabBar::tab:hover {
     <rect>
      <x>10</x>
      <y>570</y>
-     <width>251</width>
+     <width>631</width>
      <height>31</height>
     </rect>
    </property>

@@ -22,7 +22,7 @@ set(PROJECT_SOURCES
     fileHandler.h
     structures.h
     Admin.h
-    Customer.h
+
     Review.h
     Room.h
 )
