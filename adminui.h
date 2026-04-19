@@ -15,9 +15,15 @@ public:
     explicit adminui(int index, QWidget *parent = nullptr);
     ~adminui();
 
+private slots:
+    void on_logoutbtn_clicked();
+
+
+    void on_addRes_clicked();
+
 private:
     Ui::adminui *ui;
     int adminIndex;
 };
 
-#endif // ADMINUI_H`
+#endif // ADMINUI_H

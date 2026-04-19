@@ -512,6 +512,12 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
      <attribute name="horizontalHeaderDefaultSectionSize">
       <number>550</number>
      </attribute>
+     <attribute name="verticalHeaderVisible">
+      <bool>false</bool>
+     </attribute>
+     <attribute name="verticalHeaderStretchLastSection">
+      <bool>false</bool>
+     </attribute>
      <column>
       <property name="text">
        <string>Room Number</string>
