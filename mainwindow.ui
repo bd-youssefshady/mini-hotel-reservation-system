@@ -19,44 +19,51 @@
 }
 
 QLabel {
-color:#a3a3a3;
-font-size:17px;
+    color: #a3a3a3;
+    font-size: 17px;
 }
-QLabel#label_title{
-color:#ffcf40;
-font-size:30px;
+
+QLabel#label_title {
+    color: #ffcf40;
+    font-size: 30px;
 }
-QLabel#Ladmin{
-color:#ffcf40;
-font-size:30px;
+
+QLabel#Ladmin {
+    color: #ffcf40;
+    font-size: 30px;
 }
+
+
 QMessageBox {
     background-color: #0f121d;
 }
+
 QMessageBox QLabel {
     color: #f1c40f;
     font-size: 14px;
 }
 
 QMessageBox QPushButton {
-QPushButton {
-QPushButton {
     background-color: #f1c40f;
     color: #1a1e2e;
     border-radius: 6px;
     padding: 6px 20px;
     font-weight: bold;
 }
+
 QMessageBox QPushButton:hover {
     background-color: #ffbf00;
 }
+
 QMessageBox QPushButton:pressed {
+    background-color: #bf9b30;
+}
 
 QPushButton:hover {
     background-color: #ffbf00;
 }
-QPushButton:pressed {
 
+QPushButton:pressed {
     background-color: #bf9b30;
 }</string>
   </property>
@@ -68,7 +75,7 @@ QPushButton:pressed {
        <string notr="true"/>
       </property>
       <property name="currentIndex">
-       <number>1</number>
+       <number>0</number>
       </property>
       <widget class="QWidget" name="main_page">
        <widget class="QPushButton" name="adminbutton">
@@ -400,25 +407,19 @@ QPushButton:pressed {
         </property>
         <property name="styleSheet">
          <string notr="true">QPushButton {
-    /* Dark blue background */
     background-color: #1a1e2e; 
-    /* Gold/Yellow text */
     color: #f1c40f; 
-    /* Gold border */
     border: 2px solid #f1c40f; 
-    /* Rounded corners */
     border-radius: 8px; 
     font-weight: bold;
     font-size: 14px;
 }
 
 QPushButton:hover {
-    /* Slightly lighter blue when you hover over it */
     background-color: #2c314a; 
 }
 
 QPushButton:pressed {
-    /* Darkest blue when clicked */
     background-color: #121520; 
 }</string>
         </property>

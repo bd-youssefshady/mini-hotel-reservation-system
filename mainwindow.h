@@ -30,6 +30,8 @@ private slots:
 
     void on_signupbtn_clicked();
 
+    void on_loginbutton_2_clicked();
+
 private:
     Ui::MainWindow *ui;
 };

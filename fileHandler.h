@@ -127,19 +127,19 @@ inline void load_admins(){
 
 inline void load_rooms(){
     ifstream file("rooms.txt");
+    if (!file.good()) {
+        file.close();
+        return; // don't load if file doesn't exist
+    }
     for (int i = 0; i < Max_Floor; i++)
     {
         for (int j = 0; j < MAX_Room_number; j++)
         {
-
             file >> room[i][j].Booking_Status
-                 >> room[i][j].Customer_Number
-                 >> room[i][j].Room_Number;
-
+                >> room[i][j].Customer_Number
+                >> room[i][j].Room_Number;
         }
-
     }
-
     file.close();
 }
 
