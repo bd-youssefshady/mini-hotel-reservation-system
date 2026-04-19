@@ -240,6 +240,12 @@ QSpinBox:hover {
     border: 1px solid #e0bb55;
 }</string>
       </property>
+      <property name="minimum">
+       <number>1</number>
+      </property>
+      <property name="maximum">
+       <number>5</number>
+      </property>
      </widget>
      <widget class="QDateEdit" name="checkin">
       <property name="geometry">
@@ -565,7 +571,7 @@ QGroupBox::title {
      <property name="title">
       <string>Current Booking Status</string>
      </property>
-     <widget class="QWidget" name="">
+     <widget class="QWidget" name="layoutWidget">
       <property name="geometry">
        <rect>
         <x>30</x>
@@ -617,7 +623,7 @@ font-size:17px;
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="">
+     <widget class="QWidget" name="layoutWidget">
       <property name="geometry">
        <rect>
         <x>200</x>
