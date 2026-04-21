@@ -143,7 +143,7 @@ QTabBar::tab:hover {
 }</string>
    </property>
    <property name="currentIndex">
-    <number>2</number>
+    <number>1</number>
    </property>
    <property name="elideMode">
     <enum>Qt::TextElideMode::ElideLeft</enum>
@@ -872,7 +872,7 @@ QPushButton:pressed {
        <string>Add Reservaton</string>
       </property>
      </widget>
-     <widget class="QWidget" name="">
+     <widget class="QWidget" name="layoutWidget">
       <property name="geometry">
        <rect>
         <x>10</x>
@@ -890,7 +890,7 @@ QPushButton:pressed {
         </widget>
        </item>
        <item>
-        <widget class="QLineEdit" name="line_card">
+        <widget class="QLineEdit" name="creditcard_input">
          <property name="maximumSize">
           <size>
            <width>16777215</width>

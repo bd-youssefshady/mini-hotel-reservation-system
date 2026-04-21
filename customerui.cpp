@@ -134,6 +134,8 @@ void customerUI::on_searchbtn_clicked()
 }
 void customerUI::on_addRes_clicked()
 {
+
+
     if (customer[customerIndex].Room_Number != -1) {
         QMessageBox::warning(this, "Action Blocked", "You already have a room booked! Please cancel your current reservation before booking a new one.");
         return;
@@ -151,12 +153,18 @@ void customerUI::on_addRes_clicked()
     int roomNumber = ui->roomnum->value();
     string startdate = ui->checkin_2->date().toString(("yyyy-MM-dd")).toStdString();
     string enddate = ui->checkout_2->date().toString(("yyyy-MM-dd")).toStdString();
+    string newCCN = ui->creditcard_input->text().toStdString();
+
     int result = Reserve_Room(roomNumber ,customer_id, startdate, enddate);
     if (result == 0){
          QMessageBox::warning(this, "Error", "This room is already booked");
     }
     else if (result ==1){
         QMessageBox::information(this, "Success", "Room booked successfully");
+        if (!newCCN.empty()) {
+            customer[customerIndex].Credit_Card_Number = newCCN;
+            ui->creditcard_input->clear();
+        }
         save_all_data();
     }
     else if (result == -1){
