@@ -19,11 +19,7 @@ adminui::adminui(int index, QWidget *parent)
     ui->tableWidget->setColumnWidth(1, 60);
     ui->tableWidget->setColumnWidth(2, 100);
     ui->tableWidget->setColumnWidth(3, 60);
-
-
     ui->tableWidget->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Stretch);
-
-
     ui->tableWidget->horizontalHeader()->setDefaultAlignment(Qt::AlignCenter);
     ui->checkin->setDate(QDate::currentDate());
     ui->checkout->setDate(QDate::currentDate().addDays(1));
@@ -43,9 +39,6 @@ void adminui::on_logoutbtn_clicked()
 }
 
 
-
-
-
 void adminui::on_addRes_clicked()
 {
 
@@ -54,6 +47,19 @@ void adminui::on_addRes_clicked()
     string startDate = ui->checkin->date().toString("yyyy-MM-dd").toStdString();
     string endDate = ui->checkout->date().toString("yyyy-MM-dd").toStdString();
 
+
+    // check if customer already has a reservation
+    for (int i = 0; i < customers_count; i++) {
+        if (customer[i].Customer_ID == customerID && customer[i].Room_Number != -1) {
+            QMessageBox::warning(this, "Error", "Customer already has a reservation for room " + QString::number(customer[i].Room_Number) + ". Please cancel it first.");
+            return;
+        }
+    }
+
+    if(startDate >=endDate ){
+        QMessageBox::information(this,"Error","Check in date MUST be before Check out date");
+    return;
+    }
     int result = Reserve_Room(roomNumber, customerID, startDate, endDate);
     if (result == 1)
         QMessageBox::information(this, "Success", "Reservation added successfully!");

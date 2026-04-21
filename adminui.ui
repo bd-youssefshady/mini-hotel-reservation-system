@@ -74,7 +74,7 @@ QPushButton:pressed {
    <property name="geometry">
     <rect>
      <x>10</x>
-     <y>560</y>
+     <y>570</y>
      <width>631</width>
      <height>31</height>
     </rect>
@@ -86,7 +86,7 @@ QPushButton:pressed {
   <widget class="Line" name="line">
    <property name="geometry">
     <rect>
-     <x>0</x>
+     <x>20</x>
      <y>60</y>
      <width>1151</width>
      <height>2</height>
@@ -162,10 +162,10 @@ QPushButton:pressed {
   <widget class="QTabWidget" name="tabWidget">
    <property name="geometry">
     <rect>
-     <x>0</x>
+     <x>20</x>
      <y>70</y>
-     <width>1191</width>
-     <height>481</height>
+     <width>1151</width>
+     <height>491</height>
     </rect>
    </property>
    <property name="styleSheet">
@@ -175,7 +175,7 @@ QPushButton:pressed {
     border-radius: 6px;
 }
 QTabBar::tab {
-    padding: 12px 70px;
+    padding: 12px 80px;
     font-size: 14px;
     margin-right: 4px;
     border-radius: 7px;
@@ -194,23 +194,26 @@ QTabBar::tab:hover {
 }</string>
    </property>
    <property name="currentIndex">
-    <number>0</number>
+    <number>2</number>
    </property>
    <widget class="QWidget" name="tab">
     <attribute name="title">
-     <string>Resrvations</string>
+     <string>Resrvations  </string>
     </attribute>
-    <widget class="QGroupBox" name="groupBox">
+    <widget class="QWidget" name="layoutWidget">
      <property name="geometry">
       <rect>
-       <x>70</x>
-       <y>30</y>
-       <width>1001</width>
-       <height>101</height>
+       <x>10</x>
+       <y>20</y>
+       <width>1101</width>
+       <height>401</height>
       </rect>
      </property>
-     <property name="styleSheet">
-      <string notr="true">QGroupBox {
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <widget class="QGroupBox" name="groupBox">
+        <property name="styleSheet">
+         <string notr="true">QGroupBox {
     border: 1px solid #3f4563;
     border-radius: 6px;
 
@@ -229,21 +232,21 @@ QGroupBox::title {
     font-weight: bold;
     font-size: 14px;
 }</string>
-     </property>
-     <property name="title">
-      <string>Add Reservation</string>
-     </property>
-     <widget class="QSpinBox" name="custidadd">
-      <property name="geometry">
-       <rect>
-        <x>40</x>
-        <y>50</y>
-        <width>101</width>
-        <height>42</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QSpinBox {
+        </property>
+        <property name="title">
+         <string>Add Reservation</string>
+        </property>
+        <widget class="QSpinBox" name="custidadd">
+         <property name="geometry">
+          <rect>
+           <x>40</x>
+           <y>50</y>
+           <width>101</width>
+           <height>42</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QSpinBox {
     background-color: #16264d;
     color: white;
     border: 1px solid #d1ac45;
@@ -255,22 +258,22 @@ QGroupBox::title {
 QSpinBox:hover {
     border: 1px solid #e0bb55;
 }</string>
-      </property>
-      <property name="minimum">
-       <number>1</number>
-      </property>
-     </widget>
-     <widget class="QSpinBox" name="roomnum">
-      <property name="geometry">
-       <rect>
-        <x>210</x>
-        <y>50</y>
-        <width>101</width>
-        <height>42</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QSpinBox {
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+        </widget>
+        <widget class="QSpinBox" name="roomnum">
+         <property name="geometry">
+          <rect>
+           <x>210</x>
+           <y>50</y>
+           <width>131</width>
+           <height>42</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QSpinBox {
     background-color: #16264d;
     color: white;
     border: 1px solid #d1ac45;
@@ -282,51 +285,51 @@ QSpinBox:hover {
 QSpinBox:hover {
     border: 1px solid #e0bb55;
 }</string>
-      </property>
-      <property name="minimum">
-       <number>101</number>
-      </property>
-      <property name="maximum">
-       <number>510</number>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_3">
-      <property name="geometry">
-       <rect>
-        <x>20</x>
-        <y>20</y>
-        <width>111</width>
-        <height>20</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>CUSTOMER ID</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_4">
-      <property name="geometry">
-       <rect>
-        <x>200</x>
-        <y>20</y>
-        <width>141</width>
-        <height>20</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>ROOM NUMBER</string>
-      </property>
-     </widget>
-     <widget class="QDateEdit" name="checkin">
-      <property name="geometry">
-       <rect>
-        <x>390</x>
-        <y>60</y>
-        <width>141</width>
-        <height>29</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QDateEdit {
+         </property>
+         <property name="minimum">
+          <number>101</number>
+         </property>
+         <property name="maximum">
+          <number>510</number>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_3">
+         <property name="geometry">
+          <rect>
+           <x>20</x>
+           <y>20</y>
+           <width>111</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>CUSTOMER ID</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_4">
+         <property name="geometry">
+          <rect>
+           <x>200</x>
+           <y>20</y>
+           <width>141</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>ROOM NUMBER</string>
+         </property>
+        </widget>
+        <widget class="QDateEdit" name="checkin">
+         <property name="geometry">
+          <rect>
+           <x>390</x>
+           <y>50</y>
+           <width>141</width>
+           <height>42</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QDateEdit {
     background-color: #16264d;
     color: white;
     border: 1px solid #3d57a6;
@@ -340,12 +343,6 @@ QDateEdit::drop-down {
     background: transparent;
 }
 
-QDateEdit::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 6px solid white;
-}
 
 QCalendarWidget {
     background-color: #1e1e2f;
@@ -402,45 +399,48 @@ QCalendarWidget QTableView:item:selected {
     background-color: #d1ac45;
     color: #0f1b3d;
 }</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_5">
-      <property name="geometry">
-       <rect>
-        <x>390</x>
-        <y>29</y>
-        <width>161</width>
-        <height>21</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>CHECK-IN</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_6">
-      <property name="geometry">
-       <rect>
-        <x>590</x>
-        <y>30</y>
-        <width>161</width>
-        <height>21</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>CHECK-OUT</string>
-      </property>
-     </widget>
-     <widget class="QDateEdit" name="checkout">
-      <property name="geometry">
-       <rect>
-        <x>580</x>
-        <y>60</y>
-        <width>141</width>
-        <height>29</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QDateEdit {
+         </property>
+         <property name="displayFormat">
+          <string>d/M/yyyy</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_5">
+         <property name="geometry">
+          <rect>
+           <x>390</x>
+           <y>20</y>
+           <width>161</width>
+           <height>21</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>CHECK-IN</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_6">
+         <property name="geometry">
+          <rect>
+           <x>590</x>
+           <y>20</y>
+           <width>161</width>
+           <height>21</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>CHECK-OUT</string>
+         </property>
+        </widget>
+        <widget class="QDateEdit" name="checkout">
+         <property name="geometry">
+          <rect>
+           <x>580</x>
+           <y>50</y>
+           <width>141</width>
+           <height>42</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QDateEdit {
     background-color: #16264d;
     color: white;
     border: 1px solid #3d57a6;
@@ -454,12 +454,6 @@ QDateEdit::drop-down {
     background: transparent;
 }
 
-QDateEdit::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 6px solid white;
-}
 
 QCalendarWidget {
     background-color: #1e1e2f;
@@ -516,19 +510,25 @@ QCalendarWidget QTableView:item:selected {
     background-color: #d1ac45;
     color: #0f1b3d;
 }</string>
-      </property>
-     </widget>
-     <widget class="QPushButton" name="addRes">
-      <property name="geometry">
-       <rect>
-        <x>780</x>
-        <y>50</y>
-        <width>171</width>
-        <height>41</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QPushButton {
+         </property>
+         <property name="currentSection">
+          <enum>QDateTimeEdit::Section::DaySection</enum>
+         </property>
+         <property name="displayFormat">
+          <string>d/M/yyyy</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="addRes">
+         <property name="geometry">
+          <rect>
+           <x>780</x>
+           <y>50</y>
+           <width>171</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
     background-color: #d1ac45;
     color: #0f1b3d;
     border: none;
@@ -545,23 +545,17 @@ QPushButton:hover {
 QPushButton:pressed {
     background-color: #b89538;
 }</string>
-      </property>
-      <property name="text">
-       <string>Add Reservaton</string>
-      </property>
-     </widget>
-    </widget>
-    <widget class="QGroupBox" name="groupBox_2">
-     <property name="geometry">
-      <rect>
-       <x>60</x>
-       <y>150</y>
-       <width>1001</width>
-       <height>111</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QGroupBox {
+         </property>
+         <property name="text">
+          <string>Add Reservaton</string>
+         </property>
+        </widget>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupBox_2">
+        <property name="styleSheet">
+         <string notr="true">QGroupBox {
     border: 1px solid #3f4563;
     border-radius: 6px;
 
@@ -580,21 +574,21 @@ QGroupBox::title {
     font-weight: bold;
     font-size: 14px;
 }</string>
-     </property>
-     <property name="title">
-      <string>Edit Reservation Dates</string>
-     </property>
-     <widget class="QSpinBox" name="custidedit">
-      <property name="geometry">
-       <rect>
-        <x>30</x>
-        <y>50</y>
-        <width>261</width>
-        <height>42</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QSpinBox {
+        </property>
+        <property name="title">
+         <string>Edit Reservation Dates</string>
+        </property>
+        <widget class="QSpinBox" name="custidedit">
+         <property name="geometry">
+          <rect>
+           <x>30</x>
+           <y>50</y>
+           <width>261</width>
+           <height>42</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QSpinBox {
     background-color: #16264d;
     color: white;
     border: 1px solid #d1ac45;
@@ -606,48 +600,48 @@ QGroupBox::title {
 QSpinBox:hover {
     border: 1px solid #e0bb55;
 }</string>
-      </property>
-      <property name="minimum">
-       <number>1</number>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_7">
-      <property name="geometry">
-       <rect>
-        <x>40</x>
-        <y>20</y>
-        <width>141</width>
-        <height>20</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>CUSTOMER ID</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_8">
-      <property name="geometry">
-       <rect>
-        <x>370</x>
-        <y>20</y>
-        <width>221</width>
-        <height>21</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>NEW CHECK-IN</string>
-      </property>
-     </widget>
-     <widget class="QDateEdit" name="ncheckin">
-      <property name="geometry">
-       <rect>
-        <x>340</x>
-        <y>50</y>
-        <width>221</width>
-        <height>41</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QDateEdit {
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_7">
+         <property name="geometry">
+          <rect>
+           <x>40</x>
+           <y>20</y>
+           <width>141</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>CUSTOMER ID</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_8">
+         <property name="geometry">
+          <rect>
+           <x>370</x>
+           <y>20</y>
+           <width>221</width>
+           <height>21</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>NEW CHECK-IN</string>
+         </property>
+        </widget>
+        <widget class="QDateEdit" name="ncheckin">
+         <property name="geometry">
+          <rect>
+           <x>340</x>
+           <y>50</y>
+           <width>221</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QDateEdit {
     background-color: #16264d;
     color: white;
     border: 1px solid #3d57a6;
@@ -661,12 +655,6 @@ QDateEdit::drop-down {
     background: transparent;
 }
 
-QDateEdit::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 6px solid white;
-}
 
 QCalendarWidget {
     background-color: #1e1e2f;
@@ -723,32 +711,35 @@ QCalendarWidget QTableView:item:selected {
     background-color: #d1ac45;
     color: #0f1b3d;
 }</string>
-      </property>
-     </widget>
-     <widget class="QLabel" name="label_9">
-      <property name="geometry">
-       <rect>
-        <x>590</x>
-        <y>20</y>
-        <width>161</width>
-        <height>21</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>NEW CHECK-OUT</string>
-      </property>
-     </widget>
-     <widget class="QDateEdit" name="ncheckout">
-      <property name="geometry">
-       <rect>
-        <x>590</x>
-        <y>50</y>
-        <width>171</width>
-        <height>41</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QDateEdit {
+         </property>
+         <property name="displayFormat">
+          <string>d/M/yyyy</string>
+         </property>
+        </widget>
+        <widget class="QLabel" name="label_9">
+         <property name="geometry">
+          <rect>
+           <x>590</x>
+           <y>20</y>
+           <width>161</width>
+           <height>21</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>NEW CHECK-OUT</string>
+         </property>
+        </widget>
+        <widget class="QDateEdit" name="ncheckout">
+         <property name="geometry">
+          <rect>
+           <x>590</x>
+           <y>50</y>
+           <width>171</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QDateEdit {
     background-color: #16264d;
     color: white;
     border: 1px solid #3d57a6;
@@ -762,12 +753,6 @@ QDateEdit::drop-down {
     background: transparent;
 }
 
-QDateEdit::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 6px solid white;
-}
 
 QCalendarWidget {
     background-color: #1e1e2f;
@@ -824,19 +809,22 @@ QCalendarWidget QTableView:item:selected {
     background-color: #d1ac45;
     color: #0f1b3d;
 }</string>
-      </property>
-     </widget>
-     <widget class="QPushButton" name="Updatedates">
-      <property name="geometry">
-       <rect>
-        <x>810</x>
-        <y>50</y>
-        <width>171</width>
-        <height>41</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QPushButton {
+         </property>
+         <property name="displayFormat">
+          <string>d/M/yyyy</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="Updatedates">
+         <property name="geometry">
+          <rect>
+           <x>810</x>
+           <y>50</y>
+           <width>171</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
     background-color: #d1ac45;
     color: #0f1b3d;
     border: none;
@@ -853,23 +841,17 @@ QPushButton:hover {
 QPushButton:pressed {
     background-color: #b89538;
 }</string>
-      </property>
-      <property name="text">
-       <string>Update Dates</string>
-      </property>
-     </widget>
-    </widget>
-    <widget class="QGroupBox" name="groupBox_3">
-     <property name="geometry">
-      <rect>
-       <x>70</x>
-       <y>280</y>
-       <width>1001</width>
-       <height>80</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">QGroupBox {
+         </property>
+         <property name="text">
+          <string>Update Dates</string>
+         </property>
+        </widget>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupBox_3">
+        <property name="styleSheet">
+         <string notr="true">QGroupBox {
     border: 1px solid #3f4563;
     border-radius: 6px;
 
@@ -888,34 +870,34 @@ QGroupBox::title {
     font-weight: bold;
     font-size: 14px;
 }</string>
-     </property>
-     <property name="title">
-      <string>Cancel Customer Reservation</string>
-     </property>
-     <widget class="QLabel" name="label_10">
-      <property name="geometry">
-       <rect>
-        <x>10</x>
-        <y>40</y>
-        <width>141</width>
-        <height>20</height>
-       </rect>
-      </property>
-      <property name="text">
-       <string>CUSTOMER ID</string>
-      </property>
-     </widget>
-     <widget class="QSpinBox" name="spinBox_4">
-      <property name="geometry">
-       <rect>
-        <x>150</x>
-        <y>30</y>
-        <width>101</width>
-        <height>42</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QSpinBox {
+        </property>
+        <property name="title">
+         <string>Cancel Customer Reservation</string>
+        </property>
+        <widget class="QLabel" name="label_10">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>40</y>
+           <width>141</width>
+           <height>20</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>CUSTOMER ID</string>
+         </property>
+        </widget>
+        <widget class="QSpinBox" name="spinBox_4">
+         <property name="geometry">
+          <rect>
+           <x>150</x>
+           <y>30</y>
+           <width>101</width>
+           <height>42</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QSpinBox {
     background-color: #16264d;
     color: white;
     border: 1px solid #d1ac45;
@@ -927,22 +909,22 @@ QGroupBox::title {
 QSpinBox:hover {
     border: 1px solid #e0bb55;
 }</string>
-      </property>
-      <property name="minimum">
-       <number>1</number>
-      </property>
-     </widget>
-     <widget class="QPushButton" name="pushButton_2">
-      <property name="geometry">
-       <rect>
-        <x>280</x>
-        <y>30</y>
-        <width>231</width>
-        <height>41</height>
-       </rect>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QPushButton {
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="pushButton_2">
+         <property name="geometry">
+          <rect>
+           <x>280</x>
+           <y>30</y>
+           <width>231</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton {
     background-color: #e74c3c;
     color: white;
     border-radius: 6px;
@@ -958,11 +940,14 @@ QPushButton:hover {
 QPushButton:pressed {
     background-color: #a93226;
 }</string>
-      </property>
-      <property name="text">
-       <string>Cancel Reservation</string>
-      </property>
-     </widget>
+         </property>
+         <property name="text">
+          <string>Cancel Reservation</string>
+         </property>
+        </widget>
+       </widget>
+      </item>
+     </layout>
     </widget>
    </widget>
    <widget class="QWidget" name="tab_3">
@@ -1162,17 +1147,15 @@ QScrollBar::handle:vertical {
     border-radius: 5px;
 }</string>
      </property>
+     <property name="rowCount">
+      <number>0</number>
+     </property>
      <property name="columnCount">
       <number>5</number>
      </property>
      <attribute name="horizontalHeaderDefaultSectionSize">
       <number>180</number>
      </attribute>
-     <row/>
-     <row/>
-     <row/>
-     <row/>
-     <row/>
      <column>
       <property name="text">
        <string>ID</string>
@@ -1288,6 +1271,11 @@ QPushButton:pressed {
    <widget class="QWidget" name="tab_4">
     <attribute name="title">
      <string>Rooms</string>
+    </attribute>
+   </widget>
+   <widget class="QWidget" name="tab_5">
+    <attribute name="title">
+     <string>Edit/Add Admin</string>
     </attribute>
    </widget>
   </widget>

@@ -20,6 +20,8 @@ customerUI::customerUI(const QString &username, const QString &ID,int index, QWi
     ui->checkin->setDate(QDate::currentDate());
     ui->checkout->setDate(QDate::currentDate().addDays(1));
     ui->roomtable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    ui->checkin_2->setDate(QDate::currentDate());
+    ui->checkout_2->setDate(QDate::currentDate().addDays(1));
 }
 
 customerUI::~customerUI()
@@ -77,6 +79,7 @@ void customerUI::on_deletebtn_clicked()
 
 void customerUI::on_pushButton_clicked()
 {
+    load_all_data();
     if (customer[customerIndex].Room_Number != -1 && customer[customerIndex].Room_Number != 0)
     {
         ui->booking_label->setText(QString::number(customer[customerIndex].Room_Number));
@@ -104,6 +107,13 @@ void customerUI::on_searchbtn_clicked()
     int count = CheckRoomAvailability(floor, availableRooms);
 
     ui->roomtable->setRowCount(0); // clear table first
+    QDate checkIn = ui->checkin->date();
+    QDate checkOut = ui->checkout->date();
+
+    if (checkIn >= checkOut) {
+        QMessageBox::warning(this, "Invalid Dates", "Error: The check-out date must be AFTER the check-in date.");
+        return;
+    }
 
     if (count == -1) {
         QMessageBox::warning(this, "Error", "Invalid floor.");
@@ -119,6 +129,56 @@ void customerUI::on_searchbtn_clicked()
         ui->roomtable->insertRow(row);
         ui->roomtable->setItem(row, 0, new QTableWidgetItem(QString::number(availableRooms[i])));
         ui->roomtable->setItem(row, 1, new QTableWidgetItem("Floor " + QString::number(floor + 1)));
+    }
+
+}
+void customerUI::on_addRes_clicked()
+{
+    if (customer[customerIndex].Room_Number != -1) {
+        QMessageBox::warning(this, "Action Blocked", "You already have a room booked! Please cancel your current reservation before booking a new one.");
+        return;
+    }
+
+    QDate checkin_2 = ui->checkin->date();
+    QDate checkout_2 = ui->checkout->date();
+
+    if (checkin_2 >= checkout_2) {
+        QMessageBox::warning(this, "Invalid Dates", "Error: The check-out date must be AFTER the check-in date.");
+        return;
+    }
+
+    int customer_id = customer[customerIndex].Customer_ID;
+    int roomNumber = ui->roomnum->value();
+    string startdate = ui->checkin_2->date().toString(("yyyy-MM-dd")).toStdString();
+    string enddate = ui->checkout_2->date().toString(("yyyy-MM-dd")).toStdString();
+    int result = Reserve_Room(roomNumber ,customer_id, startdate, enddate);
+    if (result == 0){
+         QMessageBox::warning(this, "Error", "This room is already booked");
+    }
+    else if (result ==1){
+        QMessageBox::information(this, "Success", "Room booked successfully");
+        save_all_data();
+    }
+    else if (result == -1){
+        QMessageBox::warning(this, "Error", "Invalid room number");
+    }
+
+}
+void customerUI::on_cancelres_clicked()
+{
+    load_all_data();
+    int roomnumber = customer[customerIndex].Room_Number;
+    int result = Cancel_Reserve(roomnumber);
+    QMessageBox::StandardButton reply = QMessageBox::question(this, "Cancel Reservation", "Are you sure you want to Cancel your account?",
+    QMessageBox::Yes | QMessageBox::No);
+    if (reply == QMessageBox::Yes){
+        if (result == 1){
+            QMessageBox::information(this, "Success","Room Cancelled succesfully");
+            save_all_data();
+        }
+        else if (result == 0){
+            QMessageBox::warning(this, "Error","You currently don't have an active booking");
+        }
     }
 }
 
