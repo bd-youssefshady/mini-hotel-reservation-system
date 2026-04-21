@@ -11,7 +11,7 @@ using namespace std;
 
 
 
-// --- CUSTOMER FUNCTION 
+// --- CUSTOMER FUNCTION
 
 void add_customer_review() {
     if (reviews_count >= Max_Reviews) return;
@@ -44,7 +44,7 @@ void view_reviews_admin() {
 
     time_t now = time(0);
     // 30 days in seconds = 30 * 24 * 60 * 60
-    long thirtyDaysInSeconds = 2592000; 
+    long thirtyDaysInSeconds = 2592000;
 
     for (int i = 0; i < reviews_count; i++) {
         Review& r = review[i];

@@ -73,7 +73,7 @@ inline int Reserve_Room(int Room_Number, int Customer_ID, string Start_Date, str
 
             if (customer[i].Customer_ID == Customer_ID) {
                 customer[i].Room_Number = Room_Number;
-                customer[i].Start_Date  = today_date();//automaticlly
+                customer[i].Start_Date  = Start_Date;//automaticlly
                 customer[i].End_Date    = End_Date;
                 break;
             }
