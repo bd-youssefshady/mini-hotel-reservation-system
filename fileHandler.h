@@ -3,6 +3,7 @@
 
 #include <fstream>
 #include "structures.h"
+#include "QDebug"
 
 // saving data functions
 // _____________________________________________________________________________________________________
@@ -52,19 +53,20 @@ inline void save_rooms(){
         file.close();
 
 }
-inline void save_reviews(){
-    ofstream file ("reviews.txt");
-    for (int i = 0; i < reviews_count; i++)
-    {
-        file << review[i].Review_ID<<"\n"
-             << review[i].Date<<"\n"
-             << review[i].Review_Content<<"\n"
-             << review[i].Room_Number<<"\n"
-             << review[i].Seen<<"\n";
+inline void save_reviews() {
+    qDebug() << "reviews_count =" << reviews_count;
+    ofstream file("reviews.txt");
+    for (int i = 0; i < reviews_count; i++) {
+        file << review[i].Review_ID << "\n"
+             <<review[i].Customer_ID <<'\n'
+             << review[i].DateStr << "\n"
+             << review[i].rawTime << "\n"
+             << review[i].Review_Content << "\n"
+             << review[i].Room_Number << "\n"
+             << review[i].Seen << "\n";
     }
     file.close();
 }
-
 inline void save_all_data(){
     save_admins();
     save_customers();
@@ -145,22 +147,18 @@ inline void load_rooms(){
 }
 
 
-inline void load_reviews(){
+inline void load_reviews() {
     ifstream file("reviews.txt");
-    for (size_t i = 0; i < Max_Reviews; i++)
-    {
-        if (file >> review[i].Review_ID && review[i].Review_ID > 0)
-        {
-            file.ignore();
-
-            getline(file, review[i].Date);
-            getline(file, review[i].Review_Content);
-
-            file >> review[i].Room_Number
-                >> review[i].Seen;
-
-            reviews_count++;
-        }
+    while (reviews_count < Max_Reviews && file >> review[reviews_count].Review_ID) {
+        file >> review[reviews_count].Customer_ID;
+        file.ignore();
+        getline(file, review[reviews_count].DateStr);
+        file >> review[reviews_count].rawTime; // Load the number
+        file.ignore();
+        getline(file, review[reviews_count].Review_Content);
+        file >> review[reviews_count].Room_Number;
+        file >> review[reviews_count].Seen;
+        reviews_count++;
     }
     file.close();
 }

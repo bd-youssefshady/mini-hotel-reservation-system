@@ -15,9 +15,25 @@ public:
     explicit adminui(int index, QWidget *parent = nullptr);
     ~adminui();
 
+private slots:
+    void on_logoutbtn_clicked();
+    void loadCustomerTable();
+    void on_addRes_clicked();
+    void on_Updatedates_clicked();
+    void on_pushButton_2_clicked();
+    void on_Refreshbtn_clicked();
+    void on_addadmin_clicked();
+    void on_Editadmin_clicked();
+    void on_reviewbtn_clicked();
+
+    void on_pushButton_3_clicked();
+
 private:
     Ui::adminui *ui;
     int adminIndex;
+
+
+    void loadRoomsTable();
 };
 
-#endif // ADMINUI_H`
+#endif // ADMINUI_H

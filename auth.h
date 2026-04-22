@@ -35,7 +35,15 @@ inline int signUp(string name, string email, string username, string password, s
 
     // Create the new customer using the parameters
     Customer newCustomer;
-    newCustomer.Customer_ID = customers_count + 1;
+
+// 3shan lma kont b3ml delete kan bykhly id el account el gedid nafs rakam el adem fa byb2a fe 2 account same id
+    int max_id = 0;
+    for (int i = 0; i < customers_count; i++) {
+        if (customer[i].Customer_ID > max_id) {
+            max_id = customer[i].Customer_ID;
+        }
+    }
+    newCustomer.Customer_ID = max_id + 1;
     newCustomer.name = name;
     newCustomer.Email = email;
     newCustomer.User_Name = username;

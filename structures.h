@@ -1,9 +1,10 @@
 #ifndef STRUCTS_H 
 #define STRUCTS_H 
-
-#include <iostream>
 #include <string>
+#include <iostream>
+#include <ctime>
 using namespace std;
+
 
 //all structs sections
 
@@ -29,14 +30,17 @@ struct Room {
 
 
 
+
+
 struct Review {
     int Review_ID;
     int Room_Number;
-    string Review_Content;
-    string Date;        
-    int Seen;          
+    int Customer_ID;
+    std::string Review_Content;
+    std::string DateStr;        
+    time_t rawTime;  // Simple number of seconds
+    bool Seen;          
 };
-
 
 
 struct Admin {

@@ -18,7 +18,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0);
     this->setFixedSize(1100, 693);
-    load_all_data();
+
 }
 
 MainWindow::~MainWindow()
@@ -103,8 +103,16 @@ void MainWindow::on_loginbutton_clicked()
 }
 void MainWindow::on_loginbutton_2_clicked()
 {
-    adminui *aui = new adminui(0, this);
-    aui->show();
+    string username = ui->admin_user->text().toStdString();
+    string password = ui->admin_pass->text().toStdString();
 
+
+    int index = adminLogin(username, password);
+    if (index != -1) {
+        adminui *aui = new adminui(index, this);
+        aui->show();
+    } else {
+        QMessageBox::warning(this, "Error", "Invalid admin credentials.");
+    }
 }
 

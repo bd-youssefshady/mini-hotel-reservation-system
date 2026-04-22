@@ -1,0 +1,5 @@
+C:/programs/mini-hotel-reservation-system/CMakeFiles/mini-hotel-reservation-system.dir
+C:/programs/mini-hotel-reservation-system/CMakeFiles/edit_cache.dir
+C:/programs/mini-hotel-reservation-system/CMakeFiles/rebuild_cache.dir
+C:/programs/mini-hotel-reservation-system/CMakeFiles/mini-hotel-reservation-system_autogen_timestamp_deps.dir
+C:/programs/mini-hotel-reservation-system/CMakeFiles/mini-hotel-reservation-system_autogen.dir

@@ -12,7 +12,6 @@ class customerUI : public QDialog
     Q_OBJECT
 
 public:
-    explicit customerUI(const QString &username,const QString &ID ,QWidget *parent = nullptr);
     explicit customerUI(const QString &username,const QString &ID ,int index ,QWidget *parent = nullptr);
     ~customerUI();
 
@@ -20,12 +19,12 @@ private slots:
     void on_logoutbtn_clicked();
     void on_savechange_clicked();
     void on_deletebtn_clicked();
-
     void on_pushButton_clicked();
-
-
-
     void on_searchbtn_clicked();
+    void on_addRes_clicked();
+    void on_cancelres_clicked();
+
+    void on_submitbtn_clicked();
 
 private:
     Ui::customerUI *ui;
