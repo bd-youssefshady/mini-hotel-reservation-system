@@ -11,45 +11,27 @@
 //  0  = room already taken
 //  1  = reserved successfully
 
-inline int admin_add_reservation(int Customer_ID,int Room_number ,string Start_Date, string End_Date){
-
-bool customer_found = false;
-
-int idx= -1;
-for (int i = 0; i < customers_count; i++){
-    if (customer[i].Customer_ID == Customer_ID){
-    customer_found = true;
-    idx = i;
-    break;
+inline int admin_add_reservation(int Customer_ID, int Room_number, string Start_Date, string End_Date) {
+    int idx = -1;
+    for (int i = 0; i < customers_count; i++) {
+        if (customer[i].Customer_ID == Customer_ID) {
+            idx = i;
+            break;
         }
+    }
+    if (idx == -1) return -2; // customer not found
 
-    if (!customer_found){
-    return -2;
-        }
-
-if (customer[idx].Room_Number != -1) {
-    return -3;
-        }
-
+    if (customer[idx].Room_Number != -1) return -3;
 
     int floor      = (Room_number / 100) - 1;
     int Room_Index = (Room_number % 100) - 1;
+    if (floor < 0 || floor >= Max_Floor || Room_Index < 0 || Room_Index >= MAX_Room_number) return -1;
+    if (room[floor][Room_Index].Booking_Status == true) return 0;
 
-    if (floor < 0 || floor >= Max_Floor ||
-        Room_Index < 0 || Room_Index >= MAX_Room_number) {
-        return -1;
-        }
-
-    if (room[floor][Room_Index].Booking_Status == true) {
-        return 0; 
-        }
-
-    }
-
-    return Reserve_Room( Customer_ID, Room_number ,Start_Date,  End_Date);
-
-
+    return Reserve_Room(Room_number, Customer_ID, Start_Date, End_Date);
 }
+
+
 
 //  returns:
 //  1  = updated successfully
@@ -126,7 +108,24 @@ inline int find_customer(int Customer_Id){
     }
     return -1;
 }
-
-
-
+// return index if succesful -1 if failed
+inline int adminLogin(string username, string password) {
+    for (int i = 0; i < admins_count; i++) {
+        if (admin[i].userName == username && admin[i].password == password) {
+            return i;
+        }
+    }
+    return -1;
+}
+inline void initDefaultAdmin() {
+    // check if default admin already exists
+    for (int i = 0; i < admins_count; i++) {
+        if (admin[i].userName == "admin") return; // already exists
+    }
+    // add default admin
+    admin[admins_count].adminID  = admins_count + 1;
+    admin[admins_count].userName = "admin";
+    admin[admins_count].password = "admin123";
+    admins_count++;
+}
 #endif

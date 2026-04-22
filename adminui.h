@@ -21,9 +21,16 @@ private slots:
 
     void on_addRes_clicked();
 
+    void on_Updatedates_clicked();
+
+    void on_pushButton_2_clicked();
+
 private:
     Ui::adminui *ui;
     int adminIndex;
+
+
+    void loadRoomsTable();
 };
 
 #endif // ADMINUI_H
