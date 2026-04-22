@@ -12,7 +12,7 @@ class adminui : public QDialog
     Q_OBJECT
 
 public:
-    explicit adminui(int index, QWidget *parent = nullptr);
+    explicit adminui(int index , QWidget *parent = nullptr);
     ~adminui();
 
 private slots:
@@ -25,15 +25,13 @@ private slots:
     void on_addadmin_clicked();
     void on_Editadmin_clicked();
     void on_reviewbtn_clicked();
-
+    void loadRoomsTable();
     void on_pushButton_3_clicked();
 
 private:
     Ui::adminui *ui;
     int adminIndex;
 
-
-    void loadRoomsTable();
 };
 
 #endif // ADMINUI_H

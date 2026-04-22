@@ -194,7 +194,7 @@ QTabBar::tab:hover {
 }</string>
    </property>
    <property name="currentIndex">
-    <number>3</number>
+    <number>0</number>
    </property>
    <widget class="QWidget" name="tab">
     <attribute name="title">
@@ -535,7 +535,7 @@ QCalendarWidget QTableView:item:selected {
     border-radius: 8px;
     padding: 8px 24px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: bold;
 }
 
 QPushButton:hover {
@@ -831,7 +831,7 @@ QCalendarWidget QTableView:item:selected {
     border-radius: 8px;
     padding: 8px 24px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: bold;
 }
 
 QPushButton:hover {
@@ -878,7 +878,7 @@ QGroupBox::title {
          <property name="geometry">
           <rect>
            <x>10</x>
-           <y>40</y>
+           <y>57</y>
            <width>141</width>
            <height>20</height>
           </rect>
@@ -891,7 +891,7 @@ QGroupBox::title {
          <property name="geometry">
           <rect>
            <x>150</x>
-           <y>30</y>
+           <y>48</y>
            <width>101</width>
            <height>42</height>
           </rect>
@@ -918,7 +918,7 @@ QSpinBox:hover {
          <property name="geometry">
           <rect>
            <x>280</x>
-           <y>30</y>
+           <y>47</y>
            <width>231</width>
            <height>41</height>
           </rect>
@@ -1236,7 +1236,7 @@ QScrollBar::handle:vertical {
      <property name="font">
       <font>
        <pointsize>-1</pointsize>
-       <fontweight>DemiBold</fontweight>
+       <bold>true</bold>
       </font>
      </property>
      <property name="styleSheet">
@@ -1246,8 +1246,8 @@ QScrollBar::handle:vertical {
     border: none;
     border-radius: 8px;
     padding: 8px 24px;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: bold;
 }
 
 QPushButton:hover {
@@ -1522,7 +1522,7 @@ QScrollBar::handle:vertical {
     border-radius: 8px;
     padding: 8px 24px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: bold;
 }
 
 QPushButton:hover {
@@ -1740,36 +1740,29 @@ QScrollBar::handle:vertical {
     <widget class="QPushButton" name="pushButton_3">
      <property name="geometry">
       <rect>
-       <x>959</x>
+       <x>909</x>
        <y>30</y>
-       <width>141</width>
-       <height>31</height>
+       <width>191</width>
+       <height>41</height>
       </rect>
      </property>
      <property name="styleSheet">
       <string notr="true">QPushButton {
-    background-color: #1c1f3a;
-    color: #f5c542;
-    border: 2px solid #f5c542;
-    border-radius: 10px;
-    padding: 6px 16px;
+    background-color: #d1ac45;
+    color: #0f1b3d;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 24px;
+    font-size: 14px;
     font-weight: bold;
 }
 
 QPushButton:hover {
-    background-color: #25295a;
+    background-color: #e0bb55;
 }
 
 QPushButton:pressed {
-    background-color: #141733;
-    padding-left: 18px;
-    padding-top: 8px;
-}
-
-QPushButton:disabled {
-    background-color: #2a2a2a;
-    color: #888;
-    border: 2px solid #555;
+    background-color: #b89538;
 }</string>
      </property>
      <property name="text">
@@ -1779,16 +1772,16 @@ QPushButton:disabled {
     <widget class="QLabel" name="label_2">
      <property name="geometry">
       <rect>
-       <x>90</x>
+       <x>40</x>
        <y>30</y>
        <width>191</width>
-       <height>20</height>
+       <height>31</height>
       </rect>
      </property>
      <property name="styleSheet">
       <string notr="true">QLabel{
 color:#ffcf40;
-font-size:16px;
+font-size:22px;
 }</string>
      </property>
      <property name="text">
@@ -1884,6 +1877,12 @@ QPushButton:pressed {
        </item>
        <item>
         <widget class="QLineEdit" name="username">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>30</height>
+          </size>
+         </property>
          <property name="placeholderText">
           <string>Admin username</string>
          </property>
@@ -1898,6 +1897,12 @@ QPushButton:pressed {
        </item>
        <item>
         <widget class="QLineEdit" name="password">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>30</height>
+          </size>
+         </property>
          <property name="placeholderText">
           <string>Admin password</string>
          </property>
@@ -1990,6 +1995,12 @@ QPushButton:pressed {
        </item>
        <item>
         <widget class="QLineEdit" name="nusername">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>30</height>
+          </size>
+         </property>
          <property name="placeholderText">
           <string>Admin username</string>
          </property>
@@ -2004,6 +2015,12 @@ QPushButton:pressed {
        </item>
        <item>
         <widget class="QLineEdit" name="npassword">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>30</height>
+          </size>
+         </property>
          <property name="placeholderText">
           <string>Admin password</string>
          </property>
@@ -2015,7 +2032,7 @@ QPushButton:pressed {
       <property name="geometry">
        <rect>
         <x>600</x>
-        <y>70</y>
+        <y>100</y>
         <width>131</width>
         <height>42</height>
        </rect>
@@ -2045,7 +2062,7 @@ QSpinBox:hover {
       <property name="geometry">
        <rect>
         <x>600</x>
-        <y>30</y>
+        <y>50</y>
         <width>101</width>
         <height>31</height>
        </rect>

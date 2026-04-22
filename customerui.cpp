@@ -7,13 +7,15 @@
 #include "Review.h"
 #include <QDate>
 
-customerUI::customerUI(const QString &username, const QString &ID,int index, QWidget *parent)
+customerUI::customerUI(int index, QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::customerUI)
 {
     ui->setupUi(this);
     ui->tabWidget->setCurrentIndex(0);
     this->customerIndex = index;
+    QString username = QString::fromStdString(customer[index].User_Name);
+    QString ID = QString::number(customer[index].Customer_ID);
     ui->wel_label->setText("Welcome, " + username);
     this->setWindowTitle("Customer Portal - " + username);
     ui->statuslabel->setText("Logged in as: " + username + "  |  ID: " + ID);
@@ -177,19 +179,23 @@ void customerUI::on_cancelres_clicked()
 {
     load_all_data();
     int roomnumber = customer[customerIndex].Room_Number;
-    int result = Cancel_Reserve(roomnumber);
+
+    if (roomnumber == -1 ){
+        QMessageBox::warning(this, "Error","You currently don't have an active booking");
+        return;
+    }
     QMessageBox::StandardButton reply = QMessageBox::question(this, "Cancel Reservation", "Are you sure you want to Cancel your account?",
     QMessageBox::Yes | QMessageBox::No);
     if (reply == QMessageBox::Yes){
+        int result = Cancel_Reserve(roomnumber);
         if (result == 1){
             QMessageBox::information(this, "Success","Room Cancelled succesfully");
             save_all_data();
         }
-        else if (result == 0){
-            QMessageBox::warning(this, "Error","You currently don't have an active booking");
-        }
+        else
+            QMessageBox::warning(this, "Error","Cancellation failed. Please try again.");
     }
-    save_all_data();
+
 }
 
 void customerUI::on_submitbtn_clicked()

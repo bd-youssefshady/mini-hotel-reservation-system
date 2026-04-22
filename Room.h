@@ -2,6 +2,7 @@
 #define ROOM_H
 #include "structures.h"
 #include <iostream>
+#include "fileHandler.h"
 #include <ctime>
 using namespace std;
 
@@ -30,6 +31,7 @@ inline void initRooms() {
 			room[i][j].Booking_Status = false;
 		}
 	}
+
 }
 
 

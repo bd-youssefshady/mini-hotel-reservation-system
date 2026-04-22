@@ -42,4 +42,8 @@ Makefile
 .qt/
 .qtc_clangd/
 .qtcreator/
+<<<<<<< Updated upstream
 mini-hotel-reservation-system_autogen/
+=======
+mini-hotel-reservation-system_autogen/
+>>>>>>> Stashed changes

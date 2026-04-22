@@ -2,22 +2,25 @@
 #include "Room.h"
 #include "fileHandler.h"
 #include <QApplication>
-#include"Admin.h"
+#include "Admin.h"
 #include <QDebug>
 #include <QDir>
+#include <fstream>
+using namespace std;
+
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
     load_all_data();
-    initDefaultAdmin();
-    save_all_data();
-    ifstream file("rooms.txt");
-    if (!file.good()) {
+    ifstream roomFile("rooms.txt");
+    if (!roomFile.good()) {
+        roomFile.close();
         initRooms();
-        save_all_data(); // save immediately after init
+        save_all_data();
+    } else {
+        roomFile.close();
     }
-    file.close();
-    qDebug()<<"Working dirrectory:"<< QDir::currentPath();
+    initDefaultAdmin();
     MainWindow w;
     w.show();
     return a.exec();

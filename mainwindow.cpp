@@ -92,9 +92,7 @@ void MainWindow::on_loginbutton_clicked()
     int index = login(username , password);
 
     if (index != -1){
-        QString actualusername = QString::fromStdString(customer[index].User_Name);
-        QString ID = QString::number(customer[index].Customer_ID);
-        customerUI*userui = new customerUI(actualusername ,ID ,index, this);
+        customerUI*userui = new customerUI(index, this);
         userui->show();
 
     }

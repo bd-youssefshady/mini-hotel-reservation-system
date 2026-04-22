@@ -18,6 +18,11 @@ adminui::adminui(int index, QWidget *parent)
     this->adminIndex =index;
     this->setWindowTitle("Admin Panel");
     this->setFixedSize(1200, 600);
+    QString current_admin = QString::fromStdString(admin[index].userName);
+    QString c_count = QString::number(customers_count);
+    QString r_count = QString::number(reviews_count);
+    ui->wel_label->setText("Welcome, " + current_admin);
+    ui->statuslabel->setText("Admin: " + current_admin + " | Customers: " + c_count + " | Reviews: " + r_count );
     ui->rooms_table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);;
     ui->customer_table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->reviews_table->setColumnWidth(0, 40);
@@ -100,6 +105,8 @@ void adminui::on_Updatedates_clicked()
 
 void adminui::on_pushButton_2_clicked()
 {
+    load_all_data();
+
     int customerID = ui->taletid->value();
 
     // find the customer
