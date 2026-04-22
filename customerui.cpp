@@ -4,6 +4,7 @@
 #include <QMessageBox>
 #include "fileHandler.h"
 #include "Room.h"
+#include "Review.h"
 #include <QDate>
 
 customerUI::customerUI(const QString &username, const QString &ID,int index, QWidget *parent)
@@ -90,9 +91,9 @@ void customerUI::on_pushButton_clicked()
     }
     else
     {
-        ui->booking_label->setText("No active booking");
-        ui->checkout_lab->setText("—");
-        ui->checkin_lab->setText("—");
+        ui->booking_label->setText("No Active Booking");
+        ui->checkout_lab->setText("____");
+        ui->checkin_lab->setText("____");
     }
 
 }
@@ -188,5 +189,29 @@ void customerUI::on_cancelres_clicked()
             QMessageBox::warning(this, "Error","You currently don't have an active booking");
         }
     }
+}
+
+void customerUI::on_submitbtn_clicked()
+{
+    int roomnumber = ui->roomnum_review->value();
+    string content = ui->review_text->toPlainText().toStdString();
+
+    if (content.empty()) {
+        QMessageBox::warning(this, "Empty Review", "Please type something before submitting!");
+        return;
+    }
+    int result = addReview(roomnumber,content,customer[customerIndex].Customer_ID);
+    if(result == 1 ){
+         QMessageBox::warning(this, "Error","Reviews are currently full");
+    }
+    else if (result == 2 ){
+        QMessageBox::warning(this, "Error","Invalid Room Number");
+    }
+    else if (result == 0){
+        save_all_data();
+        QMessageBox::information(this,"Success","Review has been added for room " + QString::number(roomnumber));
+        ui->review_text->clear();
+    }
+
 }
 

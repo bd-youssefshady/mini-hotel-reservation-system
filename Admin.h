@@ -11,7 +11,7 @@
 //  0  = room already taken
 //  1  = reserved successfully
 
-inline int admin_add_reservation(int Customer_ID,int Room_number , string End_Date){
+inline int admin_add_reservation(int Customer_ID,int Room_number ,string Start_Date, string End_Date){
 
 bool customer_found = false;
 
@@ -46,7 +46,7 @@ if (customer[idx].Room_Number != -1) {
 
     }
 
-    return Reserve_Room( Customer_ID, Room_number ,  End_Date);
+    return Reserve_Room( Customer_ID, Room_number ,Start_Date,  End_Date);
 
 
 }

@@ -20,6 +20,7 @@
 
 QLabel {
 color:#a3a3a3;
+ font-weight: bold;
 font-size:17px;
 }
 QLabel#wel_label{
@@ -143,7 +144,7 @@ QTabBar::tab:hover {
 }</string>
    </property>
    <property name="currentIndex">
-    <number>1</number>
+    <number>2</number>
    </property>
    <property name="elideMode">
     <enum>Qt::TextElideMode::ElideLeft</enum>
@@ -1177,6 +1178,177 @@ QPushButton:pressed {
     <attribute name="title">
      <string>Add Review</string>
     </attribute>
+    <widget class="QGroupBox" name="groupBox_5">
+     <property name="geometry">
+      <rect>
+       <x>40</x>
+       <y>13</y>
+       <width>971</width>
+       <height>411</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QGroupBox {
+    border: 1px solid #3f4563; 
+    border-radius: 6px;
+    
+    margin-top: 12px; 
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    
+    left: 15px; 
+    
+    padding: 0 5px; 
+    
+    color: #f1c40f; 
+    font-weight: bold;
+    font-size: 14px;
+}</string>
+     </property>
+     <property name="title">
+      <string>Submit a Review</string>
+     </property>
+     <widget class="QLabel" name="label_17">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>40</y>
+        <width>221</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>-1</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Room Number to Review: </string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="roomnum_review">
+      <property name="geometry">
+       <rect>
+        <x>270</x>
+        <y>35</y>
+        <width>131</width>
+        <height>42</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>-1</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox {
+    background-color: #16264d;
+    color: white;
+    border: 1px solid #d1ac45;
+    border-radius: 6px;
+    padding: 6px 35px 6px 10px;
+    font-size: 14px;
+}
+
+QSpinBox:hover {
+    border: 1px solid #e0bb55;
+}</string>
+      </property>
+      <property name="minimum">
+       <number>101</number>
+      </property>
+      <property name="maximum">
+       <number>510</number>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_18">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>90</y>
+        <width>201</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>-1</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Your Review</string>
+      </property>
+     </widget>
+     <widget class="QPlainTextEdit" name="review_text">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>130</y>
+        <width>931</width>
+        <height>211</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPlainTextEdit {
+    background-color: #1e1e1e;   
+    color: #dcdcdc;              
+    border: 1px solid #333333;   
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+QPlainTextEdit:focus {
+    border: 1px solid #ffcc00;   
+    background-color: #252525;  
+}</string>
+      </property>
+      <property name="placeholderText">
+       <string>Share Your Experience About This Room....</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="submitbtn">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>350</y>
+        <width>931</width>
+        <height>51</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+    background-color: #1a1e2e; 
+    color: #f1c40f; 
+    border: 2px solid #f1c40f; 
+    border-radius: 8px; 
+    font-weight: bold;
+    font-size: 17px;
+}
+
+QPushButton:hover {
+    background-color: #2c314a; 
+}
+
+QPushButton:pressed {
+    background-color: #121520; 
+}</string>
+      </property>
+      <property name="text">
+       <string>Submit Review</string>
+      </property>
+     </widget>
+    </widget>
    </widget>
    <widget class="QWidget" name="Edit">
     <property name="sizePolicy">

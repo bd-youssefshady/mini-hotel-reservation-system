@@ -3,6 +3,7 @@
 
 #include <fstream>
 #include "structures.h"
+#include "QDebug"
 
 // saving data functions
 // _____________________________________________________________________________________________________
@@ -53,11 +54,13 @@ inline void save_rooms(){
 
 }
 inline void save_reviews() {
+    qDebug() << "reviews_count =" << reviews_count;
     ofstream file("reviews.txt");
     for (int i = 0; i < reviews_count; i++) {
         file << review[i].Review_ID << "\n"
-             << review[i].DateStr << "\n" 
-             << review[i].rawTime << "\n"  // Just a number!
+             <<review[i].Customer_ID <<'\n'
+             << review[i].DateStr << "\n"
+             << review[i].rawTime << "\n"
              << review[i].Review_Content << "\n"
              << review[i].Room_Number << "\n"
              << review[i].Seen << "\n";
@@ -147,6 +150,7 @@ inline void load_rooms(){
 inline void load_reviews() {
     ifstream file("reviews.txt");
     while (reviews_count < Max_Reviews && file >> review[reviews_count].Review_ID) {
+        file >> review[reviews_count].Customer_ID;
         file.ignore();
         getline(file, review[reviews_count].DateStr);
         file >> review[reviews_count].rawTime; // Load the number

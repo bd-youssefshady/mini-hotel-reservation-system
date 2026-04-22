@@ -10,9 +10,14 @@ using namespace std;
 
 
 // --- CUSTOMER FUNCTION
-// returns 0 = success, 1 = full
-inline int addReview(int roomNumber, string content) {
+// returns 0 = success, 1 = full // 2 = room dont exist
+inline int addReview(int roomNumber, string content , int customerID) {
     if (reviews_count >= Max_Reviews) return 1;
+
+    int floor = (roomNumber / 100) - 1;
+    int roomIndex = (roomNumber % 100) - 1;
+    if (floor < 0 || floor >= Max_Floor || roomIndex < 0 || roomIndex >= MAX_Room_number)
+        return 2; // invalid room
 
     Review& r = review[reviews_count];
     r.Review_ID = reviews_count + 1;
@@ -27,6 +32,7 @@ inline int addReview(int roomNumber, string content) {
 
     r.Room_Number = roomNumber;
     r.Review_Content = content;
+    r.Customer_ID = customerID;
 
     reviews_count++;
     return 0;

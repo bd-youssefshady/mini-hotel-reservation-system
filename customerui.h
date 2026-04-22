@@ -24,6 +24,8 @@ private slots:
     void on_addRes_clicked();
     void on_cancelres_clicked();
 
+    void on_submitbtn_clicked();
+
 private:
     Ui::customerUI *ui;
     int customerIndex;
