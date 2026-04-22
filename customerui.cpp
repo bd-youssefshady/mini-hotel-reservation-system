@@ -189,6 +189,7 @@ void customerUI::on_cancelres_clicked()
             QMessageBox::warning(this, "Error","You currently don't have an active booking");
         }
     }
+    save_all_data();
 }
 
 void customerUI::on_submitbtn_clicked()

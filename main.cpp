@@ -10,6 +10,7 @@ int main(int argc, char *argv[])
     QApplication a(argc, argv);
     load_all_data();
     initDefaultAdmin();
+    save_all_data();
     ifstream file("rooms.txt");
     if (!file.good()) {
         initRooms();

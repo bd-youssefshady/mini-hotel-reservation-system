@@ -175,7 +175,7 @@ QPushButton:pressed {
     border-radius: 6px;
 }
 QTabBar::tab {
-    padding: 12px 80px;
+    padding: 12px 78px;
     font-size: 14px;
     margin-right: 4px;
     border-radius: 7px;
@@ -194,7 +194,7 @@ QTabBar::tab:hover {
 }</string>
    </property>
    <property name="currentIndex">
-    <number>4</number>
+    <number>3</number>
    </property>
    <widget class="QWidget" name="tab">
     <attribute name="title">
@@ -973,7 +973,7 @@ font-size:16px;
       <string>Filter :</string>
      </property>
     </widget>
-    <widget class="QTableWidget" name="tableWidget">
+    <widget class="QTableWidget" name="reviews_table">
      <property name="geometry">
       <rect>
        <x>30</x>
@@ -1187,7 +1187,7 @@ QScrollBar::handle:vertical {
       </property>
      </column>
     </widget>
-    <widget class="QComboBox" name="comboBox">
+    <widget class="QComboBox" name="review_filter_combo">
      <property name="geometry">
       <rect>
        <x>130</x>
@@ -1224,7 +1224,7 @@ QScrollBar::handle:vertical {
       </property>
      </item>
     </widget>
-    <widget class="QPushButton" name="pushButton">
+    <widget class="QPushButton" name="reviewbtn">
      <property name="geometry">
       <rect>
        <x>440</x>
@@ -1267,11 +1267,276 @@ QPushButton:pressed {
     <attribute name="title">
      <string>Customers</string>
     </attribute>
-   </widget>
-   <widget class="QWidget" name="tab_5">
-    <attribute name="title">
-     <string>Edit/Add Admin</string>
-    </attribute>
+    <widget class="QLabel" name="wel_label_2">
+     <property name="geometry">
+      <rect>
+       <x>50</x>
+       <y>30</y>
+       <width>331</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel{
+color:#ffcf40;
+font-size:20px;
+}</string>
+     </property>
+     <property name="text">
+      <string>All Registered Customer</string>
+     </property>
+    </widget>
+    <widget class="QTableWidget" name="customer_table">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>90</y>
+       <width>1121</width>
+       <height>331</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">
+QWidget {
+    background-color: #171735;
+    color: white;
+    font-family: Segoe UI;
+}
+
+QComboBox {
+    background-color: #0f1b3d;
+    border: 1px solid #3d57a6;
+    border-radius: 6px;
+    padding: 6px 30px 6px 10px;
+    color: white;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 25px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid white;
+}
+
+
+QPushButton {
+    background-color: #d1ac45;
+    color: #0f1b3d;
+    border-radius: 6px;
+    padding: 6px 20px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #e0bb55;
+}
+
+QPushButton:pressed {
+    background-color: #b89538;
+}
+
+
+QTableWidget {
+    background-color: #1e1e2f;
+    border: 1px solid #2c2c3c;
+    gridline-color: #2c2c3c;
+    color: white;
+}
+
+
+QHeaderView::section {
+    background-color: #173b6c;
+    color: #d1ac45;
+    padding: 6px;
+    border: none;
+    font-weight: bold;
+}
+
+
+QTableWidget::item {
+    padding: 6px;
+}
+
+
+QTableWidget::item:selected {
+    background-color: #244a9b;
+}
+
+
+QScrollBar:vertical {
+    background: #1e1e2f;
+    width: 10px;
+}
+
+QScrollBar::handle:vertical {
+    background: #3d57a6;
+    border-radius: 5px;
+}
+/* === Main Tab Background === */
+QWidget {
+    background-color: #171735;
+    color: white;
+    font-family: Segoe UI;
+}
+
+/* === ComboBox (Filter) === */
+QComboBox {
+    background-color: #0f1b3d;
+    border: 1px solid #3d57a6;
+    border-radius: 6px;
+    padding: 6px 30px 6px 10px;
+    color: white;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 25px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid white;
+}
+
+/* === Button (Load) === */
+QPushButton {
+    background-color: #d1ac45;
+    color: #0f1b3d;
+    border-radius: 6px;
+    padding: 6px 20px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #e0bb55;
+}
+
+QPushButton:pressed {
+    background-color: #b89538;
+}
+
+/* === Table === */
+QTableWidget {
+    background-color: #1e1e2f;
+    border: 1px solid #2c2c3c;
+    gridline-color: #2c2c3c;
+    color: white;
+}
+
+/* Table Header */
+QHeaderView::section {
+    background-color: #173b6c;
+    color: #d1ac45;
+    padding: 6px;
+    border: none;
+    font-weight: bold;
+}
+
+/* Table Cells */
+QTableWidget::item {
+    padding: 6px;
+}
+
+/* Selected Row */
+QTableWidget::item:selected {
+    background-color: #244a9b;
+}
+
+/* Scrollbars (optional nice look) */
+QScrollBar:vertical {
+    background: #1e1e2f;
+    width: 10px;
+}
+
+QScrollBar::handle:vertical {
+    background: #3d57a6;
+    border-radius: 5px;
+}</string>
+     </property>
+     <property name="rowCount">
+      <number>0</number>
+     </property>
+     <property name="columnCount">
+      <number>6</number>
+     </property>
+     <attribute name="horizontalHeaderDefaultSectionSize">
+      <number>180</number>
+     </attribute>
+     <column>
+      <property name="text">
+       <string>ID</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Name</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Email</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Username</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Room</string>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+       </font>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Check in / Check out</string>
+      </property>
+     </column>
+    </widget>
+    <widget class="QPushButton" name="Refreshbtn">
+     <property name="geometry">
+      <rect>
+       <x>890</x>
+       <y>30</y>
+       <width>171</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #d1ac45;
+    color: #0f1b3d;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #e0bb55;
+}
+
+QPushButton:pressed {
+    background-color: #b89538;
+}</string>
+     </property>
+     <property name="text">
+      <string>Refresh</string>
+     </property>
+    </widget>
    </widget>
    <widget class="QWidget" name="tab_4">
     <attribute name="title">
@@ -1529,6 +1794,266 @@ font-size:16px;
      <property name="text">
       <string>All Room Status</string>
      </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="tab_5">
+    <attribute name="title">
+     <string>Edit/Add Admin</string>
+    </attribute>
+    <widget class="QGroupBox" name="groupBox_4">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>10</y>
+       <width>1099</width>
+       <height>211</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QGroupBox {
+    border: 1px solid #3f4563;
+    border-radius: 6px;
+
+    margin-top: 12px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+
+    left: 15px;
+
+    padding: 0 5px;
+
+    color: #f1c40f;
+    font-weight: bold;
+    font-size: 14px;
+}</string>
+     </property>
+     <property name="title">
+      <string>Add Admin</string>
+     </property>
+     <widget class="QPushButton" name="addadmin">
+      <property name="geometry">
+       <rect>
+        <x>840</x>
+        <y>90</y>
+        <width>171</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+    background-color: #d1ac45;
+    color: #0f1b3d;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #e0bb55;
+}
+
+QPushButton:pressed {
+    background-color: #b89538;
+}</string>
+      </property>
+      <property name="text">
+       <string>Add Account</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>30</y>
+        <width>571</width>
+        <height>161</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QLabel" name="label_2">
+         <property name="text">
+          <string>Username</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="username">
+         <property name="placeholderText">
+          <string>Admin username</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_11">
+         <property name="text">
+          <string>Password (miniumum 6 characters)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="password">
+         <property name="placeholderText">
+          <string>Admin password</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QGroupBox" name="groupBox_5">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>221</y>
+       <width>1099</width>
+       <height>211</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QGroupBox {
+    border: 1px solid #3f4563;
+    border-radius: 6px;
+
+    margin-top: 12px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+
+    left: 15px;
+
+    padding: 0 5px;
+
+    color: #f1c40f;
+    font-weight: bold;
+    font-size: 14px;
+}</string>
+     </property>
+     <property name="title">
+      <string>Edit Admin Account</string>
+     </property>
+     <widget class="QPushButton" name="Editadmin">
+      <property name="geometry">
+       <rect>
+        <x>840</x>
+        <y>90</y>
+        <width>171</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+    background-color: #d1ac45;
+    color: #0f1b3d;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #e0bb55;
+}
+
+QPushButton:pressed {
+    background-color: #b89538;
+}</string>
+      </property>
+      <property name="text">
+       <string>Edit Account</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_2">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>30</y>
+        <width>571</width>
+        <height>161</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QLabel" name="label_12">
+         <property name="text">
+          <string>Username</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="nusername">
+         <property name="placeholderText">
+          <string>Admin username</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_13">
+         <property name="text">
+          <string>Password (miniumum 6 characters)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="npassword">
+         <property name="placeholderText">
+          <string>Admin password</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QSpinBox" name="adminid">
+      <property name="geometry">
+       <rect>
+        <x>600</x>
+        <y>70</y>
+        <width>131</width>
+        <height>42</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox {
+    background-color: #16264d;
+    color: white;
+    border: 1px solid #d1ac45;
+    border-radius: 6px;
+    padding: 6px 35px 6px 10px;
+    font-size: 14px;
+}
+
+QSpinBox:hover {
+    border: 1px solid #e0bb55;
+}</string>
+      </property>
+      <property name="minimum">
+       <number>2</number>
+      </property>
+      <property name="maximum">
+       <number>510</number>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_14">
+      <property name="geometry">
+       <rect>
+        <x>600</x>
+        <y>30</y>
+        <width>101</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Admin ID</string>
+      </property>
+     </widget>
     </widget>
    </widget>
   </widget>

@@ -4,7 +4,9 @@
 #include "Admin.h"
 #include "Room.h"
 #include "fileHandler.h"
+#include "Review.h"
 #include "structures.h"
+#include "Admin.h"
 #include <QMessageBox>
 
 adminui::adminui(int index, QWidget *parent)
@@ -17,17 +19,20 @@ adminui::adminui(int index, QWidget *parent)
     this->setWindowTitle("Admin Panel");
     this->setFixedSize(1200, 600);
     ui->rooms_table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);;
-    ui->tableWidget->setColumnWidth(0, 40);
-    ui->tableWidget->setColumnWidth(1, 60);
-    ui->tableWidget->setColumnWidth(2, 100);
-    ui->tableWidget->setColumnWidth(3, 60);
-    ui->tableWidget->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Stretch);
-    ui->tableWidget->horizontalHeader()->setDefaultAlignment(Qt::AlignCenter);
+    ui->customer_table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    ui->reviews_table->setColumnWidth(0, 40);
+    ui->reviews_table->setColumnWidth(1, 60);
+    ui->reviews_table->setColumnWidth(2, 100);
+    ui->reviews_table->setColumnWidth(3, 60);
+    ui->reviews_table->horizontalHeader()->setSectionResizeMode(4, QHeaderView::Stretch);
+    ui->reviews_table->horizontalHeader()->setDefaultAlignment(Qt::AlignCenter);
     ui->checkin->setDate(QDate::currentDate());
     ui->checkout->setDate(QDate::currentDate().addDays(1));
     ui->ncheckin->setDate(QDate::currentDate());
     ui->ncheckout->setDate(QDate::currentDate().addDays(1));
+    ui->reviews_table->horizontalHeader()->setStretchLastSection(true);
     loadRoomsTable();
+    loadCustomerTable();
 }
 
 adminui::~adminui()
@@ -68,6 +73,7 @@ void adminui::on_addRes_clicked()
     QMessageBox::information(this,"Success","Room reserved successfully.");
 
     save_all_data();
+
 }
 //  returns:
 //  1  = updated successfully
@@ -156,3 +162,155 @@ void adminui::loadRoomsTable()
         }
     }
 }
+void adminui::loadCustomerTable()
+{
+    // 1. Prepare the array to hold the indexes (using the Max from your structures.h)
+    int result[Max_Customers];
+
+    // 2. Call your awesome bridge function
+    int count = get_all_customers(result);
+
+    // 3. Tell the table exactly how many rows we need
+    ui->customer_table->setRowCount(count); // Change 'customer_table' to your actual widget name!
+
+    // 4. Loop through and fill the columns
+    for(int i = 0; i < count; i++) {
+
+        // Grab the actual index from your result array
+        int idx = result[i];
+
+        // --- FORMATTING THE DATA ---
+
+        // Handle the Room Number (If it's -1, show "None")
+        QString roomStr = "None";
+        if (customer[idx].Room_Number != -1) {
+            roomStr = QString::number(customer[idx].Room_Number);
+        }
+
+        // Handle the Dates (Format: "Start / End" or "None")
+        QString datesStr = "None";
+        if (customer[idx].Room_Number != -1) {
+            datesStr = QString::fromStdString(customer[idx].Start_Date + " / " + customer[idx].End_Date);
+        }
+
+        // --- CREATING TABLE ITEMS ---
+        // Qt requires text to be wrapped in a QTableWidgetItem
+        QTableWidgetItem *idItem    = new QTableWidgetItem(QString::number(customer[idx].Customer_ID));
+        QTableWidgetItem *nameItem  = new QTableWidgetItem(QString::fromStdString(customer[idx].name));
+        QTableWidgetItem *emailItem = new QTableWidgetItem(QString::fromStdString(customer[idx].Email));
+        QTableWidgetItem *userItem  = new QTableWidgetItem(QString::fromStdString(customer[idx].User_Name));
+        QTableWidgetItem *roomItem  = new QTableWidgetItem(roomStr);
+        QTableWidgetItem *dateItem  = new QTableWidgetItem(datesStr);
+
+        // --- INSERTING INTO TABLE ---
+        // setItem(row, column, Item)
+        ui->customer_table->setItem(i, 0, idItem);
+        ui->customer_table->setItem(i, 1, nameItem);
+        ui->customer_table->setItem(i, 2, emailItem);
+        ui->customer_table->setItem(i, 3, userItem);
+        ui->customer_table->setItem(i, 4, roomItem);
+        ui->customer_table->setItem(i, 5, dateItem);
+    }
+}
+void adminui::on_Refreshbtn_clicked()
+{
+    loadCustomerTable();
+}
+
+//returns:
+// -2 = max admins
+// -1 = username already taken
+// 1 = added successfully
+void adminui::on_addadmin_clicked()
+{
+    string username = ui->username->text().toStdString();
+    string password = ui->password->text().toStdString();
+
+    int result = add_admin(username , password);
+    if (result == -2){
+        QMessageBox::warning(this,"Error","Max admins have been created");
+    }
+    else if (result == -1){
+        QMessageBox::warning(this,"Error","Username already taken");
+    }
+    else if (result == 1){
+        QMessageBox::information(this,"Success","Account Added Successfully");
+        save_all_data();
+    }
+}
+
+// Returns 1 if successful, 0 if ID not found 2 pass too short
+
+
+void adminui::on_Editadmin_clicked()
+{
+    int id = ui->adminid->value();
+    string username = ui->nusername->text().toStdString();
+    string password = ui->npassword->text().toStdString();
+
+    int result = edit_admin_account(id , username , password);
+
+    if (result ==0){
+        QMessageBox::warning(this,"Error","Id not found");
+    }
+    else if (result == 1 ){
+        QMessageBox::information(this,"Success","Account Edit Successfully");
+        save_all_data();
+    }
+    else if (result == 2){
+        QMessageBox::warning(this,"Error","Password Too short");
+
+    }
+}
+void adminui::on_reviewbtn_clicked() // <-- Check your exact button name!
+{
+    // 1. Grab the Mode from the Dropdown
+    // currentIndex() returns 0 for the first item, 1 for the second, etc.
+    // Your backend expects 1, 2, or 3, so we just add 1!
+    int mode = ui->review_filter_combo->currentIndex() + 1;
+
+    // 2. Prepare the blank notepad and call the backend
+    int result[Max_Reviews]; // Using the Max from your structures.h
+    int count = getReviews(mode, result);
+
+    // 3. CRITICAL: Save the file!
+    // Because getReviews() changes "r.Seen = true", we must save it to the text file immediately.
+    save_reviews();
+
+    // 4. Set the number of rows in the UI table
+    ui->reviews_table->setRowCount(count);
+
+    // 5. Loop through and pack the boxes onto the shelves
+    for (int i = 0; i < count; i++) {
+
+        // Grab the exact array index from our "notepad"
+        int idx = result[i];
+
+        // Format the "Seen" column to say Yes/No instead of 1/0
+        QString seenText = "No";
+        if (review[idx].Seen == true) {
+            seenText = "Yes";
+        }
+
+        // Create the Qt Shipping Boxes
+        QTableWidgetItem *idItem      = new QTableWidgetItem(QString::number(review[idx].Review_ID));
+        QTableWidgetItem *roomItem    = new QTableWidgetItem(QString::number(review[idx].Room_Number));
+        QTableWidgetItem *dateItem    = new QTableWidgetItem(QString::fromStdString(review[idx].DateStr));
+        QTableWidgetItem *seenItem    = new QTableWidgetItem(seenText);
+        QTableWidgetItem *contentItem = new QTableWidgetItem(QString::fromStdString(review[idx].Review_Content));
+
+        // Place the boxes on the shelf (Row i, Column 0-4)
+        // Adjust these column numbers if your columns are in a different order!
+        ui->reviews_table->setItem(i, 0, idItem);
+        ui->reviews_table->setItem(i, 1, roomItem);
+        ui->reviews_table->setItem(i, 2, dateItem);
+        ui->reviews_table->setItem(i, 3, seenItem);
+        ui->reviews_table->setItem(i, 4, contentItem);
+    }
+}
+
+void adminui::on_pushButton_3_clicked()
+{
+    loadRoomsTable();
+}
+

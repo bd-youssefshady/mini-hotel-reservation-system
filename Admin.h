@@ -128,4 +128,21 @@ inline void initDefaultAdmin() {
     admin[admins_count].password = "admin123";
     admins_count++;
 }
+// Returns 1 if successful, 0 if ID not found 2 pass too short
+inline int edit_admin_account(int target_id, string new_user, string new_pass) {
+    for (int i = 0; i < admins_count; i++) {
+        if (admin[i].adminID == target_id) {
+            // Found the admin! Update their details
+            admin[i].userName = new_user;
+            admin[i].password = new_pass;
+
+
+            return 1;
+        }
+        if (new_pass.length() < 6) {
+            return 2; // Password too short
+        }
+    }
+    return 0;
+}
 #endif
