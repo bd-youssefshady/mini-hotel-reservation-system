@@ -27,3 +27,19 @@ build-*/
 # Ignore specific extensionless binaries from the team
 auth
 fileHandler
+
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.ilk
+*.pdb
+
+# Qt generated
+*.autosave
+.qt/
+.qtc_clangd/
+.qtcreator/
+mini-hotel-reservation-system_autogen/
