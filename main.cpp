@@ -5,6 +5,7 @@
 #include "Admin.h"
 #include <QDebug>
 #include <QDir>
+#include "auth.h"
 #include <fstream>
 using namespace std;
 
@@ -21,6 +22,7 @@ int main(int argc, char *argv[])
         roomFile.close();
     }
     initDefaultAdmin();
+    loadPredefinedData();
     MainWindow w;
     w.show();
     return a.exec();

@@ -194,9 +194,9 @@ QTabBar::tab:hover {
 }</string>
    </property>
    <property name="currentIndex">
-    <number>0</number>
+    <number>1</number>
    </property>
-   <widget class="QWidget" name="tab">
+   <widget class="QWidget" name="Reserv">
     <attribute name="title">
      <string>Resrvations  </string>
     </attribute>
@@ -914,7 +914,7 @@ QSpinBox:hover {
           <number>1</number>
          </property>
         </widget>
-        <widget class="QPushButton" name="pushButton_2">
+        <widget class="QPushButton" name="Cancelres">
          <property name="geometry">
           <rect>
            <x>280</x>
@@ -950,7 +950,7 @@ QPushButton:pressed {
      </layout>
     </widget>
    </widget>
-   <widget class="QWidget" name="tab_3">
+   <widget class="QWidget" name="Reviews">
     <attribute name="title">
      <string>Reviews</string>
     </attribute>
@@ -976,7 +976,7 @@ font-size:16px;
     <widget class="QTableWidget" name="reviews_table">
      <property name="geometry">
       <rect>
-       <x>30</x>
+       <x>10</x>
        <y>90</y>
        <width>1121</width>
        <height>331</height>
@@ -1156,6 +1156,9 @@ QScrollBar::handle:vertical {
      <attribute name="horizontalHeaderDefaultSectionSize">
       <number>180</number>
      </attribute>
+     <attribute name="horizontalHeaderStretchLastSection">
+      <bool>true</bool>
+     </attribute>
      <column>
       <property name="text">
        <string>ID</string>
@@ -1220,7 +1223,7 @@ QScrollBar::handle:vertical {
      </item>
      <item>
       <property name="text">
-       <string>Seen Reviews</string>
+       <string>Seen Reviews (last 30 Days)</string>
       </property>
      </item>
     </widget>
@@ -1263,7 +1266,7 @@ QPushButton:pressed {
      </property>
     </widget>
    </widget>
-   <widget class="QWidget" name="tab_2">
+   <widget class="QWidget" name="customer">
     <attribute name="title">
      <string>Customers</string>
     </attribute>
@@ -1538,7 +1541,7 @@ QPushButton:pressed {
      </property>
     </widget>
    </widget>
-   <widget class="QWidget" name="tab_4">
+   <widget class="QWidget" name="Rooms">
     <attribute name="title">
      <string>Rooms</string>
     </attribute>
@@ -1789,7 +1792,7 @@ font-size:22px;
      </property>
     </widget>
    </widget>
-   <widget class="QWidget" name="tab_5">
+   <widget class="QWidget" name="Edit">
     <attribute name="title">
      <string>Edit/Add Admin</string>
     </attribute>
