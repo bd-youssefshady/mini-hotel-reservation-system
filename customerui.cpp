@@ -33,7 +33,10 @@ customerUI::~customerUI()
 }
 void customerUI::on_logoutbtn_clicked()
 {
-     this->close();
+    QMessageBox::StandardButton reply = QMessageBox::question(this, "Log out", "Are you sure you want to log out ?",QMessageBox::Yes | QMessageBox::No);
+    if (reply == QMessageBox::Yes){
+        this->close();
+    }
 }
 
 

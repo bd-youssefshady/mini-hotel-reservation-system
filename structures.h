@@ -36,8 +36,8 @@ struct Review {
     int Review_ID;
     int Room_Number;
     int Customer_ID;
-    std::string Review_Content;
-    std::string DateStr;        
+    string Review_Content;
+    string DateStr;
     time_t rawTime;  // Simple number of seconds
     bool Seen;          
 };
