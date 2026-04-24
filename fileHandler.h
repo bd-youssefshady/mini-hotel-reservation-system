@@ -11,7 +11,7 @@
 
 
 inline void save_customers(){
-    ofstream file("customers.txt");
+    ofstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/customers.txt");
     for (int i = 0; i < customers_count; i++)
     {
         file  << customer[i].Customer_ID<< "\n"
@@ -29,7 +29,7 @@ inline void save_customers(){
 }
 
 inline void save_admins(){
-    ofstream file("admins.txt");
+    ofstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/admins.txt");
     for (int i = 0; i < admins_count; i++)
     {
          file<< admin[i].adminID<< "\n"
@@ -40,7 +40,7 @@ inline void save_admins(){
 }
 
 inline void save_rooms(){
-    ofstream file ("rooms.txt");
+    ofstream file ("/Users/marwan/Desktop/mini-hotel-reservation-system/rooms.txt");
     for (int i = 0; i < Max_Floor ; i++)
     {
         for (int j = 0; j < MAX_Room_number; j++)
@@ -55,7 +55,7 @@ inline void save_rooms(){
 }
 inline void save_reviews() {
     qDebug() << "reviews_count =" << reviews_count;
-    ofstream file("reviews.txt");
+    ofstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/reviews.txt");
     for (int i = 0; i < reviews_count; i++) {
         file << review[i].Review_ID << "\n"
              <<review[i].Customer_ID <<'\n'
@@ -84,7 +84,7 @@ inline void save_all_data(){
 
 // changed to getline because >> only takes the first name
 inline void load_customers(){
-    ifstream file("customers.txt");
+    ifstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/customers.txt");
     for (int i = 0; i < Max_Customers; i++)
     {
         if (file >> customer[i].Customer_ID &&
@@ -111,7 +111,7 @@ inline void load_customers(){
 }
 
 inline void load_admins(){
-    ifstream file("admins.txt");
+    ifstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/admins.txt");
     for (int i = 0; i < Max_Admins; i++)
     {
         if (file >> admin[i].adminID &&
@@ -129,7 +129,7 @@ inline void load_admins(){
 }
 
 inline void load_rooms(){
-    ifstream file("rooms.txt");
+    ifstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/rooms.txt");
     if (!file.good()) {
         file.close();
         return; // don't load if file doesn't exist
@@ -148,7 +148,7 @@ inline void load_rooms(){
 
 
 inline void load_reviews() {
-    ifstream file("reviews.txt");
+    ifstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/reviews.txt");
     while (reviews_count < Max_Reviews && file >> review[reviews_count].Review_ID) {
         file >> review[reviews_count].Customer_ID;
         file.ignore();
