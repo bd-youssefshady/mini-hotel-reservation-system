@@ -1,7 +1,6 @@
 #ifndef STRUCTS_H 
 #define STRUCTS_H 
 #include <string>
-#include <iostream>
 #include <ctime>
 using namespace std;
 
@@ -18,6 +17,7 @@ struct Customer{
     int Room_Number;
     string Start_Date;
     string End_Date;
+    double Total_Price
 };
 
 
@@ -26,6 +26,8 @@ struct Room {
     int Room_Number;
     int Customer_Number;
     int Booking_Status; 
+    string Size;
+    double Price;
 };
 
 
