@@ -155,9 +155,6 @@ void customerUI::updateTotalPrice(){
         return;
     }
     double price = room[floor][room_index].Price *days;
-    qDebug() << "days:" << days;
-    qDebug() << "price per night:" << room[floor][room_index].Price;
-
     ui->totalprice->setText(QString::number(price,'f',2) + "£");
 
 }

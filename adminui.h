@@ -30,6 +30,8 @@ private slots:
     void loadreviewstable();
     void on_pushButton_3_clicked();
     void on_Cancelres_clicked();
+    void updateTotalPrice();
+    void editupdateTotalPrice();
 
 private:
     Ui::adminui *ui;

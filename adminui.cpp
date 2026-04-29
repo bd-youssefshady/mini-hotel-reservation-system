@@ -36,6 +36,13 @@ adminui::adminui(int index, QWidget *parent)
     ui->ncheckin->setDate(QDate::currentDate());
     ui->ncheckout->setDate(QDate::currentDate().addDays(1));
     connect(ui->reviews_table, &QTableWidget::itemChanged, this, &adminui::onSeenCheckboxChanged);
+    updateTotalPrice();
+    connect(ui->checkin, &QDateEdit::dateChanged, this, &adminui::updateTotalPrice);
+    connect(ui->checkout, &QDateEdit::dateChanged, this, &adminui::updateTotalPrice);
+    connect(ui->roomnum, &QSpinBox::valueChanged, this, &adminui::updateTotalPrice);
+    connect(ui->ncheckin, &QDateEdit::dateChanged, this, &adminui::editupdateTotalPrice);
+    connect(ui->ncheckout, &QDateEdit::dateChanged, this, &adminui::editupdateTotalPrice);
+    connect(ui->custidedit, &QSpinBox::valueChanged, this, &adminui::editupdateTotalPrice);
     loadreviewstable();
     loadRoomsTable();
     loadCustomerTable();
@@ -55,6 +62,19 @@ void adminui::on_logoutbtn_clicked()
     }
 }
 
+void adminui::updateTotalPrice(){
+    int roomnumber = ui->roomnum->value();
+    int floor = (roomnumber / 100)-1; //201<<<< floor 2 index 1
+    int room_index = (roomnumber % 100)-1; //101 <<<< room 1 index 0
+    int days = ui->checkin->date().daysTo(ui->checkout->date());
+    if (days<=0){
+        ui->totalprice->setText("Invalid Dates");
+        return;
+    }
+    double price = room[floor][room_index].Price *days;
+    ui->totalprice->setText(QString::number(price,'f',2) + "£");
+
+}
 
 void adminui::on_addRes_clicked()
 {
@@ -82,6 +102,21 @@ void adminui::on_addRes_clicked()
     QMessageBox::information(this,"Success","Room reserved successfully.");
 
     save_all_data();
+
+}
+void adminui::editupdateTotalPrice(){
+    int customerid = ui->custidedit->value();
+    int idx = find_customer(customerid);
+    int roomnumber = customer[idx].Room_Number;
+    int floor = (roomnumber / 100)-1; //201<<<< floor 2 index 1
+    int room_index = (roomnumber % 100)-1; //101 <<<< room 1 index 0
+    int days = ui->checkin->date().daysTo(ui->checkout->date());
+    if (days<=0){
+        ui->totalprice_2->setText("Invalid Dates");
+        return;
+    }
+    double price = room[floor][room_index].Price *days;
+    ui->totalprice_2->setText(QString::number(price,'f',2) + "£");
 
 }
 //  returns:
@@ -168,9 +203,11 @@ void adminui::loadRoomsTable()
             int customerId = room[i][j].Customer_Number;
 
             ui->rooms_table->setItem(row, 0, new QTableWidgetItem(QString::number(roomNumber)));
-            ui->rooms_table->setItem(row, 1, new QTableWidgetItem("Floor " + QString::number(floorNumber)));
-            ui->rooms_table->setItem(row, 2, new QTableWidgetItem(booked ? "Booked" : "Free"));
-            ui->rooms_table->setItem(row, 3, new QTableWidgetItem(booked ? QString::number(customerId) : "—"));
+            ui->rooms_table->setItem(row, 1, new QTableWidgetItem(QString::fromStdString(room[i][j].size)));
+            ui->rooms_table->setItem(row, 2, new QTableWidgetItem(QString::number(room[i][j].Price) + " £"));
+            ui->rooms_table->setItem(row, 3, new QTableWidgetItem("Floor " + QString::number(floorNumber)));
+            ui->rooms_table->setItem(row, 4, new QTableWidgetItem(booked ? "Booked" : "Free"));
+            ui->rooms_table->setItem(row, 5, new QTableWidgetItem(booked ? QString::number(customerId) : "—"));
 
             row++;
         }
@@ -191,11 +228,13 @@ void adminui::loadCustomerTable()
         datesStr = QString::fromStdString(customer[i].Start_Date + '/' + customer[i].End_Date);
         }
         ui->customer_table->setItem(i , 0 , new QTableWidgetItem(QString::number(customer[i].Customer_ID)));
-        ui->customer_table->setItem(i , 1 , new QTableWidgetItem(QString::fromStdString(customer[i].name)));
-        ui->customer_table->setItem(i , 2 , new QTableWidgetItem(QString::fromStdString(customer[i].Email)));
-        ui->customer_table->setItem(i , 3 , new QTableWidgetItem(QString::fromStdString(customer[i].User_Name)));
-        ui->customer_table->setItem(i , 4 , new QTableWidgetItem(roomStr));
-        ui->customer_table->setItem(i , 5 , new QTableWidgetItem(datesStr));
+        ui->customer_table->setItem(i , 1 , new QTableWidgetItem(QString::number(customer[i].Total_Price)+" £"));
+        ui->customer_table->setItem(i , 2 , new QTableWidgetItem(QString::fromStdString(customer[i].name)));
+        ui->customer_table->setItem(i , 3 , new QTableWidgetItem(QString::fromStdString(customer[i].Email)));
+        ui->customer_table->setItem(i , 4 , new QTableWidgetItem(QString::fromStdString(customer[i].User_Name)));
+        ui->customer_table->setItem(i , 5 , new QTableWidgetItem(roomStr));
+        ui->customer_table->setItem(i , 6 , new QTableWidgetItem(datesStr));
+
     }
 }
 void adminui::on_Refreshbtn_clicked()
@@ -312,5 +351,3 @@ void adminui::onSeenCheckboxChanged(QTableWidgetItem* item)
     }
     save_all_data();
 }
-
-

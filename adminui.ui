@@ -194,7 +194,7 @@ QTabBar::tab:hover {
 }</string>
    </property>
    <property name="currentIndex">
-    <number>3</number>
+    <number>0</number>
    </property>
    <widget class="QWidget" name="Reserv">
     <attribute name="title">
@@ -521,8 +521,8 @@ QCalendarWidget QTableView:item:selected {
         <widget class="QPushButton" name="addRes">
          <property name="geometry">
           <rect>
-           <x>780</x>
-           <y>50</y>
+           <x>920</x>
+           <y>80</y>
            <width>171</width>
            <height>41</height>
           </rect>
@@ -549,6 +549,32 @@ QPushButton:pressed {
          <property name="text">
           <string>Add Reservaton</string>
          </property>
+        </widget>
+        <widget class="QWidget" name="">
+         <property name="geometry">
+          <rect>
+           <x>770</x>
+           <y>30</y>
+           <width>231</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout">
+          <item>
+           <widget class="QLabel" name="label_19">
+            <property name="text">
+             <string>Total Price: </string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="totalprice">
+            <property name="text">
+             <string>  ______</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </widget>
        </widget>
       </item>
@@ -817,8 +843,8 @@ QCalendarWidget QTableView:item:selected {
         <widget class="QPushButton" name="Updatedates">
          <property name="geometry">
           <rect>
-           <x>810</x>
-           <y>50</y>
+           <x>920</x>
+           <y>80</y>
            <width>171</width>
            <height>41</height>
           </rect>
@@ -845,6 +871,32 @@ QPushButton:pressed {
          <property name="text">
           <string>Update Dates</string>
          </property>
+        </widget>
+        <widget class="QWidget" name="layoutWidget_3">
+         <property name="geometry">
+          <rect>
+           <x>800</x>
+           <y>30</y>
+           <width>231</width>
+           <height>24</height>
+          </rect>
+         </property>
+         <layout class="QHBoxLayout" name="horizontalLayout_2">
+          <item>
+           <widget class="QLabel" name="label_20">
+            <property name="text">
+             <string>Total Price: </string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="totalprice_2">
+            <property name="text">
+             <string>  ______</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </widget>
        </widget>
       </item>
@@ -1467,7 +1519,7 @@ QScrollBar::handle:vertical {
       <number>0</number>
      </property>
      <property name="columnCount">
-      <number>6</number>
+      <number>7</number>
      </property>
      <attribute name="horizontalHeaderDefaultSectionSize">
       <number>180</number>
@@ -1475,6 +1527,11 @@ QScrollBar::handle:vertical {
      <column>
       <property name="text">
        <string>ID</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Bill</string>
       </property>
      </column>
      <column>
@@ -1722,6 +1779,16 @@ QScrollBar::handle:vertical {
      <column>
       <property name="text">
        <string>Room Number</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Room Type</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Room Price</string>
       </property>
      </column>
      <column>

@@ -42,8 +42,55 @@ Makefile
 .qt/
 .qtc_clangd/
 .qtcreator/
-<<<<<<< Updated upstream
 mini-hotel-reservation-system_autogen/
-=======
 mini-hotel-reservation-system_autogen/
->>>>>>> Stashed changes
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# IDE specific files
+.vscode/
+.idea/
+*.suo
+
+# Qt Creator specific files
+.qtcreator/
+*.user
+*.user.*
+
+# Ignore Qt build folders (CRITICAL)
+build/
+build-*/
+
+# Ignore compiled binaries and executables
+*.exe
+*.o
+*.out
+
+# Ignore specific extensionless binaries from the team
+auth
+fileHandler
+
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.ilk
+*.pdb
+
+# Qt generated
+*.autosave
+.qt/
+.qtc_clangd/
+.qtcreator/
+mini-hotel-reservation-system_autogen/
+mini-hotel-reservation-system_autogen/
+.cmake/
+Testing/
+*.pdb
+qtcsettings.cmake

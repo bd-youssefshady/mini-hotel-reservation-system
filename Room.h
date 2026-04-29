@@ -5,6 +5,8 @@
 #include <iostream>
 #include <ctime>
 #include <string>
+#include <sstream>
+#include <iomanip>
 using namespace std;
 
 // get today's date
@@ -142,5 +144,7 @@ inline int Cancel_Reserve(int Room_Number) {
 	else
 		return 0;
 }
+
+
 
 #endif
