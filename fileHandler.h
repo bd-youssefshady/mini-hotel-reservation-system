@@ -1,6 +1,5 @@
 #ifndef FILEHANDLER_H
 #define FILEHANDLER_H
-
 #include <fstream>
 #include "structures.h"
 #include "QDebug"
@@ -11,7 +10,7 @@
 
 
 inline void save_customers(){
-    ofstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/customers.txt");
+    ofstream file("customers.txt");
     for (int i = 0; i < customers_count; i++)
     {
         file  << customer[i].Customer_ID<< "\n"
@@ -29,7 +28,7 @@ inline void save_customers(){
 }
 
 inline void save_admins(){
-    ofstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/admins.txt");
+    ofstream file("admins.txt");
     for (int i = 0; i < admins_count; i++)
     {
          file<< admin[i].adminID<< "\n"
@@ -40,7 +39,7 @@ inline void save_admins(){
 }
 
 inline void save_rooms(){
-    ofstream file ("/Users/marwan/Desktop/mini-hotel-reservation-system/rooms.txt");
+    ofstream file ("rooms.txt");
     for (int i = 0; i < Max_Floor ; i++)
     {
         for (int j = 0; j < MAX_Room_number; j++)
@@ -55,13 +54,17 @@ inline void save_rooms(){
 }
 inline void save_reviews() {
     qDebug() << "reviews_count =" << reviews_count;
-    ofstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/reviews.txt");
+    ofstream file("reviews.txt");
     for (int i = 0; i < reviews_count; i++) {
+        string content = review[i].Review_Content;
+        for (char& c : content) {
+            if (c == '\n') c = '|';
+        }
         file << review[i].Review_ID << "\n"
-             <<review[i].Customer_ID <<'\n'
+             << review[i].Customer_ID << "\n"
              << review[i].DateStr << "\n"
              << review[i].rawTime << "\n"
-             << review[i].Review_Content << "\n"
+             << content << "\n"
              << review[i].Room_Number << "\n"
              << review[i].Seen << "\n";
     }
@@ -84,7 +87,7 @@ inline void save_all_data(){
 
 // changed to getline because >> only takes the first name
 inline void load_customers(){
-    ifstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/customers.txt");
+    ifstream file("customers.txt");
     for (int i = 0; i < Max_Customers; i++)
     {
         if (file >> customer[i].Customer_ID &&
@@ -111,7 +114,7 @@ inline void load_customers(){
 }
 
 inline void load_admins(){
-    ifstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/admins.txt");
+    ifstream file("admins.txt");
     for (int i = 0; i < Max_Admins; i++)
     {
         if (file >> admin[i].adminID &&
@@ -129,7 +132,7 @@ inline void load_admins(){
 }
 
 inline void load_rooms(){
-    ifstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/rooms.txt");
+    ifstream file("rooms.txt");
     if (!file.good()) {
         file.close();
         return; // don't load if file doesn't exist
@@ -148,21 +151,23 @@ inline void load_rooms(){
 
 
 inline void load_reviews() {
-    ifstream file("/Users/marwan/Desktop/mini-hotel-reservation-system/reviews.txt");
+    ifstream file("reviews.txt");
     while (reviews_count < Max_Reviews && file >> review[reviews_count].Review_ID) {
         file >> review[reviews_count].Customer_ID;
         file.ignore();
         getline(file, review[reviews_count].DateStr);
-        file >> review[reviews_count].rawTime; // Load the number
+        file >> review[reviews_count].rawTime;
         file.ignore();
         getline(file, review[reviews_count].Review_Content);
+        for (char& c : review[reviews_count].Review_Content) {
+            if (c == '|') c = '\n';
+        }
         file >> review[reviews_count].Room_Number;
         file >> review[reviews_count].Seen;
         reviews_count++;
     }
     file.close();
 }
-
 inline void load_all_data(){
 
     customers_count = 0;

@@ -2,6 +2,7 @@
 #define ADMINUI_H
 
 #include <QDialog>
+#include <QTableWidgetItem>
 
 namespace Ui {
 class adminui;
@@ -25,6 +26,7 @@ private slots:
     void on_Editadmin_clicked();
     void on_reviewbtn_clicked();
     void loadRoomsTable();
+    void onSeenCheckboxChanged(QTableWidgetItem* item);
     void loadreviewstable();
     void on_pushButton_3_clicked();
     void on_Cancelres_clicked();

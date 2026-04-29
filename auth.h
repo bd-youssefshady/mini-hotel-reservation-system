@@ -1,8 +1,9 @@
 #pragma once
 #include <string>
-#include <iostream>#
-#include "structures.h"
+#include <iostream>
 #include "fileHandler.h"
+#include "structures.h"
+
 using namespace std;
 
 
@@ -135,11 +136,10 @@ inline bool deleteAccount(int& index) {
 
 // viewaccount () etmsah 3shan mknsh le lazma  el gui hy2ra 3ala tol
 // The GUI will just read the customer array directly to display the profile info.
-
 inline void loadPredefinedData() {
     if (customers_count > 0) return; // only load if no customers exist
 
-    // ===== 5 PREDEFINED CUSTOMERS =====
+    //5 PREDEFINED CUSTOMERS
     customer[0] = {1, "Ahmed Hassan", "ahmed@gmail.com", "ahmed123", "pass123", "4111111111111111", -1, "", ""};
     customer[1] = {2, "Sarah Johnson", "sarah@gmail.com", "sarah123", "pass123", "4222222222222222", -1, "", ""};
     customer[2] = {3, "Mohamed Ali", "moh@gmail.com", "moh123", "pass123", "4333333333333333", 201, "2026-04-01", "2026-04-10"};
@@ -153,15 +153,11 @@ inline void loadPredefinedData() {
     room[2][4].Booking_Status = 1; // room 305
     room[2][4].Customer_Number = 4;
 
-    // ===== 5 PREDEFINED REVIEWS =====
-    // more than 30 days ago
-    review[0] = {1, 101, 1, "Excellent room, very clean!", "2026-03-01", (time_t)1740787200, false};
-    review[1] = {2, 201, 2, "غرفة رائعة وخدمة ممتازة", "2026-03-10", (time_t)1741564800, true};
-
-    // within last 30 days
-    review[2] = {3, 305, 3, "Nice view but noisy at night", "2026-04-10", (time_t)1744243200, true};
-    review[3] = {4, 202, 4, "الغرفة نظيفة والموقع ممتاز", "2026-04-15", (time_t)1744675200, false};
-    review[4] = {5, 101, 5, "Great stay, will come back!", "2026-04-20", (time_t)1745107200, true};
+    review[0] = {1, 101, 1, "Excellent room, very clean!", "2026-03-01", (time_t)1772356496, true};
+    review[1] = {2, 201, 2, "Great service but bed was uncomfortable", "2026-03-10", (time_t)1773134096, true};
+    review[2] = {3, 305, 3, "Nice view but noisy at night", "2026-04-10", (time_t)1775812496, true};
+    review[3] = {4, 202, 4, "Room was clean and staff were friendly", "2026-04-15", (time_t)1776244496, true};
+    review[4] = {5, 101, 5, "Amazing stay, will come back!", "2026-04-20", (time_t)1776676496, false};
     reviews_count = 5;
 
     save_all_data();

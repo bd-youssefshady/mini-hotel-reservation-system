@@ -101,10 +101,13 @@ void MainWindow::on_loginbutton_clicked()
 }
 void MainWindow::on_loginbutton_2_clicked()
 {
+    load_all_data();
     string username = ui->admin_user->text().toStdString();
     string password = ui->admin_pass->text().toStdString();
-
-
+    if (username.empty() || password.empty()) {
+        QMessageBox::warning(this, "Error", "Please enter username and password.");
+        return;
+    }
     int index = adminLogin(username, password);
     if (index != -1) {
         adminui *aui = new adminui(index, this);

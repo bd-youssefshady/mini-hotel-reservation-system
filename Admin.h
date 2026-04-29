@@ -72,12 +72,16 @@ inline int get_all_customers(int result[]) {
     }
 
 //returns:
+// -3 = empty
 // -2 = max admins
 // -1 = username already taken
 // 1 = added successfully
 inline int add_admin(string user_name , string passward){
 if (admins_count >= Max_Admins){
     return -2;
+}
+if (user_name.empty() || passward.empty()){
+    return -3;
 }
 for (int i = 0; i < admins_count; i++)
 {
@@ -128,8 +132,11 @@ inline void initDefaultAdmin() {
     admin[admins_count].password = "admin123";
     admins_count++;
 }
-// Returns 1 if successful, 0 if ID not found 2 pass too short
+// Returns 1 if successful, 0 if ID not found 2 pass too short // -3 empty
 inline int edit_admin_account(int target_id, string new_user, string new_pass) {
+    if (new_user.empty() || new_pass.empty()){
+        return -3;
+    }
     for (int i = 0; i < admins_count; i++) {
         if (admin[i].adminID == target_id) {
             // Found the admin! Update their details
@@ -144,5 +151,6 @@ inline int edit_admin_account(int target_id, string new_user, string new_pass) {
         }
     }
     return 0;
+
 }
 #endif

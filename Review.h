@@ -5,6 +5,7 @@
 #include <string>
 #include <ctime>
 #include "structures.h"
+#include <QDebug>
 
 using namespace std;
 
@@ -58,7 +59,6 @@ inline int getReviews(int mode, int result[]) {
 
         if (show) {
             result[count++] = i;
-            r.Seen = true;
         }
     }
     return count;

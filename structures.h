@@ -17,7 +17,7 @@ struct Customer{
     int Room_Number;
     string Start_Date;
     string End_Date;
-    double Total_Price
+    double Total_Price;
 };
 
 
@@ -26,7 +26,7 @@ struct Room {
     int Room_Number;
     int Customer_Number;
     int Booking_Status; 
-    string Size;
+    string size;
     double Price;
 };
 

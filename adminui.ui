@@ -1906,6 +1906,9 @@ QPushButton:pressed {
            <height>30</height>
           </size>
          </property>
+         <property name="echoMode">
+          <enum>QLineEdit::EchoMode::Password</enum>
+         </property>
          <property name="placeholderText">
           <string>Admin password</string>
          </property>
@@ -2023,6 +2026,9 @@ QPushButton:pressed {
            <width>16777215</width>
            <height>30</height>
           </size>
+         </property>
+         <property name="echoMode">
+          <enum>QLineEdit::EchoMode::Password</enum>
          </property>
          <property name="placeholderText">
           <string>Admin password</string>

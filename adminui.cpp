@@ -35,6 +35,7 @@ adminui::adminui(int index, QWidget *parent)
     ui->checkout->setDate(QDate::currentDate().addDays(1));
     ui->ncheckin->setDate(QDate::currentDate());
     ui->ncheckout->setDate(QDate::currentDate().addDays(1));
+    connect(ui->reviews_table, &QTableWidget::itemChanged, this, &adminui::onSeenCheckboxChanged);
     loadreviewstable();
     loadRoomsTable();
     loadCustomerTable();
@@ -203,6 +204,7 @@ void adminui::on_Refreshbtn_clicked()
 }
 
 //returns:
+// -3 = empty
 // -2 = max admins
 // -1 = username already taken
 // 1 = added successfully
@@ -217,6 +219,9 @@ void adminui::on_addadmin_clicked()
     }
     else if (result == -1){
         QMessageBox::warning(this,"Error","Username already taken");
+    }
+    else if (result == - 3 ){
+        QMessageBox::warning(this, "Error", "Username,Password are required");
     }
     else if (result == 1){
         QMessageBox::information(this,"Success","Account Added Successfully");
@@ -238,6 +243,9 @@ void adminui::on_Editadmin_clicked()
     if (result ==0){
         QMessageBox::warning(this,"Error","Id not found");
     }
+    else if (result == - 3 ){
+        QMessageBox::warning(this, "Error", "Username,Password are required");
+    }
     else if (result == 1 ){
         QMessageBox::information(this,"Success","Account Edit Successfully");
         save_all_data();
@@ -249,6 +257,7 @@ void adminui::on_Editadmin_clicked()
 }
 
 void adminui::loadreviewstable(){
+    load_all_data();
     int mode = ui->review_filter_combo->currentIndex() + 1;
     int result[Max_Reviews];
     int count = getReviews(mode , result);
@@ -259,12 +268,19 @@ void adminui::loadreviewstable(){
     for (int i = 0; i <count ; i++){
         int idx = result[i];
 
-        QString seenText = (review[idx].Seen == true) ? "Yes" : "No";
+        QTableWidgetItem* seenItem = new QTableWidgetItem(" ");
+        seenItem->setCheckState(review[idx].Seen ? Qt::Checked : Qt::Unchecked);
+        seenItem->setTextAlignment(Qt::AlignCenter);
+        if (mode == 2) // yshtghal bas fel unseen reviews
+            seenItem->setFlags(Qt::ItemIsUserCheckable | Qt::ItemIsEnabled);
+        else // all or seen read only
+            seenItem->setFlags(Qt::ItemIsEnabled);
+
 
         ui->reviews_table->setItem(i , 0 , new QTableWidgetItem(QString::number(review[idx].Customer_ID)));
         ui->reviews_table->setItem(i , 1 , new QTableWidgetItem(QString::number(review[idx].Room_Number)));
         ui->reviews_table->setItem(i , 2 , new QTableWidgetItem(QString::fromStdString(review[idx].DateStr)));
-        ui->reviews_table->setItem(i , 3 , new QTableWidgetItem(seenText));
+        ui->reviews_table->setItem(i , 3 , seenItem);
         ui->reviews_table->setItem(i , 4 , new QTableWidgetItem(QString::fromStdString(review[idx].Review_Content)));
     }
 
@@ -281,5 +297,20 @@ void adminui::on_pushButton_3_clicked()
     loadRoomsTable();
 }
 
+void adminui::onSeenCheckboxChanged(QTableWidgetItem* item)
+{
+    if (item->column() != 3) return; // only handle seen column
+
+    int row = item->row();
+    int reviewID = ui->reviews_table->item(row, 0)->text().toInt();
+
+    for (int i = 0; i < reviews_count; i++) {
+        if (review[i].Review_ID == reviewID) {
+            review[i].Seen = (item->checkState() == Qt::Checked);
+            break;
+        }
+    }
+    save_all_data();
+}
 
 
