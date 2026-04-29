@@ -25,6 +25,10 @@ customerUI::customerUI(int index, QWidget *parent)
     ui->roomtable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->checkin_2->setDate(QDate::currentDate());
     ui->checkout_2->setDate(QDate::currentDate().addDays(1));
+    updateTotalPrice();
+    connect(ui->checkin_2, &QDateEdit::dateChanged, this, &customerUI::updateTotalPrice);
+    connect(ui->checkout_2, &QDateEdit::dateChanged, this, &customerUI::updateTotalPrice);
+    connect(ui->roomnum, &QSpinBox::valueChanged, this, &customerUI::updateTotalPrice);
 }
 
 customerUI::~customerUI()
@@ -93,6 +97,7 @@ void customerUI::on_pushButton_clicked()
 
         ui->checkin_lab->setText(QString::fromStdString(customer[customerIndex].Start_Date));
         ui->checkout_lab->setText(QString::fromStdString(customer[customerIndex].End_Date));
+        ui->price_label->setText(QString::number(customer[customerIndex].Total_Price)+ "£");
     }
     else
     {
@@ -134,14 +139,30 @@ void customerUI::on_searchbtn_clicked()
         int row = ui->roomtable->rowCount();
         ui->roomtable->insertRow(row);
         ui->roomtable->setItem(row, 0, new QTableWidgetItem(QString::number(availableRooms[i])));
-        ui->roomtable->setItem(row, 1, new QTableWidgetItem("Floor " + QString::number(floor + 1)));
+        ui->roomtable->setItem(row, 1, new QTableWidgetItem(QString::fromStdString(room[floor][i].size)));
+        ui->roomtable->setItem(row, 2, new QTableWidgetItem(QString::number(room[floor][i].Price) +"£"));
+        ui->roomtable->setItem(row, 3, new QTableWidgetItem("Floor " + QString::number(floor + 1)));
     }
+
+}
+void customerUI::updateTotalPrice(){
+    int roomnumber = ui->roomnum->value();
+    int floor = (roomnumber / 100)-1; //201<<<< floor 2 index 1
+    int room_index = (roomnumber % 100)-1; //101 <<<< room 1 index 0
+    int days = ui->checkin_2->date().daysTo(ui->checkout_2->date());
+    if (days<=0){
+        ui->totalprice->setText("Invalid Dates");
+        return;
+    }
+    double price = room[floor][room_index].Price *days;
+    qDebug() << "days:" << days;
+    qDebug() << "price per night:" << room[floor][room_index].Price;
+
+    ui->totalprice->setText(QString::number(price,'f',2) + "£");
 
 }
 void customerUI::on_addRes_clicked()
 {
-
-
     if (customer[customerIndex].Room_Number != -1) {
         QMessageBox::warning(this, "Action Blocked", "You already have a room booked! Please cancel your current reservation before booking a new one.");
         return;
@@ -156,17 +177,21 @@ void customerUI::on_addRes_clicked()
     }
 
     int customer_id = customer[customerIndex].Customer_ID;
-    int roomNumber = ui->roomnum->value();
+    int roomnumber = ui->roomnum->value();
     string startdate = ui->checkin_2->date().toString(("yyyy-MM-dd")).toStdString();
     string enddate = ui->checkout_2->date().toString(("yyyy-MM-dd")).toStdString();
     string newCCN = ui->creditcard_input->text().toStdString();
-
-    int result = Reserve_Room(roomNumber ,customer_id, startdate, enddate);
+    int floor = (roomnumber / 100)-1; //201<<<< floor 2 index 1
+    int room_index = (roomnumber % 100)-1; //101 <<<< room 1 index 0
+    int days = ui->checkin_2->date().daysTo(ui->checkout_2->date());
+    int result = Reserve_Room(roomnumber ,customer_id, startdate, enddate);
     if (result == 0){
          QMessageBox::warning(this, "Error", "This room is already booked");
     }
     else if (result ==1){
-        QMessageBox::information(this, "Success", "Room booked successfully");
+        double price = room[floor][room_index].Price *days;
+        customer[customerIndex].Total_Price = price;
+        QMessageBox::information(this, "Success", "Room booked successfully Total price is " + QString::number(price) + "£");
         if (!newCCN.empty()) {
             customer[customerIndex].Credit_Card_Number = newCCN;
             ui->creditcard_input->clear();

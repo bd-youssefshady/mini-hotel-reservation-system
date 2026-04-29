@@ -140,11 +140,11 @@ inline void loadPredefinedData() {
     if (customers_count > 0) return; // only load if no customers exist
 
     //5 PREDEFINED CUSTOMERS
-    customer[0] = {1, "Ahmed Hassan", "ahmed@gmail.com", "ahmed123", "pass123", "4111111111111111", -1, "", ""};
-    customer[1] = {2, "Sarah Johnson", "sarah@gmail.com", "sarah123", "pass123", "4222222222222222", -1, "", ""};
-    customer[2] = {3, "Mohamed Ali", "moh@gmail.com", "moh123", "pass123", "4333333333333333", 201, "2026-04-01", "2026-04-10"};
-    customer[3] = {4, "Emily Davis", "emily@gmail.com", "emily123", "pass123", "4444444444444444", 305, "2026-04-15", "2026-04-20"};
-    customer[4] = {5, "Omar Khaled", "omar@gmail.com", "omar123", "pass123", "4555555555555555", -1, "", ""};
+    customer[0] = {1, "Ahmed Hassan", "ahmed@gmail.com", "ahmed123", "pass123", "4111111111111111", -1, "", "", 0.0};
+    customer[1] = {2, "Sarah Johnson", "sarah@gmail.com", "sarah123", "pass123", "4222222222222222", -1, "", "", 0.0};
+    customer[2] = {3, "Mohamed Ali", "moh@gmail.com", "moh123", "pass123", "4333333333333333", 201, "2026-04-01", "2026-04-10", 900.0};
+    customer[3] = {4, "Emily Davis", "emily@gmail.com", "emily123", "pass123", "4444444444444444", 305, "2026-04-15", "2026-04-20", 750.0};
+    customer[4] = {5, "Omar Khaled", "omar@gmail.com", "omar123", "pass123", "4555555555555555", -1, "", "", 0.0};
     customers_count = 5;
 
     // book the rooms for customers who have reservations

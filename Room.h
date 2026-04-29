@@ -1,5 +1,6 @@
 #ifndef ROOM_H
 #define ROOM_H
+#define _CRT_SECURE_NO_WARNINGS
 #include "structures.h"
 #include <iostream>
 #include <ctime>

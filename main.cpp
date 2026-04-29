@@ -23,7 +23,6 @@ int main(int argc, char *argv[])
         roomFile.close();
     }
     initDefaultAdmin();
-    qApp->setStyle("Fusion");
     loadPredefinedData();
     MainWindow w;
     w.show();

@@ -23,6 +23,7 @@ private slots:
     void on_searchbtn_clicked();
     void on_addRes_clicked();
     void on_cancelres_clicked();
+    void updateTotalPrice();
     void on_submitbtn_clicked();
 
 private:

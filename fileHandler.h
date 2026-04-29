@@ -19,9 +19,10 @@ inline void save_customers(){
              << customer[i].Email<< "\n"
              << customer[i].Password<< "\n"
              << customer[i].Credit_Card_Number<< "\n"
-             << customer[i].Room_Number<< "\n"
-             << customer[i].Start_Date<< "\n"
-             << customer[i].End_Date<< "\n";
+             << customer[i].Room_Number << "\n"
+             << customer[i].Total_Price << "\n"
+             << customer[i].Start_Date << "\n"
+             << customer[i].End_Date << "\n";
     }
     file.close();
 
@@ -39,18 +40,17 @@ inline void save_admins(){
 }
 
 inline void save_rooms(){
-    ofstream file ("rooms.txt");
-    for (int i = 0; i < Max_Floor ; i++)
-    {
-        for (int j = 0; j < MAX_Room_number; j++)
-        {
-            file << room[i][j].Booking_Status<< "\n"
-                 << room[i][j].Customer_Number<< "\n"
-                 << room[i][j].Room_Number<< "\n";
+    ofstream file("rooms.txt");
+    for (int i = 0; i < Max_Floor; i++) {
+        for (int j = 0; j < MAX_Room_number; j++) {
+            file << room[i][j].Booking_Status << "\n"
+                 << room[i][j].Customer_Number << "\n"
+                 << room[i][j].Room_Number << "\n"
+                 << room[i][j].Price << "\n"
+                 << room[i][j].size << "\n";
         }
     }
-        file.close();
-
+    file.close();
 }
 inline void save_reviews() {
     qDebug() << "reviews_count =" << reviews_count;
@@ -94,25 +94,21 @@ inline void load_customers(){
             customer[i].Customer_ID > 0)
         {
             file.ignore();
-
             getline(file, customer[i].name);
             getline(file, customer[i].User_Name);
             getline(file, customer[i].Email);
             getline(file, customer[i].Password);
             getline(file, customer[i].Credit_Card_Number);
-
             file >> customer[i].Room_Number;
+            file >> customer[i].Total_Price;
             file.ignore();
-
             getline(file, customer[i].Start_Date);
             getline(file, customer[i].End_Date);
-
             customers_count++;
         }
     }
     file.close();
 }
-
 inline void load_admins(){
     ifstream file("admins.txt");
     for (int i = 0; i < Max_Admins; i++)
@@ -135,15 +131,16 @@ inline void load_rooms(){
     ifstream file("rooms.txt");
     if (!file.good()) {
         file.close();
-        return; // don't load if file doesn't exist
+        return;
     }
-    for (int i = 0; i < Max_Floor; i++)
-    {
-        for (int j = 0; j < MAX_Room_number; j++)
-        {
+    for (int i = 0; i < Max_Floor; i++) {
+        for (int j = 0; j < MAX_Room_number; j++) {
             file >> room[i][j].Booking_Status
                 >> room[i][j].Customer_Number
-                >> room[i][j].Room_Number;
+                >> room[i][j].Room_Number
+                >> room[i][j].Price;
+            file.ignore();
+            getline(file, room[i][j].size);
         }
     }
     file.close();

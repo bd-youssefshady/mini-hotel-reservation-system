@@ -550,6 +550,16 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
      </column>
      <column>
       <property name="text">
+       <string>Type</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Price</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
        <string>Floor</string>
       </property>
      </column>
@@ -846,7 +856,7 @@ QCalendarWidget QTableView:item:selected {
       <property name="geometry">
        <rect>
         <x>750</x>
-        <y>115</y>
+        <y>155</y>
         <width>191</width>
         <height>41</height>
        </rect>
@@ -909,6 +919,32 @@ QPushButton:pressed {
         </widget>
        </item>
       </layout>
+     </widget>
+     <widget class="QLabel" name="label_19">
+      <property name="geometry">
+       <rect>
+        <x>710</x>
+        <y>80</y>
+        <width>121</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Total Price: </string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="totalprice">
+      <property name="geometry">
+       <rect>
+        <x>832</x>
+        <y>80</y>
+        <width>101</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>  ______</string>
+      </property>
      </widget>
     </widget>
     <widget class="QGroupBox" name="groupBox_4">
@@ -1015,7 +1051,7 @@ font-size:20px;
        <x>110</x>
        <y>50</y>
        <width>651</width>
-       <height>211</height>
+       <height>231</height>
       </rect>
      </property>
      <property name="font">
@@ -1053,7 +1089,7 @@ QGroupBox::title {
         <x>30</x>
         <y>60</y>
         <width>151</width>
-        <height>121</height>
+        <height>131</height>
        </rect>
       </property>
       <layout class="QVBoxLayout" name="verticalLayout_2">
@@ -1097,6 +1133,20 @@ font-size:17px;
          </property>
         </widget>
        </item>
+       <item>
+        <widget class="QLabel" name="label_20">
+         <property name="styleSheet">
+          <string notr="true">QLabel#label_20{
+color:#ffcf40;
+font-size:17px;
+}
+</string>
+         </property>
+         <property name="text">
+          <string>Total Price</string>
+         </property>
+        </widget>
+       </item>
       </layout>
      </widget>
      <widget class="QWidget" name="layoutWidget">
@@ -1105,7 +1155,7 @@ font-size:17px;
         <x>200</x>
         <y>60</y>
         <width>161</width>
-        <height>121</height>
+        <height>131</height>
        </rect>
       </property>
       <layout class="QVBoxLayout" name="verticalLayout_3">
@@ -1130,6 +1180,13 @@ font-size:17px;
          </property>
         </widget>
        </item>
+       <item>
+        <widget class="QLabel" name="price_label">
+         <property name="text">
+          <string>  ____</string>
+         </property>
+        </widget>
+       </item>
       </layout>
      </widget>
     </widget>
@@ -1137,7 +1194,7 @@ font-size:17px;
      <property name="geometry">
       <rect>
        <x>170</x>
-       <y>280</y>
+       <y>302</y>
        <width>151</width>
        <height>41</height>
       </rect>
