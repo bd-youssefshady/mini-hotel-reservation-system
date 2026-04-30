@@ -37,12 +37,14 @@ adminui::adminui(int index, QWidget *parent)
     ui->ncheckout->setDate(QDate::currentDate().addDays(1));
     connect(ui->reviews_table, &QTableWidget::itemChanged, this, &adminui::onSeenCheckboxChanged);
     updateTotalPrice();
+    editupdateTotalPrice();
     connect(ui->checkin, &QDateEdit::dateChanged, this, &adminui::updateTotalPrice);
     connect(ui->checkout, &QDateEdit::dateChanged, this, &adminui::updateTotalPrice);
     connect(ui->roomnum, &QSpinBox::valueChanged, this, &adminui::updateTotalPrice);
     connect(ui->ncheckin, &QDateEdit::dateChanged, this, &adminui::editupdateTotalPrice);
     connect(ui->ncheckout, &QDateEdit::dateChanged, this, &adminui::editupdateTotalPrice);
     connect(ui->custidedit, &QSpinBox::valueChanged, this, &adminui::editupdateTotalPrice);
+    ui->review_filter_combo->setCurrentIndex(0);
     loadreviewstable();
     loadRoomsTable();
     loadCustomerTable();
@@ -68,7 +70,9 @@ void adminui::updateTotalPrice(){
     int room_index = (roomnumber % 100)-1; //101 <<<< room 1 index 0
     int days = ui->checkin->date().daysTo(ui->checkout->date());
     if (days<=0){
-        ui->totalprice_2->setText("Invalid Dates");
+        ui->totalprice->setText("Invalid Dates");
+        ui->rtype->setText("Invalid Dates");
+
         return;
     }
     if (floor < 0 || floor >= Max_Floor || room_index < 0 || room_index >= MAX_Room_number) {
