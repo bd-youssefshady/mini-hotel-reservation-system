@@ -239,7 +239,7 @@ QGroupBox::title {
         <widget class="QSpinBox" name="custidadd">
          <property name="geometry">
           <rect>
-           <x>40</x>
+           <x>20</x>
            <y>50</y>
            <width>101</width>
            <height>42</height>
@@ -266,7 +266,7 @@ QSpinBox:hover {
         <widget class="QSpinBox" name="roomnum">
          <property name="geometry">
           <rect>
-           <x>210</x>
+           <x>180</x>
            <y>50</y>
            <width>131</width>
            <height>42</height>
@@ -309,7 +309,7 @@ QSpinBox:hover {
         <widget class="QLabel" name="label_4">
          <property name="geometry">
           <rect>
-           <x>200</x>
+           <x>180</x>
            <y>20</y>
            <width>141</width>
            <height>20</height>
@@ -322,7 +322,7 @@ QSpinBox:hover {
         <widget class="QDateEdit" name="checkin">
          <property name="geometry">
           <rect>
-           <x>390</x>
+           <x>360</x>
            <y>50</y>
            <width>141</width>
            <height>42</height>
@@ -407,7 +407,7 @@ QCalendarWidget QTableView:item:selected {
         <widget class="QLabel" name="label_5">
          <property name="geometry">
           <rect>
-           <x>390</x>
+           <x>360</x>
            <y>20</y>
            <width>161</width>
            <height>21</height>
@@ -420,7 +420,7 @@ QCalendarWidget QTableView:item:selected {
         <widget class="QLabel" name="label_6">
          <property name="geometry">
           <rect>
-           <x>590</x>
+           <x>550</x>
            <y>20</y>
            <width>161</width>
            <height>21</height>
@@ -433,7 +433,7 @@ QCalendarWidget QTableView:item:selected {
         <widget class="QDateEdit" name="checkout">
          <property name="geometry">
           <rect>
-           <x>580</x>
+           <x>550</x>
            <y>50</y>
            <width>141</width>
            <height>42</height>
@@ -521,9 +521,9 @@ QCalendarWidget QTableView:item:selected {
         <widget class="QPushButton" name="addRes">
          <property name="geometry">
           <rect>
-           <x>920</x>
-           <y>80</y>
-           <width>171</width>
+           <x>930</x>
+           <y>40</y>
+           <width>161</width>
            <height>41</height>
           </rect>
          </property>
@@ -553,13 +553,13 @@ QPushButton:pressed {
         <widget class="QWidget" name="">
          <property name="geometry">
           <rect>
-           <x>770</x>
-           <y>30</y>
-           <width>231</width>
-           <height>24</height>
+           <x>720</x>
+           <y>20</y>
+           <width>89</width>
+           <height>91</height>
           </rect>
          </property>
-         <layout class="QHBoxLayout" name="horizontalLayout">
+         <layout class="QVBoxLayout" name="verticalLayout_4">
           <item>
            <widget class="QLabel" name="label_19">
             <property name="text">
@@ -568,7 +568,36 @@ QPushButton:pressed {
            </widget>
           </item>
           <item>
+           <widget class="QLabel" name="label_22">
+            <property name="styleSheet">
+             <string notr="true"/>
+            </property>
+            <property name="text">
+             <string>Room type:</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="">
+         <property name="geometry">
+          <rect>
+           <x>833</x>
+           <y>20</y>
+           <width>91</width>
+           <height>91</height>
+          </rect>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_5">
+          <item>
            <widget class="QLabel" name="totalprice">
+            <property name="text">
+             <string>  ______</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="rtype">
             <property name="text">
              <string>  ______</string>
             </property>
@@ -607,9 +636,9 @@ QGroupBox::title {
         <widget class="QSpinBox" name="custidedit">
          <property name="geometry">
           <rect>
-           <x>30</x>
+           <x>10</x>
            <y>50</y>
-           <width>261</width>
+           <width>161</width>
            <height>42</height>
           </rect>
          </property>
@@ -634,7 +663,7 @@ QSpinBox:hover {
         <widget class="QLabel" name="label_7">
          <property name="geometry">
           <rect>
-           <x>40</x>
+           <x>10</x>
            <y>20</y>
            <width>141</width>
            <height>20</height>
@@ -647,7 +676,7 @@ QSpinBox:hover {
         <widget class="QLabel" name="label_8">
          <property name="geometry">
           <rect>
-           <x>370</x>
+           <x>200</x>
            <y>20</y>
            <width>221</width>
            <height>21</height>
@@ -660,9 +689,9 @@ QSpinBox:hover {
         <widget class="QDateEdit" name="ncheckin">
          <property name="geometry">
           <rect>
-           <x>340</x>
+           <x>200</x>
            <y>50</y>
-           <width>221</width>
+           <width>161</width>
            <height>41</height>
           </rect>
          </property>
@@ -745,7 +774,7 @@ QCalendarWidget QTableView:item:selected {
         <widget class="QLabel" name="label_9">
          <property name="geometry">
           <rect>
-           <x>590</x>
+           <x>420</x>
            <y>20</y>
            <width>161</width>
            <height>21</height>
@@ -758,9 +787,9 @@ QCalendarWidget QTableView:item:selected {
         <widget class="QDateEdit" name="ncheckout">
          <property name="geometry">
           <rect>
-           <x>590</x>
+           <x>410</x>
            <y>50</y>
-           <width>171</width>
+           <width>161</width>
            <height>41</height>
           </rect>
          </property>
@@ -843,7 +872,7 @@ QCalendarWidget QTableView:item:selected {
         <widget class="QPushButton" name="Updatedates">
          <property name="geometry">
           <rect>
-           <x>920</x>
+           <x>930</x>
            <y>80</y>
            <width>171</width>
            <height>41</height>
@@ -872,16 +901,16 @@ QPushButton:pressed {
           <string>Update Dates</string>
          </property>
         </widget>
-        <widget class="QWidget" name="layoutWidget_3">
+        <widget class="QWidget" name="">
          <property name="geometry">
           <rect>
-           <x>800</x>
-           <y>30</y>
-           <width>231</width>
-           <height>24</height>
+           <x>600</x>
+           <y>20</y>
+           <width>89</width>
+           <height>91</height>
           </rect>
          </property>
-         <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <layout class="QVBoxLayout" name="verticalLayout_6">
           <item>
            <widget class="QLabel" name="label_20">
             <property name="text">
@@ -890,7 +919,36 @@ QPushButton:pressed {
            </widget>
           </item>
           <item>
+           <widget class="QLabel" name="label_23">
+            <property name="styleSheet">
+             <string notr="true"/>
+            </property>
+            <property name="text">
+             <string>Room type:</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="">
+         <property name="geometry">
+          <rect>
+           <x>700</x>
+           <y>20</y>
+           <width>231</width>
+           <height>91</height>
+          </rect>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_7">
+          <item>
            <widget class="QLabel" name="totalprice_2">
+            <property name="text">
+             <string>  ______</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="rtype_2">
             <property name="text">
              <string>  ______</string>
             </property>

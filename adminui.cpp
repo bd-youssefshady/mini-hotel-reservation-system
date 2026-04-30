@@ -68,11 +68,17 @@ void adminui::updateTotalPrice(){
     int room_index = (roomnumber % 100)-1; //101 <<<< room 1 index 0
     int days = ui->checkin->date().daysTo(ui->checkout->date());
     if (days<=0){
-        ui->totalprice->setText("Invalid Dates");
+        ui->totalprice_2->setText("Invalid Dates");
+        return;
+    }
+    if (floor < 0 || floor >= Max_Floor || room_index < 0 || room_index >= MAX_Room_number) {
+        ui->totalprice->setText("Invalid room");
+        ui->rtype->setText("Invalid room");
         return;
     }
     double price = room[floor][room_index].Price *days;
     ui->totalprice->setText(QString::number(price,'f',2) + "£");
+    ui->rtype->setText(QString::fromStdString(room[floor][room_index].size));
 
 }
 
@@ -80,14 +86,17 @@ void adminui::on_addRes_clicked()
 {
 
     int customerID = ui->custidadd->value();
-    int roomNumber = ui->roomnum->value();
+    int roomnumber = ui->roomnum->value();
     string startDate = ui->checkin->date().toString("yyyy-MM-dd").toStdString();
     string endDate = ui->checkout->date().toString("yyyy-MM-dd").toStdString();
+    int floor = (roomnumber / 100)-1; //201<<<< floor 2 index 1
+    int room_index = (roomnumber % 100)-1; //101 <<<< room 1 index 0
+    int days = ui->checkin->date().daysTo(ui->checkout->date());
     if(startDate >=endDate ){
         QMessageBox::information(this,"Error","Check in date MUST be before Check out date");
     return;
     }
-    int result = admin_add_reservation(customerID,roomNumber,startDate,endDate);
+    int result = admin_add_reservation(customerID,roomnumber,startDate,endDate);
     if(result==-3){
         QMessageBox::warning(this,"Error","User already has a reservation,please cancel it first.");
     }
@@ -98,26 +107,45 @@ void adminui::on_addRes_clicked()
         QMessageBox::warning(this,"Error","Invalid room number.");
     else if(result ==0)
     QMessageBox::warning(this,"Error","Room already taken.");
-    else if(result==1)
+    else if(result==1){
+        double price = room[floor][room_index].Price *days;
+        int Index = find_customer(customerID);
+        customer[Index].Total_Price = price;
     QMessageBox::information(this,"Success","Room reserved successfully.");
+        save_all_data();
 
-    save_all_data();
+    }
 
 }
 void adminui::editupdateTotalPrice(){
     int customerid = ui->custidedit->value();
     int idx = find_customer(customerid);
-    int roomnumber = customer[idx].Room_Number;
-    int floor = (roomnumber / 100)-1; //201<<<< floor 2 index 1
-    int room_index = (roomnumber % 100)-1; //101 <<<< room 1 index 0
-    int days = ui->checkin->date().daysTo(ui->checkout->date());
-    if (days<=0){
-        ui->totalprice_2->setText("Invalid Dates");
+
+    if (idx == -1) {
+        ui->totalprice_2->setText("Customer not found");
+        ui->rtype_2->setText("No Reservation");
         return;
     }
-    double price = room[floor][room_index].Price *days;
-    ui->totalprice_2->setText(QString::number(price,'f',2) + "£");
+    if (customer[idx].Room_Number == -1) {
+        ui->totalprice_2->setText("No reservation");
+        ui->rtype_2->setText("No reservation");
+        return;
+    }
 
+    int roomnumber = customer[idx].Room_Number;
+    int floor = (roomnumber / 100) - 1;
+    int room_index = (roomnumber % 100) - 1;
+    int days = ui->ncheckin->date().daysTo(ui->ncheckout->date());
+
+    if (days <= 0) {
+        ui->totalprice_2->setText("Invalid Dates");
+        ui->rtype_2->setText("Invalid Dates");
+        return;
+    }
+
+    double price = room[floor][room_index].Price * days;
+    ui->totalprice_2->setText(QString::number(price, 'f', 2) + "£");
+    ui->rtype_2->setText(QString::fromStdString(room[floor][room_index].size));
 }
 //  returns:
 //  1  = updated successfully
@@ -127,6 +155,11 @@ void adminui::on_Updatedates_clicked()
 {
 
     int customerID = ui->custidedit->value();
+    int idx = find_customer(customerID);
+    int roomnumber = customer[idx].Room_Number;
+    int floor = (roomnumber / 100)-1; //201<<<< floor 2 index 1
+    int room_index = (roomnumber % 100)-1; //101 <<<< room 1 index 0
+    int days = ui->ncheckin->date().daysTo(ui->ncheckout->date());
     string nstartDate = ui->ncheckin->date().toString("yyyy-MM-dd").toStdString();
     string nendDate = ui->ncheckout->date().toString("yyyy-MM-dd").toStdString();
     if(nstartDate >=nendDate ){
@@ -134,14 +167,17 @@ void adminui::on_Updatedates_clicked()
         return;
     }
    int result = admin_edit_reservation(customerID,nstartDate,nendDate);
-    if (result ==1)
+    if (result ==1){
+       double price = room[floor][room_index].Price *days;
+       customer[idx].Total_Price = price;
     QMessageBox::information(this,"Success","Date edited successfully.");
+       save_all_data();
+    }
     else if(result==-1)
      QMessageBox::warning(this,"Error","Customer not found.");
     else if(result==-2)
      QMessageBox::warning(this,"Error","Customer has no resrvation.");
 
-    save_all_data();
 }
 
 
@@ -151,14 +187,7 @@ void adminui::on_Cancelres_clicked()
 
     int customerID = ui->taletid->value();
 
-    // find the customer
-    int idx = -1;
-    for (int i = 0; i < customers_count; i++) {
-        if (customer[i].Customer_ID == customerID) {
-            idx = i;
-            break;
-        }
-    }
+    int idx = find_customer(customerID);
 
     if (idx == -1) {
         QMessageBox::warning(this, "Error", "Customer ID not found.");
@@ -177,8 +206,9 @@ void adminui::on_Cancelres_clicked()
     if (reply == QMessageBox::Yes) {
         int result = Cancel_Reserve(customer[idx].Room_Number);
         if (result == 1) {
-            save_all_data();
+            customer[idx].Total_Price = 0.0;
             QMessageBox::information(this, "Success", "Reservation cancelled successfully!");
+            save_all_data();
         } else {
             QMessageBox::warning(this, "Error", "Something went wrong.");
         }

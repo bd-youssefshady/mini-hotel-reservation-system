@@ -19,11 +19,12 @@ private slots:
     void on_logoutbtn_clicked();
     void on_savechange_clicked();
     void on_deletebtn_clicked();
-    void on_pushButton_clicked();
+    void on_refreshbtn_clicked();
     void on_searchbtn_clicked();
     void on_addRes_clicked();
     void on_cancelres_clicked();
     void updateTotalPrice();
+    void loadroomstable();
     void on_submitbtn_clicked();
 
 private:

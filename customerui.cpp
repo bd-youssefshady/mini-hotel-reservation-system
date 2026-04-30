@@ -25,6 +25,7 @@ customerUI::customerUI(int index, QWidget *parent)
     ui->roomtable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->checkin_2->setDate(QDate::currentDate());
     ui->checkout_2->setDate(QDate::currentDate().addDays(1));
+    loadroomstable();
     updateTotalPrice();
     connect(ui->checkin_2, &QDateEdit::dateChanged, this, &customerUI::updateTotalPrice);
     connect(ui->checkout_2, &QDateEdit::dateChanged, this, &customerUI::updateTotalPrice);
@@ -87,14 +88,17 @@ void customerUI::on_deletebtn_clicked()
 }
 
 
-void customerUI::on_pushButton_clicked()
+void customerUI::on_refreshbtn_clicked()
 {
     load_all_data();
+    int roomnumber =customer[customerIndex].Room_Number;
+    int floor = (roomnumber/100) -1;
+    int roomindex = (roomnumber%100) -1 ;
+
     if (customer[customerIndex].Room_Number != -1 && customer[customerIndex].Room_Number != 0)
     {
         ui->booking_label->setText(QString::number(customer[customerIndex].Room_Number));
-
-
+        ui->room_label->setText(QString::fromStdString(room[floor][roomindex].size));
         ui->checkin_lab->setText(QString::fromStdString(customer[customerIndex].Start_Date));
         ui->checkout_lab->setText(QString::fromStdString(customer[customerIndex].End_Date));
         ui->price_label->setText(QString::number(customer[customerIndex].Total_Price)+ "£");
@@ -102,16 +106,17 @@ void customerUI::on_pushButton_clicked()
     else
     {
         ui->booking_label->setText("No Active Booking");
-        ui->checkout_lab->setText("____");
-        ui->checkin_lab->setText("____");
+        ui->checkout_lab->setText("  ____");
+        ui->checkin_lab->setText("  ____");
+        ui->room_label->setText("  ____");
+        ui->price_label->setText("  ____");
+
     }
 
 }
 
+void customerUI::loadroomstable(){
 
-
-void customerUI::on_searchbtn_clicked()
-{
     int floor = ui->floorspinbox->value() - 1; // convert to 0-based
 
     int availableRooms[MAX_Room_number];
@@ -137,13 +142,19 @@ void customerUI::on_searchbtn_clicked()
 
     for (int i = 0; i < count; i++) {
         int row = ui->roomtable->rowCount();
+        int roomNumber = availableRooms[i];
+        int roomIndex = (roomNumber % 100) - 1;
         ui->roomtable->insertRow(row);
-        ui->roomtable->setItem(row, 0, new QTableWidgetItem(QString::number(availableRooms[i])));
-        ui->roomtable->setItem(row, 1, new QTableWidgetItem(QString::fromStdString(room[floor][i].size)));
-        ui->roomtable->setItem(row, 2, new QTableWidgetItem(QString::number(room[floor][i].Price) +"£"));
-        ui->roomtable->setItem(row, 3, new QTableWidgetItem("Floor " + QString::number(floor + 1)));
+        ui->roomtable->setItem(i, 0, new QTableWidgetItem(QString::number(availableRooms[i])));
+        ui->roomtable->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(room[floor][roomIndex].size)));
+        ui->roomtable->setItem(i, 2, new QTableWidgetItem(QString::number(room[floor][i].Price) +"£"));
+        ui->roomtable->setItem(i, 3, new QTableWidgetItem("Floor " + QString::number(floor + 1)));
     }
+}
 
+void customerUI::on_searchbtn_clicked()
+{
+    loadroomstable();
 }
 void customerUI::updateTotalPrice(){
     int roomnumber = ui->roomnum->value();
@@ -154,9 +165,14 @@ void customerUI::updateTotalPrice(){
         ui->totalprice->setText("Invalid Dates");
         return;
     }
+    if (floor < 0 || floor >= Max_Floor || room_index < 0 || room_index >= MAX_Room_number) {
+        ui->totalprice->setText("Invalid room");
+        ui->rtype->setText("Invalid room");
+        return;
+    }
     double price = room[floor][room_index].Price *days;
     ui->totalprice->setText(QString::number(price,'f',2) + "£");
-
+    ui->rtype->setText(QString::fromStdString(room[floor][room_index].size));
 }
 void customerUI::on_addRes_clicked()
 {

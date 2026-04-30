@@ -920,31 +920,63 @@ QPushButton:pressed {
        </item>
       </layout>
      </widget>
-     <widget class="QLabel" name="label_19">
+     <widget class="QWidget" name="">
       <property name="geometry">
        <rect>
-        <x>710</x>
-        <y>80</y>
-        <width>121</width>
-        <height>20</height>
+        <x>700</x>
+        <y>40</y>
+        <width>111</width>
+        <height>81</height>
        </rect>
       </property>
-      <property name="text">
-       <string>Total Price: </string>
-      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_5">
+       <item>
+        <widget class="QLabel" name="label_19">
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="text">
+          <string>Total Price: </string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_22">
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="text">
+          <string>Room type:</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </widget>
-     <widget class="QLabel" name="totalprice">
+     <widget class="QWidget" name="">
       <property name="geometry">
        <rect>
-        <x>832</x>
-        <y>80</y>
-        <width>101</width>
-        <height>20</height>
+        <x>830</x>
+        <y>40</y>
+        <width>131</width>
+        <height>81</height>
        </rect>
       </property>
-      <property name="text">
-       <string>  ______</string>
-      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_6">
+       <item>
+        <widget class="QLabel" name="totalprice">
+         <property name="text">
+          <string>  ______</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="rtype">
+         <property name="text">
+          <string>  ______</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </widget>
     </widget>
     <widget class="QGroupBox" name="groupBox_4">
@@ -1087,9 +1119,9 @@ QGroupBox::title {
       <property name="geometry">
        <rect>
         <x>30</x>
-        <y>60</y>
+        <y>40</y>
         <width>151</width>
-        <height>131</height>
+        <height>151</height>
        </rect>
       </property>
       <layout class="QVBoxLayout" name="verticalLayout_2">
@@ -1103,6 +1135,19 @@ font-size:17px;
          </property>
          <property name="text">
           <string>Room Number :</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_21">
+         <property name="styleSheet">
+          <string notr="true">QLabel{
+color:#ffcf40;
+font-size:17px;
+}</string>
+         </property>
+         <property name="text">
+          <string>Room type</string>
          </property>
         </widget>
        </item>
@@ -1153,9 +1198,9 @@ font-size:17px;
       <property name="geometry">
        <rect>
         <x>200</x>
-        <y>60</y>
+        <y>40</y>
         <width>161</width>
-        <height>131</height>
+        <height>151</height>
        </rect>
       </property>
       <layout class="QVBoxLayout" name="verticalLayout_3">
@@ -1163,6 +1208,13 @@ font-size:17px;
         <widget class="QLabel" name="booking_label">
          <property name="text">
           <string>No Active Booking</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="room_label">
+         <property name="text">
+          <string>  ____</string>
          </property>
         </widget>
        </item>
@@ -1190,7 +1242,7 @@ font-size:17px;
       </layout>
      </widget>
     </widget>
-    <widget class="QPushButton" name="pushButton">
+    <widget class="QPushButton" name="refreshbtn">
      <property name="geometry">
       <rect>
        <x>170</x>
