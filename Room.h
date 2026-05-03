@@ -41,7 +41,7 @@ inline void initRooms() {
                 room[i][j].size = "Double";
             }
            else if(j<6){
-                room[i][j].Price = 150.0;
+                room[i][j].Price = 250.0;
                 room[i][j].size = "Suite";
             }
             else if(j<8){

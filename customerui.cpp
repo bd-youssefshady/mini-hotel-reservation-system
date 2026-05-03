@@ -116,11 +116,15 @@ void customerUI::on_refreshbtn_clicked()
 }
 
 void customerUI::loadroomstable(){
+    load_all_data();
 
     int floor = ui->floorspinbox->value() - 1; // convert to 0-based
-
+    // zawet filter for type
+    string full_text = ui->type_filter->currentText().toStdString();
+    string selected_type = full_text.substr(0, full_text.find(' '));
+    string size_filter = ( selected_type == "All")? "" : selected_type;
     int availableRooms[MAX_Room_number];
-    int count = CheckRoomAvailability(floor, availableRooms);
+    int count = CheckRoomAvailability(floor, availableRooms, size_filter);
 
     ui->roomtable->setRowCount(0); // clear table first
     QDate checkIn = ui->checkin->date();
@@ -150,6 +154,7 @@ void customerUI::loadroomstable(){
         ui->roomtable->setItem(i, 2, new QTableWidgetItem(QString::number(room[floor][i].Price) +"£"));
         ui->roomtable->setItem(i, 3, new QTableWidgetItem("Floor " + QString::number(floor + 1)));
     }
+    ui->roomtable->setSortingEnabled(true);
 }
 
 void customerUI::on_searchbtn_clicked()

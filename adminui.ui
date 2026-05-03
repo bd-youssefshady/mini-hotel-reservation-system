@@ -194,7 +194,7 @@ QTabBar::tab:hover {
 }</string>
    </property>
    <property name="currentIndex">
-    <number>0</number>
+    <number>2</number>
    </property>
    <widget class="QWidget" name="Reserv">
     <attribute name="title">
@@ -550,7 +550,7 @@ QPushButton:pressed {
           <string>Add Reservaton</string>
          </property>
         </widget>
-        <widget class="QWidget" name="">
+        <widget class="QWidget" name="layoutWidget">
          <property name="geometry">
           <rect>
            <x>720</x>
@@ -579,7 +579,7 @@ QPushButton:pressed {
           </item>
          </layout>
         </widget>
-        <widget class="QWidget" name="">
+        <widget class="QWidget" name="layoutWidget">
          <property name="geometry">
           <rect>
            <x>833</x>
@@ -901,7 +901,7 @@ QPushButton:pressed {
           <string>Update Dates</string>
          </property>
         </widget>
-        <widget class="QWidget" name="">
+        <widget class="QWidget" name="layoutWidget">
          <property name="geometry">
           <rect>
            <x>600</x>
@@ -930,7 +930,7 @@ QPushButton:pressed {
           </item>
          </layout>
         </widget>
-        <widget class="QWidget" name="">
+        <widget class="QWidget" name="layoutWidget">
          <property name="geometry">
           <rect>
            <x>700</x>
@@ -1093,8 +1093,7 @@ font-size:16px;
       </rect>
      </property>
      <property name="styleSheet">
-      <string notr="true">
-QWidget {
+      <string notr="true">QWidget {
     background-color: #171735;
     color: white;
     font-family: Segoe UI;
@@ -1120,7 +1119,6 @@ QComboBox::down-arrow {
     border-top: 6px solid white;
 }
 
-
 QPushButton {
     background-color: #d1ac45;
     color: #0f1b3d;
@@ -1137,14 +1135,12 @@ QPushButton:pressed {
     background-color: #b89538;
 }
 
-
 QTableWidget {
     background-color: #1e1e2f;
     border: 1px solid #2c2c3c;
     gridline-color: #2c2c3c;
     color: white;
 }
-
 
 QHeaderView::section {
     background-color: #173b6c;
@@ -1154,16 +1150,13 @@ QHeaderView::section {
     font-weight: bold;
 }
 
-
 QTableWidget::item {
     padding: 6px;
 }
 
-
 QTableWidget::item:selected {
     background-color: #244a9b;
 }
-
 
 QScrollBar:vertical {
     background: #1e1e2f;
@@ -1174,87 +1167,8 @@ QScrollBar::handle:vertical {
     background: #3d57a6;
     border-radius: 5px;
 }
-/* === Main Tab Background === */
-QWidget {
-    background-color: #171735;
-    color: white;
-    font-family: Segoe UI;
-}
-
-/* === ComboBox (Filter) === */
-QComboBox {
-    background-color: #0f1b3d;
-    border: 1px solid #3d57a6;
-    border-radius: 6px;
-    padding: 6px 30px 6px 10px;
-    color: white;
-}
-
-QComboBox::drop-down {
-    border: none;
-    width: 25px;
-}
-
-QComboBox::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 6px solid white;
-}
-
-/* === Button (Load) === */
-QPushButton {
-    background-color: #d1ac45;
-    color: #0f1b3d;
-    border-radius: 6px;
-    padding: 6px 20px;
-    font-weight: bold;
-}
-
-QPushButton:hover {
-    background-color: #e0bb55;
-}
-
-QPushButton:pressed {
-    background-color: #b89538;
-}
-
-/* === Table === */
-QTableWidget {
-    background-color: #1e1e2f;
-    border: 1px solid #2c2c3c;
-    gridline-color: #2c2c3c;
-    color: white;
-}
-
-/* Table Header */
-QHeaderView::section {
-    background-color: #173b6c;
-    color: #d1ac45;
-    padding: 6px;
-    border: none;
-    font-weight: bold;
-}
-
-/* Table Cells */
-QTableWidget::item {
-    padding: 6px;
-}
-
-/* Selected Row */
-QTableWidget::item:selected {
-    background-color: #244a9b;
-}
-
-/* Scrollbars (optional nice look) */
-QScrollBar:vertical {
-    background: #1e1e2f;
-    width: 10px;
-}
-
-QScrollBar::handle:vertical {
-    background: #3d57a6;
-    border-radius: 5px;
+QTableCornerButton::section {
+    background-color: #173b6c; 
 }</string>
      </property>
      <property name="rowCount">
@@ -1409,8 +1323,7 @@ font-size:20px;
       </rect>
      </property>
      <property name="styleSheet">
-      <string notr="true">
-QWidget {
+      <string notr="true">QWidget {
     background-color: #171735;
     color: white;
     font-family: Segoe UI;
@@ -1436,7 +1349,6 @@ QComboBox::down-arrow {
     border-top: 6px solid white;
 }
 
-
 QPushButton {
     background-color: #d1ac45;
     color: #0f1b3d;
@@ -1453,14 +1365,12 @@ QPushButton:pressed {
     background-color: #b89538;
 }
 
-
 QTableWidget {
     background-color: #1e1e2f;
     border: 1px solid #2c2c3c;
     gridline-color: #2c2c3c;
     color: white;
 }
-
 
 QHeaderView::section {
     background-color: #173b6c;
@@ -1470,16 +1380,13 @@ QHeaderView::section {
     font-weight: bold;
 }
 
-
 QTableWidget::item {
     padding: 6px;
 }
 
-
 QTableWidget::item:selected {
     background-color: #244a9b;
 }
-
 
 QScrollBar:vertical {
     background: #1e1e2f;
@@ -1490,87 +1397,8 @@ QScrollBar::handle:vertical {
     background: #3d57a6;
     border-radius: 5px;
 }
-/* === Main Tab Background === */
-QWidget {
-    background-color: #171735;
-    color: white;
-    font-family: Segoe UI;
-}
-
-/* === ComboBox (Filter) === */
-QComboBox {
-    background-color: #0f1b3d;
-    border: 1px solid #3d57a6;
-    border-radius: 6px;
-    padding: 6px 30px 6px 10px;
-    color: white;
-}
-
-QComboBox::drop-down {
-    border: none;
-    width: 25px;
-}
-
-QComboBox::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 6px solid white;
-}
-
-/* === Button (Load) === */
-QPushButton {
-    background-color: #d1ac45;
-    color: #0f1b3d;
-    border-radius: 6px;
-    padding: 6px 20px;
-    font-weight: bold;
-}
-
-QPushButton:hover {
-    background-color: #e0bb55;
-}
-
-QPushButton:pressed {
-    background-color: #b89538;
-}
-
-/* === Table === */
-QTableWidget {
-    background-color: #1e1e2f;
-    border: 1px solid #2c2c3c;
-    gridline-color: #2c2c3c;
-    color: white;
-}
-
-/* Table Header */
-QHeaderView::section {
-    background-color: #173b6c;
-    color: #d1ac45;
-    padding: 6px;
-    border: none;
-    font-weight: bold;
-}
-
-/* Table Cells */
-QTableWidget::item {
-    padding: 6px;
-}
-
-/* Selected Row */
-QTableWidget::item:selected {
-    background-color: #244a9b;
-}
-
-/* Scrollbars (optional nice look) */
-QScrollBar:vertical {
-    background: #1e1e2f;
-    width: 10px;
-}
-
-QScrollBar::handle:vertical {
-    background: #3d57a6;
-    border-radius: 5px;
+QTableCornerButton::section {
+    background-color: #173b6c; 
 }</string>
      </property>
      <property name="rowCount">
@@ -1663,15 +1491,14 @@ QPushButton:pressed {
     <widget class="QTableWidget" name="rooms_table">
      <property name="geometry">
       <rect>
-       <x>40</x>
+       <x>10</x>
        <y>90</y>
-       <width>1091</width>
-       <height>341</height>
+       <width>1121</width>
+       <height>331</height>
       </rect>
      </property>
      <property name="styleSheet">
-      <string notr="true">
-QWidget {
+      <string notr="true">QWidget {
     background-color: #171735;
     color: white;
     font-family: Segoe UI;
@@ -1697,7 +1524,6 @@ QComboBox::down-arrow {
     border-top: 6px solid white;
 }
 
-
 QPushButton {
     background-color: #d1ac45;
     color: #0f1b3d;
@@ -1714,14 +1540,12 @@ QPushButton:pressed {
     background-color: #b89538;
 }
 
-
 QTableWidget {
     background-color: #1e1e2f;
     border: 1px solid #2c2c3c;
     gridline-color: #2c2c3c;
     color: white;
 }
-
 
 QHeaderView::section {
     background-color: #173b6c;
@@ -1731,16 +1555,13 @@ QHeaderView::section {
     font-weight: bold;
 }
 
-
 QTableWidget::item {
     padding: 6px;
 }
 
-
 QTableWidget::item:selected {
     background-color: #244a9b;
 }
-
 
 QScrollBar:vertical {
     background: #1e1e2f;
@@ -1751,87 +1572,8 @@ QScrollBar::handle:vertical {
     background: #3d57a6;
     border-radius: 5px;
 }
-/* === Main Tab Background === */
-QWidget {
-    background-color: #171735;
-    color: white;
-    font-family: Segoe UI;
-}
-
-/* === ComboBox (Filter) === */
-QComboBox {
-    background-color: #0f1b3d;
-    border: 1px solid #3d57a6;
-    border-radius: 6px;
-    padding: 6px 30px 6px 10px;
-    color: white;
-}
-
-QComboBox::drop-down {
-    border: none;
-    width: 25px;
-}
-
-QComboBox::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 6px solid white;
-}
-
-/* === Button (Load) === */
-QPushButton {
-    background-color: #d1ac45;
-    color: #0f1b3d;
-    border-radius: 6px;
-    padding: 6px 20px;
-    font-weight: bold;
-}
-
-QPushButton:hover {
-    background-color: #e0bb55;
-}
-
-QPushButton:pressed {
-    background-color: #b89538;
-}
-
-/* === Table === */
-QTableWidget {
-    background-color: #1e1e2f;
-    border: 1px solid #2c2c3c;
-    gridline-color: #2c2c3c;
-    color: white;
-}
-
-/* Table Header */
-QHeaderView::section {
-    background-color: #173b6c;
-    color: #d1ac45;
-    padding: 6px;
-    border: none;
-    font-weight: bold;
-}
-
-/* Table Cells */
-QTableWidget::item {
-    padding: 6px;
-}
-
-/* Selected Row */
-QTableWidget::item:selected {
-    background-color: #244a9b;
-}
-
-/* Scrollbars (optional nice look) */
-QScrollBar:vertical {
-    background: #1e1e2f;
-    width: 10px;
-}
-
-QScrollBar::handle:vertical {
-    background: #3d57a6;
-    border-radius: 5px;
+QTableCornerButton::section {
+    background-color: #173b6c; 
 }</string>
      </property>
      <column>
@@ -1900,7 +1642,7 @@ QPushButton:pressed {
     <widget class="QLabel" name="label_2">
      <property name="geometry">
       <rect>
-       <x>40</x>
+       <x>20</x>
        <y>30</y>
        <width>191</width>
        <height>31</height>
