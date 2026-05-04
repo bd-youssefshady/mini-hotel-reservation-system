@@ -44,6 +44,9 @@ adminui::adminui(int index, QWidget *parent)
     connect(ui->ncheckin, &QDateEdit::dateChanged, this, &adminui::editupdateTotalPrice);
     connect(ui->ncheckout, &QDateEdit::dateChanged, this, &adminui::editupdateTotalPrice);
     connect(ui->custidedit, &QSpinBox::valueChanged, this, &adminui::editupdateTotalPrice);
+    ui->reviews_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    ui->rooms_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    ui->customer_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     ui->review_filter_combo->setCurrentIndex(0);
     loadreviewstable();
     loadRoomsTable();
@@ -337,7 +340,6 @@ void adminui::loadreviewstable() {
     int result[Max_Reviews];
     int count = getReviews(mode, result);
 
-    // FIX 1: Block signals so the checkboxes don't trigger saves while loading!
     ui->reviews_table->blockSignals(true);
 
     ui->reviews_table->clearContents();
@@ -354,7 +356,6 @@ void adminui::loadreviewstable() {
         else
             seenItem->setFlags(Qt::ItemIsEnabled);
 
-        // FIX 2: Create the ID item, display Customer_ID, but hide Review_ID inside it!
         QTableWidgetItem* idItem = new QTableWidgetItem(QString::number(review[idx].Customer_ID));
         idItem->setData(Qt::UserRole, review[idx].Review_ID);
 
@@ -365,7 +366,6 @@ void adminui::loadreviewstable() {
         ui->reviews_table->setItem(i, 4, new QTableWidgetItem(QString::fromStdString(review[idx].Review_Content)));
     }
 
-    // FIX 1 (Continued): Turn signals back on so manual clicks work again
     ui->reviews_table->blockSignals(false);
 }
 
@@ -382,22 +382,17 @@ void adminui::on_pushButton_3_clicked()
 
 void adminui::onSeenCheckboxChanged(QTableWidgetItem* item)
 {
-    // 1. Safety check
     if (item->column() != 3) return;
 
     int row = item->row();
 
-    // 2. Read the identifiers off the screen
     int customerID = ui->reviews_table->item(row, 0)->text().toInt();
     int roomNumber = ui->reviews_table->item(row, 1)->text().toInt();
 
-    // NEW: Grab the actual review text from column 4
     string reviewText = ui->reviews_table->item(row, 4)->text().toStdString();
 
-    // 3. Search the array
     for (int i = 0; i < reviews_count; i++) {
 
-        // NEW: Check Customer ID, Room Number, AND make sure the text matches!
         if (review[i].Customer_ID == customerID &&
             review[i].Room_Number == roomNumber &&
             review[i].Review_Content == reviewText) {
