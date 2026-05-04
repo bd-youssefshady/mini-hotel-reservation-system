@@ -94,3 +94,6 @@ mini-hotel-reservation-system_autogen/
 Testing/
 *.pdb
 qtcsettings.cmake
+.vs
+CMakePresets.json
+CMakeUserPresets.json

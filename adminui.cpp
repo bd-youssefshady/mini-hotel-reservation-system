@@ -386,19 +386,15 @@ void adminui::onSeenCheckboxChanged(QTableWidgetItem* item)
 
     int row = item->row();
 
-    int customerID = ui->reviews_table->item(row, 0)->text().toInt();
-    int roomNumber = ui->reviews_table->item(row, 1)->text().toInt();
+    int reviewID = ui->reviews_table->item(row, 0)->data(Qt::UserRole).toInt();
 
-    string reviewText = ui->reviews_table->item(row, 4)->text().toStdString();
 
     for (int i = 0; i < reviews_count; i++) {
 
-        if (review[i].Customer_ID == customerID &&
-            review[i].Room_Number == roomNumber &&
-            review[i].Review_Content == reviewText) {
+        if (review[i].Review_ID == reviewID) {
+
 
             review[i].Seen = (item->checkState() == Qt::Checked);
-            qDebug() << "Updated Review for Customer" << customerID;
             break;
         }
     }
