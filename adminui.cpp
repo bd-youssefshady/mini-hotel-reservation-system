@@ -331,34 +331,42 @@ void adminui::on_Editadmin_clicked()
 //0 all reviews
 // 1 unseen reviews
 //2 seen last 30 days
-void adminui::loadreviewstable(){
+void adminui::loadreviewstable() {
     load_all_data();
     int mode = ui->review_filter_combo->currentIndex() + 1;
     int result[Max_Reviews];
-    int count = getReviews(mode , result);
-    save_all_data();
+    int count = getReviews(mode, result);
+
+    // FIX 1: Block signals so the checkboxes don't trigger saves while loading!
+    ui->reviews_table->blockSignals(true);
+
     ui->reviews_table->clearContents();
     ui->reviews_table->setRowCount(count);
-    //loop 3ala el reviews
-    for (int i = 0; i <count ; i++){
+
+    for (int i = 0; i < count; i++) {
         int idx = result[i];
 
         QTableWidgetItem* seenItem = new QTableWidgetItem(" ");
         seenItem->setCheckState(review[idx].Seen ? Qt::Checked : Qt::Unchecked);
         seenItem->setTextAlignment(Qt::AlignCenter);
-        if (mode == 2) // yshtghal bas fel unseen reviews
+        if (mode == 2)
             seenItem->setFlags(Qt::ItemIsUserCheckable | Qt::ItemIsEnabled);
-        else // all or seen read only
+        else
             seenItem->setFlags(Qt::ItemIsEnabled);
 
+        // FIX 2: Create the ID item, display Customer_ID, but hide Review_ID inside it!
+        QTableWidgetItem* idItem = new QTableWidgetItem(QString::number(review[idx].Customer_ID));
+        idItem->setData(Qt::UserRole, review[idx].Review_ID);
 
-        ui->reviews_table->setItem(i , 0 , new QTableWidgetItem(QString::number(review[idx].Customer_ID)));
-        ui->reviews_table->setItem(i , 1 , new QTableWidgetItem(QString::number(review[idx].Room_Number)));
-        ui->reviews_table->setItem(i , 2 , new QTableWidgetItem(QString::fromStdString(review[idx].DateStr)));
-        ui->reviews_table->setItem(i , 3 , seenItem);
-        ui->reviews_table->setItem(i , 4 , new QTableWidgetItem(QString::fromStdString(review[idx].Review_Content)));
+        ui->reviews_table->setItem(i, 0, idItem);
+        ui->reviews_table->setItem(i, 1, new QTableWidgetItem(QString::number(review[idx].Room_Number)));
+        ui->reviews_table->setItem(i, 2, new QTableWidgetItem(QString::fromStdString(review[idx].DateStr)));
+        ui->reviews_table->setItem(i, 3, seenItem);
+        ui->reviews_table->setItem(i, 4, new QTableWidgetItem(QString::fromStdString(review[idx].Review_Content)));
     }
 
+    // FIX 1 (Continued): Turn signals back on so manual clicks work again
+    ui->reviews_table->blockSignals(false);
 }
 
 void adminui::on_reviewbtn_clicked()
@@ -374,16 +382,31 @@ void adminui::on_pushButton_3_clicked()
 
 void adminui::onSeenCheckboxChanged(QTableWidgetItem* item)
 {
-    if (item->column() != 3) return; // only handle seen column
+    // 1. Safety check
+    if (item->column() != 3) return;
 
     int row = item->row();
-    int reviewID = ui->reviews_table->item(row, 0)->text().toInt();
 
+    // 2. Read the identifiers off the screen
+    int customerID = ui->reviews_table->item(row, 0)->text().toInt();
+    int roomNumber = ui->reviews_table->item(row, 1)->text().toInt();
+
+    // NEW: Grab the actual review text from column 4
+    string reviewText = ui->reviews_table->item(row, 4)->text().toStdString();
+
+    // 3. Search the array
     for (int i = 0; i < reviews_count; i++) {
-        if (review[i].Review_ID == reviewID) {
+
+        // NEW: Check Customer ID, Room Number, AND make sure the text matches!
+        if (review[i].Customer_ID == customerID &&
+            review[i].Room_Number == roomNumber &&
+            review[i].Review_Content == reviewText) {
+
             review[i].Seen = (item->checkState() == Qt::Checked);
+            qDebug() << "Updated Review for Customer" << customerID;
             break;
         }
     }
+
     save_all_data();
 }
