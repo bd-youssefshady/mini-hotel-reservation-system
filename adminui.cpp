@@ -328,7 +328,9 @@ void adminui::on_Editadmin_clicked()
 
     }
 }
-
+//0 all reviews
+// 1 unseen reviews
+//2 seen last 30 days
 void adminui::loadreviewstable(){
     load_all_data();
     int mode = ui->review_filter_combo->currentIndex() + 1;

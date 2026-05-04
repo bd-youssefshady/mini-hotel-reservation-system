@@ -40,7 +40,7 @@ void MainWindow::on_adminbutton_clicked()
 }
 
 
-void MainWindow::on_createaccountbutton_2_clicked()
+void MainWindow::on_backtosignin_clicked()
 {
     ui->stackedWidget->setCurrentIndex(0);
 
@@ -52,8 +52,7 @@ void MainWindow::on_adminbutton_2_clicked()
     ui->stackedWidget->setCurrentIndex(0);
 
 }
-
-
+// returns 0 = Success, 1 = System Full, 2 = Username Taken, 3 = Password too short , 4 = empty , 5 = username has spaces
 void MainWindow::on_signupbtn_clicked()
 {
     string name = ui->line_name->text().toStdString();
@@ -84,7 +83,7 @@ void MainWindow::on_signupbtn_clicked()
 
 
 
-
+// returns the index of the customer if successful, or -1 if failed
 void MainWindow::on_loginbutton_clicked()
 {
     string username = ui->username_line->text().toStdString();
@@ -99,6 +98,7 @@ void MainWindow::on_loginbutton_clicked()
     else QMessageBox::warning(this, "Error", "Username or Password doesn't exist");
 
 }
+// return index if succesful -1 if failed
 void MainWindow::on_loginbutton_2_clicked()
 {
     load_all_data();

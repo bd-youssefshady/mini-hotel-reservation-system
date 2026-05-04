@@ -25,7 +25,7 @@ struct Customer{
 struct Room {
     int Room_Number;
     int Customer_Number;
-    int Booking_Status; 
+    bool Booking_Status;
     string size;
     double Price;
 };

@@ -114,7 +114,7 @@ void customerUI::on_refreshbtn_clicked()
     }
 
 }
-
+// return +1 = number  of available rooms / 0 = no rooms available / -1 = unexisted floor
 void customerUI::loadroomstable(){
     load_all_data();
 
@@ -149,12 +149,11 @@ void customerUI::loadroomstable(){
         int roomNumber = availableRooms[i];
         int roomIndex = (roomNumber % 100) - 1;
         ui->roomtable->insertRow(row);
-        ui->roomtable->setItem(i, 0, new QTableWidgetItem(QString::number(availableRooms[i])));
-        ui->roomtable->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(room[floor][roomIndex].size)));
-        ui->roomtable->setItem(i, 2, new QTableWidgetItem(QString::number(room[floor][i].Price) +"£"));
-        ui->roomtable->setItem(i, 3, new QTableWidgetItem("Floor " + QString::number(floor + 1)));
+        ui->roomtable->setItem(row, 0, new QTableWidgetItem(QString::number(availableRooms[row])));
+        ui->roomtable->setItem(row, 1, new QTableWidgetItem(QString::fromStdString(room[floor][roomIndex].size)));
+        ui->roomtable->setItem(row, 2, new QTableWidgetItem(QString::number(room[floor][roomIndex].Price) +"£"));
+        ui->roomtable->setItem(row, 3, new QTableWidgetItem("Floor " + QString::number(floor + 1)));
     }
-    ui->roomtable->setSortingEnabled(true);
 }
 
 void customerUI::on_searchbtn_clicked()
@@ -179,6 +178,7 @@ void customerUI::updateTotalPrice(){
     ui->totalprice->setText(QString::number(price,'f',2) + "£");
     ui->rtype->setText(QString::fromStdString(room[floor][room_index].size));
 }
+// return 1 = booked successfully , 0 =already booked room , -1 = invalid room
 void customerUI::on_addRes_clicked()
 {
     if (customer[customerIndex].Room_Number != -1) {
@@ -221,6 +221,7 @@ void customerUI::on_addRes_clicked()
     }
 
 }
+//return 1 = canceled successfully , 0 =not booked room , -1 = invalid room
 void customerUI::on_cancelres_clicked()
 {
     load_all_data();
@@ -243,7 +244,7 @@ void customerUI::on_cancelres_clicked()
     }
 
 }
-
+// returns 0 = success, 1 = full // 2 = room dont exist
 void customerUI::on_submitbtn_clicked()
 {
     int roomnumber = ui->roomnum_review->value();

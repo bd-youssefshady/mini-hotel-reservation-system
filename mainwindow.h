@@ -22,7 +22,7 @@ private slots:
 
     void on_adminbutton_clicked();
 
-    void on_createaccountbutton_2_clicked();
+    void on_backtosignin_clicked();
 
     void on_adminbutton_2_clicked();
 
